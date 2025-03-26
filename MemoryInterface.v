@@ -6,7 +6,7 @@
  
  Description
  ------------
- Memory Interfacing Block of 
+ Memory Interfacing Block
  
  Chip Parameters 
  ------------
@@ -15,8 +15,8 @@
  
  clock: functions on positive clock edge
  reset: clears all buffers
- write: sets if write data should be written to address
- write_data: data to write to register (if write bit enabled)
+ write_enable: sets if write data should be written to address
+ write_data: data to write to register (if write_enable bit set)
  address: register to access for read/write
  read_data: data being returned from register
  
@@ -29,14 +29,14 @@ module MemoryInterface
 )
 (  
     // sequential parameters
-    input                    clock,
-    input                    reset,
+    input                       clock,
+    input                       reset,
     
     // memory mappings
-    input [ADDRESS_SIZE-1:0] address,
-    input                    write,
-    input [WORD_SIZE-1:0]    write_data,
-    output reg [WORD_SIZE-1:0]   read_data
+    input [ADDRESS_SIZE-1:0]    address,
+    input                       write_enable,
+    input [WORD_SIZE-1:0]       write_data,
+    output reg [WORD_SIZE-1:0]  read_data
 );
 
 // define register array 
@@ -53,7 +53,7 @@ begin
         end
         read_data <= {WORD_SIZE{1'b0}};
     end
-    else if (1'b1 == write)
+    else if (1'b1 == write_enable)
     begin
         memory_block[address] <= write_data;
         read_data <= memory_block[address];
