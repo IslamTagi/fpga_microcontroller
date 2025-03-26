@@ -53,9 +53,12 @@ begin
         end
         read_data <= {WORD_SIZE{1'b0}};
     end
-    else if (1'b1 == write_enable)
+    else
     begin
-        memory_block[address] <= write_data;
+        if (1'b1 == write_enable)
+        begin
+            memory_block[address] = write_data;
+        end
         read_data <= memory_block[address];
     end
 end
