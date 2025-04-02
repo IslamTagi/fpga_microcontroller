@@ -49,10 +49,10 @@ reg  [15:0] pixelData;
 wire        pixelReady;
 reg         pixelWrite;
 
-reg [15:0] ram[76799:0];
+reg [15:0] ram[76799:0]; // Depth of 76800 as image is 320 x 240 pi
 initial
 begin
-	$readmemh("lcd_test_2.txt",ram); // Reads X image
+	$readmemh("lcd_test_2.txt",ram); // Reads image
 end
 
 //
@@ -137,19 +137,19 @@ always @ (posedge clock or posedge resetApp) begin
     end
 end
 
-// This a test pattern generated written to solve Task 3 in Lab 3.3
-// Swapped the direction of blue gradient
-reg [16:0] displayAddress;
+// This always block displays an image on the LCD screen
 always @ (posedge clock or posedge resetApp) begin
     if (resetApp) begin
         pixelData           <= 16'b0;
         xAddr               <= 8'b0;
         yAddr               <= 9'b0;
     end else if (pixelReady) begin
-        //X/Y Address are just the counter values
+        
+        //X/Y address are counter, they help us know our position on the LCD
         xAddr               <= xCount;
         yAddr               <= yCount;
-        //Image is displayed using full resolution of lcd screen
+        
+        //Image is displayed on LCD screen
         pixelData    <= ram[LCD_WIDTH*yAddr + xAddr];
     end
 end
