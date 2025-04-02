@@ -13,8 +13,8 @@ Toggling TRUE for 'newline' is recommended because we can see the number of rows
 match our resolution (or depth), then we know we have done this step correctly
 '''
 
-params = {'Input File Path': r"C:\Users\Abdelkarim\Downloads\lcd_test_100_133 (1).c",
-          'Output File Path': r"C:\Users\Abdelkarim\Desktop\ready_lcd_test_files\lcd_test.txt"
+params = {'Input File Path': r"C:\Users\Abdelkarim\Downloads\lcd_test_100_133.c",
+          'Output File Path': r"C:\Users\Abdelkarim\Workspace\ELEC5566M-Mini-Project-Group-3\lcd_test.txt"
 }
 
 
@@ -67,7 +67,7 @@ def clean_data(input_file, output_file, newline = False):
 
 # If 'newline' = TRUE =>  16-bit values will appear on separate rows (recommended)
 # If 'newline' = FALSE => 16-bit values will appear in one continuous row separated by a space
-clean_data(params['Input File Path'], params['Output File Path'], newline=False)
+clean_data(params['Input File Path'], params['Output File Path'], newline=True)
 
 
 
