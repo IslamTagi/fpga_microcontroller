@@ -10,7 +10,7 @@
 
 1. [Verilog Settings](#verilog-settings)  
 2. [Variable Naming Conventions](#variable-naming-conventions)  
-3. [Behavioural Logic Conventions](#behavioural-logic-conventions)  
+3. [Behavioural Formatting Conventions](#behavioural-formatting-conventions)  
 4. [Module File Example](#module-file-example)  
 
 <!-- TODO (IT): Add Test bench example -->
@@ -32,7 +32,7 @@ Check the `Insert space on Tab` box with a `Tab Size (in spaces)` of **4**
 | Inputs/Outputs| snake_case    | `example_input`   |
 | Registers     | snake_case    | `memory_register` |
 
-## Behavioural Logic Conventions
+## Behavioural Formatting Conventions
 
 Behavioural logic statements( `for` `if` `else` `case` `begin` `end`) should be on isolated lines. if statements should put the compared variable on the **right hand side** of equivalent statements for example:
 
@@ -52,9 +52,38 @@ begin
 end
 ```
 
+The same should be done for all brackets
+
+```verilog
+module ExampleModule
+#(
+    // brackets on new line for parameters
+)
+(
+
+    // brackets on new line for variables
+);
+
+// calling an external module with parameters
+ExampleModule2
+#(
+ .PARAM     (PARAM),
+)
+ModuleName
+(
+ .variable      (variable),
+);
+
+// calling an external module
+ExampleModule3 ExampleModule
+(
+ .variable      (variable),
+);
+```
+
 ## Module File Example
 
-For a module called `ExampleModule` in a file `ExampleModule.v` the header to the verilog file should look like:
+For a module called `ExampleModule` in a file `ExampleModule.v` the header to the Verilog file should look like:
 
 ```verilog
 /*
