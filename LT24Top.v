@@ -1,9 +1,9 @@
 /*
  * LT24 Test Pattern Top
  * ------------------------
- * By: Thomas Carpenter
+ * By: Abdelkarim Deesi
  * For: University of Leeds
- * Date: 13th February 2019
+ * Date: 02.04.2025
  *
  * Change Log
  * ----------
@@ -45,14 +45,16 @@ module LT24Top (
 //
 reg  [ 7:0] xAddr;
 reg  [ 8:0] yAddr;
+reg  [ 7:0] xAddr_IM;
+reg  [ 8:0] yAddr_IM;
 reg  [15:0] pixelData;
 wire        pixelReady;
 reg         pixelWrite;
 
-reg [15:0] ram[76799:0]; // Depth of 76800 as image is 320 x 240 pi
+reg [15:0] ram[13299:0]; // Depth of 13300 as image is 100 x 133 pi
 initial
 begin
-	$readmemh("lcd_test_2.txt",ram); // Reads image
+	$readmemh("lcd_test.txt",ram); // Reads RGB565 image file
 end
 
 //
@@ -60,6 +62,15 @@ end
 //
 localparam LCD_WIDTH  = 240;
 localparam LCD_HEIGHT = 320;
+//
+// Image location
+localparam IM_WIDTH = 100;
+localparam IM_HEIGHT = 133;
+localparam X_BEGIN = (LCD_WIDTH - IM_WIDTH) / 2;
+localparam X_END   = X_BEGIN + IM_WIDTH;
+localparam Y_BEGIN = (LCD_HEIGHT - IM_HEIGHT) / 2;
+localparam Y_END   = Y_BEGIN + IM_HEIGHT;
+//
 
 LT24Display #(
     .WIDTH       (LCD_WIDTH  ),
@@ -94,8 +105,9 @@ LT24Display #(
     .LT24LCDOn   (LT24LCDOn  )
 );
 
+
 //
-// X Counter
+// X Counter for LCD
 //
 wire [7:0] xCount;
 CounterNBit #(
@@ -109,7 +121,7 @@ CounterNBit #(
 );
 
 //
-// Y Counter
+// Y Counter for LCD
 //
 wire [8:0] yCount;
 wire yCntEnable = pixelReady && (xCount == (LCD_WIDTH-1));
@@ -122,6 +134,37 @@ CounterNBit #(
     .enable    (yCntEnable),
     .count_value(yCount    )
 );
+
+/*
+//
+// X Counter for image
+//
+wire [7:0] xCount_image;
+CounterNBit #(
+    .WIDTH    (          8),
+    .MAX_VALUE(IM_WIDTH-1)
+) xCounter_IM (
+    .clock     (clock     ),
+    .reset     (resetApp  ),
+    .enable    (pixelReady),
+    .count_value(xCount_image    )
+);
+
+//
+// Y Counter for image
+//
+wire [8:0] yCount_image;
+wire yCntEnable_image = pixelReady && (xCount_image == (IM_WIDTH-1));
+CounterNBit #(
+    .WIDTH    (           9),
+    .MAX_VALUE(IM_HEIGHT-1)
+) yCounter_IM (
+    .clock     (clock     ),
+    .reset     (resetApp  ),
+    .enable    (yCntEnable_image),
+    .count_value(yCount_image    )
+);
+*/
 
 //
 // Pixel Write
@@ -137,20 +180,30 @@ always @ (posedge clock or posedge resetApp) begin
     end
 end
 
-// This always block displays an image on the LCD screen
+// 
+// Display image on LCD screen
+//
 always @ (posedge clock or posedge resetApp) begin
     if (resetApp) begin
         pixelData           <= 16'b0;
         xAddr               <= 8'b0;
         yAddr               <= 9'b0;
+//        xAddr_IM            <= 8'b0;
+//        yAddr_IM            <= 9'b0;
     end else if (pixelReady) begin
         
-        //X/Y address are counter, they help us know our position on the LCD
+        //X/Y address are counters, they help us know our position on the LCD
         xAddr               <= xCount;
         yAddr               <= yCount;
         
         //Image is displayed on LCD screen
-        pixelData    <= ram[LCD_WIDTH*yAddr + xAddr];
+        if ((xCount >= X_BEGIN && xCount < X_END) && (yCount >= Y_BEGIN && yCount < Y_END)) begin
+//            xAddr_IM        <= xCount;
+//            yAddr_IM        <= yCount;
+            pixelData <= ram[IM_WIDTH * (yAddr-Y_BEGIN) + (xAddr-X_BEGIN)];
+        end else begin
+        pixelData <= 16'b1111000000001111;
+        end
     end
 end
 
