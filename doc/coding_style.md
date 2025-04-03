@@ -8,11 +8,49 @@
 
 ## Table of Contents
 
-1. [Module File Example](#module-file-example)  
+1. [Verilog Settings](#verilog-settings)  
+2. [Variable Naming Conventions](#variable-naming-conventions)  
+3. [Behavioural Logic Conventions](#behavioural-logic-conventions)  
+4. [Module File Example](#module-file-example)  
 
+<!-- TODO (IT): Add Test bench example -->
 
-<!-- TODO (IT): Add style per type ie module name: PascalCase -->
-<!-- TODO (IT): Add if-else blocks -->
+## Verilog Settings
+
+Tabs should be converted to spaces of size 4. </br>
+In Quartus if a file is open go to:
+`Tools` >> `Options...` >> `Text Editor`
+
+Check the `Insert space on Tab` box with a `Tab Size (in spaces)` of **4**
+
+## Variable Naming Conventions
+
+| Variable Type | Convention    | Example           |
+| ---           | ---           | ---               |
+| Module Name   | PascalCase    | `ModuleName`      |
+| Parameters    | CAPS_LOCK     | `MAX_LOAD`        |
+| Inputs/Outputs| snake_case    | `example_input`   |
+| Registers     | snake_case    | `memory_register` |
+
+## Behavioural Logic Conventions
+
+Behavioural logic statements( `for` `if` `else` `case` `begin` `end`) should be on isolated lines. if statements should put the compared variable on the **right hand side** of equivalent statements for example:
+
+```verilog
+if (1'b1 == compared_variable)
+begin
+    // if logic
+end
+else
+begin
+    // else logic
+end
+
+for (i=0; i<=4; i=i+1)
+begin
+    // for logic (notice spacing between statement_1; statement_2)
+end
+```
 
 ## Module File Example
 
@@ -74,7 +112,7 @@ begin
         begin
             register_name[i] <= {PARAM_1{1'b0}};
         end
-        read_data <= {PARAM_1{1'b0}};
+        example_output <= {PARAM_1{1'b0}};
     end
     else
     begin
