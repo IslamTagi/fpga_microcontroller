@@ -17,11 +17,10 @@
 
 ## Verilog Settings
 
-Tabs should be converted to spaces of size 4. </br>
-In Quartus if a file is open go to:
-`Tools` >> `Options...` >> `Text Editor`
-
-Check the `Insert space on Tab` box with a `Tab Size (in spaces)` of **4**
+Tabs should be converted to spaces of size 4.
+Steps:
+- In Quartus if a file is open go to `Tools` >> `Options...` >> `Text Editor`
+- Check the `Insert space on Tab` box with a `Tab Size (in spaces)` of **4**
 
 ## Variable Naming Conventions
 
@@ -34,7 +33,7 @@ Check the `Insert space on Tab` box with a `Tab Size (in spaces)` of **4**
 
 ## Behavioural Formatting Conventions
 
-Behavioural logic statements( `for` `if` `else` `case` `begin` `end`) should be on isolated lines. if statements should put the compared variable on the **right hand side** of equivalent statements for example:
+Behavioural logic statements( `for` `if` `else` `case` `begin` `end`) should be on isolated lines. `if` statements should put the compared variable on the **right hand side** of equivalent statements, for example:
 
 ```verilog
 if (1'b1 == compared_variable)
@@ -52,7 +51,7 @@ begin
 end
 ```
 
-The same should be done for all brackets
+The same should be done for all brackets. Notice how they are on different lines
 
 ```verilog
 module ExampleModule
@@ -60,7 +59,6 @@ module ExampleModule
     // brackets on new line for parameters
 )
 (
-
     // brackets on new line for variables
 );
 
@@ -83,7 +81,7 @@ ExampleModule3 ExampleModule
 
 ## Module File Example
 
-For a module called `ExampleModule` in a file `ExampleModule.v` the header to the Verilog file should look like:
+The following outlines a template header that can be used. In this example, a module called `ExampleModule` in a file `ExampleModule.v` should look like:
 
 ```verilog
 /*
