@@ -229,8 +229,9 @@ module ExampleModule
     output reg [PARAM_TWO-1:0]  example_bus
 );
 
-// small description of why register is needed 
-reg [PARAM_1-1:0] register_name [0:(1<<PARAM_TWO)-1]; // small description of internal register to side
+// small description of what group of registers are for 
+reg [PARAM_1-1:0] register_name [0:(1<<PARAM_TWO)-1]; // small description of internal register
+reg [PARAM_1-1:0] register_2 [0:(1<<PARAM_TWO)-1]; // small description of register 2
 integer i;
 
 always @ (posedge clock)
