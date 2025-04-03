@@ -136,6 +136,12 @@ CounterNBit #(
 );
 
 /*
+// The commented out sections were created when I was testing because I figured I had to make new
+x and y counters for once we enter the loop of where the image will be. I thought this
+becuase I realized that the original x and y counters are counting the coordinates of the
+LCD and couldn't be used to read each row of the lcd_test.txt file.
+I realised later that I could subtract the original x and y counter values by the 
+width and height of the image to get them to read from the start of the file
 //
 // X Counter for image
 //
@@ -197,12 +203,15 @@ always @ (posedge clock or posedge resetApp) begin
         yAddr               <= yCount;
         
         //Image is displayed on LCD screen
-        if ((xCount >= X_BEGIN && xCount < X_END) && (yCount >= Y_BEGIN && yCount < Y_END)) begin
+        if ((xCount >= X_BEGIN && xCount < X_END) && (yCount >= Y_BEGIN && yCount < Y_END))
+        begin
 //            xAddr_IM        <= xCount;
 //            yAddr_IM        <= yCount;
             pixelData <= ram[IM_WIDTH * (yAddr-Y_BEGIN) + (xAddr-X_BEGIN)];
-        end else begin
-        pixelData <= 16'b1111000000001111;
+        end
+        else 
+        begin
+            pixelData <= 16'b1111000000001111;
         end
     end
 end
