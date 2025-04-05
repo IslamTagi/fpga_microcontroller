@@ -38,8 +38,6 @@ module LT24Top (
 //
 reg  [ 7:0] xAddr;
 reg  [ 8:0] yAddr;
-reg  [ 7:0] xAddr_IM;
-reg  [ 8:0] yAddr_IM;
 reg  [15:0] pixelData;
 wire        pixelReady;
 reg         pixelWrite;
@@ -47,7 +45,7 @@ reg         pixelWrite;
 reg [15:0] large_image[13299:0]; // Depth of 13300 as image is 100 x 133 pi
 initial
 begin
-	$readmemh("lcd_test.txt",large_image); // Reads RGB565 image file
+	$readmemh("lcd_image_files/lcd_test_100_133.txt",large_image); // Reads RGB565 image file from lcd_image_files folder
 end
 
 //
@@ -132,9 +130,12 @@ CounterNBit #(
 // Pixel Write
 //
 always @ (posedge clock or posedge resetApp) begin
-    if (resetApp) begin
+    if (resetApp)
+    begin
         pixelWrite <= 1'b0;
-    end else begin
+    end
+    else 
+    begin
         //In this example we always set write high, and use pixelReady to detect when
         //to update the data.
         pixelWrite <= 1'b1;
@@ -146,11 +147,15 @@ end
 // Display image on LCD screen
 //
 always @ (posedge clock or posedge resetApp) begin
-    if (resetApp) begin
+    if (resetApp)
+    begin
         pixelData           <= 16'b0;
         xAddr               <= 8'b0;
         yAddr               <= 9'b0;
-    end else if (pixelReady) begin
+    end
+    else 
+    if (pixelReady)
+    begin
        
         //X/Y address are counters, they help us know our position on the LCD
         xAddr               <= xCount;
