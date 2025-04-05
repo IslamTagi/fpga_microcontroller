@@ -20,6 +20,7 @@ module LT24Top (
     input              clock,
     // - Global Reset
     input              globalReset,
+    input              image_state,
     // - Application Reset - for debug
     output             resetApp,
     
@@ -43,16 +44,21 @@ wire        pixelReady;
 reg         pixelWrite;
 
 reg [15:0] large_image[13299:0]; // Depth of 13300 as image is 100 x 133 pi
+reg [15:0] large_image_2[13299:0]; 
 initial
+
+// Read RGB565 image file from lcd_image_files folder
 begin
-	$readmemh("lcd_image_files/lcd_image_100_133.txt",large_image); // Reads RGB565 image file from lcd_image_files folder
+	$readmemh("lcd_image_files/lcd_image_100_133.txt",large_image);
+	$readmemh("lcd_image_files/lcd_image_100_133_greyscale.txt",large_image_2);
 end
 
 //
 // LCD Display
 //
-localparam LCD_WIDTH  = 240;
-localparam LCD_HEIGHT = 320;
+localparam LCD_WIDTH    = 240;
+localparam LCD_HEIGHT   = 320;
+localparam WHITE        = 16hFFFF;
 //
 // Image location
 localparam IM_WIDTH = 100;
@@ -164,18 +170,20 @@ always @ (posedge clock or posedge resetApp) begin
         //Image is displayed on LCD screen
         if ((xCount >= X_BEGIN && xCount < X_END) && (yCount >= Y_BEGIN && yCount < Y_END))
         begin
-            pixelData <= large_image[IM_WIDTH * (yAddr-Y_BEGIN) + (xAddr-X_BEGIN)];
+            if (image_state == 1'b0)
+            begin
+                pixelData <= large_image[IM_WIDTH * (yAddr-Y_BEGIN) + (xAddr-X_BEGIN)];
+            end
+            else
+            begin
+                pixelData <= large_image_2[IM_WIDTH * (yAddr-Y_BEGIN) + (xAddr-X_BEGIN)];
+            end
         end
-        else 
+        else
         begin
-            pixelData <= 16'b0000000000000000;
+            pixelData <= WHITE; // background is white
         end
     end
 end
 
 endmodule
-
-
-
-
-
