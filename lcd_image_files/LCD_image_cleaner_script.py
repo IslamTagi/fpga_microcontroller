@@ -13,8 +13,8 @@ Toggling TRUE for 'newline' is recommended because we can see the number of rows
 match our resolution (or depth), then we know we have done this step correctly
 '''
 
-params = {'Input File Path': r"C:\Users\Abdelkarim\Downloads\lcd_test_100_133.c",
-          'Output File Path': r"C:\Users\Abdelkarim\Workspace\ELEC5566M-Mini-Project-Group-3\lcd_test.txt"
+params = {'Input File Path': r"C:\Users\Abdelkarim\Downloads\lcd_test.c",
+          'Output File Path': r"C:\Users\Abdelkarim\Workspace\ELEC5566M-Unit3-el20ad\3-2-LT24TestProject\lcd_test.txt"
 }
 
 
