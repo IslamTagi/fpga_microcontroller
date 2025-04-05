@@ -1,26 +1,19 @@
 /*
- * LT24 Test Pattern Top
+ * LT24 Sprite Display
  * ------------------------
  * By: Abdelkarim Deesi
- * For: University of Leeds
+ * For: ELEC 5566M Mini-project
  * Date: 02.04.2025
- *
- * Change Log
- * ----------
- *  1.0 - Initial Design
- *  1.1 - Correct xAddr/yAddr pipe-lining to be in sync with pixelData.
  *
  * Short Description
  * -----------------
  * This module is designed to interface with the LT24 Display Module
- * from Terasic. It makes use of the LT24Display IP core to show a
- * simple test pattern on the display.
+ * from Terasic. It makes use of the LT24Display IP core to show images/sprites
+ * where I position them on the display.
  *
  */
 
  
- 
-
 module LT24Top (
     // Global Clock/Reset
     // - Clock
@@ -51,10 +44,10 @@ reg  [15:0] pixelData;
 wire        pixelReady;
 reg         pixelWrite;
 
-reg [15:0] ram[13299:0]; // Depth of 13300 as image is 100 x 133 pi
+reg [15:0] large_image[13299:0]; // Depth of 13300 as image is 100 x 133 pi
 initial
 begin
-	$readmemh("lcd_test.txt",ram); // Reads RGB565 image file
+	$readmemh("lcd_test.txt",large_image); // Reads RGB565 image file
 end
 
 //
@@ -166,7 +159,7 @@ always @ (posedge clock or posedge resetApp) begin
         //Image is displayed on LCD screen
         if ((xCount >= X_BEGIN && xCount < X_END) && (yCount >= Y_BEGIN && yCount < Y_END))
         begin
-            pixelData <= ram[IM_WIDTH * (yAddr-Y_BEGIN) + (xAddr-X_BEGIN)];
+            pixelData <= large_image[IM_WIDTH * (yAddr-Y_BEGIN) + (xAddr-X_BEGIN)];
         end
         else 
         begin
