@@ -45,7 +45,7 @@ reg         pixelWrite;
 reg [15:0] large_image[13299:0]; // Depth of 13300 as image is 100 x 133 pi
 initial
 begin
-	$readmemh("lcd_image_files/lcd_test_100_133.txt",large_image); // Reads RGB565 image file from lcd_image_files folder
+	$readmemh("lcd_image_files/lcd_image_100_133.txt",large_image); // Reads RGB565 image file from lcd_image_files folder
 end
 
 //
@@ -168,7 +168,7 @@ always @ (posedge clock or posedge resetApp) begin
         end
         else 
         begin
-            pixelData <= 16'b1111000000001111;
+            pixelData <= 16'b0000000000000000;
         end
     end
 end
