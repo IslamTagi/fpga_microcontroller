@@ -2,13 +2,19 @@
 
 This is the blank repository in which you must incrementally commit your code.
 
-For LCD_image_cleaner_script.py: 
+For image_converter.bash:
 
-Use the following two websites to (1) resize the image to the desired resolution 
-and (2) convert the image to RGB565. The script takes the file generated from 
-website 2 as an input and outputs a list that can used to display the image on the
-LCD screen
+Use it to convert PNG images to usable rgb565 files. 
 
-1. Resize - https://imageresizer.com/resize/download/67ed563dd5a34f0a354da076
-2. Convert to RGB565 - https://lvgl.io/tools/imageconverter
+Requirements:
+- Images must already be resized to the desired resolution. This website can be used: https://imageresizer.com/
 
+Steps: 
+1. Open UBUNTU terminal (can use WSL to access this)
+2. Enter the repositry directory (ELEC5566M-Mini-Project-Group-3)
+2. Execute the following lines 
+```bash
+cd ./lcd_image_files
+./image_converter.bash <image_name>.png
+```
+3. The output file will be created in the `lcd_image_files` folder and can be read by the fpga using the LT24SpriteDisplay.v module

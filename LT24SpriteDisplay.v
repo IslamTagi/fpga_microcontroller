@@ -1,27 +1,39 @@
 /*
- * LT24 Sprite Display
- * ------------------------
- * By: Abdelkarim Deesi
- * Date: 06.04.2025
- *
- * Short Description
- * -----------------
- * This module is designed to interface with the LT24 Display Module
- * from Terasic. It makes use of the LT24Display IP core to show images/sprites
- * where I position them on the display.
- *
+ LT24 Sprite Display
+ ------------------------
+ By: Abdelkarim Deesi
+ Date: 06.04.2025
+
+ Description
+ -----------------
+ This module is designed to interface with the LT24 Display Module
+ from Terasic. It makes use of the LT24Display IP core to show images/sprites
+ where I position them on the display.
+ 
+ Chip Parameters 
+ ------------
+ clock: functions on positive clock edge
+ global_reset: resets the screen to default setting
+ image_state: reads the input to determine what sprite image to display
+ 
+ reset_app: reset for user logic
+ lt24_wr_n: tells the screen to save new data
+ lt24_rd_n: tells the screen to send back data
+ lt24_cs_n: turns communication with the screen on or off
+ lt24_rs: tells the screen if we're sending a command or actual image data
+ lt24_reset_n: resets the screen
+ lt24_data: the actual data (colors, commands etc.) being sent to the screen
+ lt24_lcd_on: enable backlight
+ 
  */
 
  
-module LT24SpriteDisplay (
-    // clock
+module LT24SpriteDisplay
+(
     input              clock,
-    
-    // global reset
     input              global_reset,
     input              image_state,
     
-    // application reset
     output             reset_app,
     
     // lt24 interface
@@ -57,14 +69,15 @@ localparam LCD_HEIGHT   = 320;
 localparam WHITE        = 16'hFFFF;
 
 // image location
-localparam IM_WIDTH = 100;
-localparam IM_HEIGHT = 133;
-localparam X_BEGIN = (LCD_WIDTH - IM_WIDTH) / 2;
-localparam X_END   = X_BEGIN + IM_WIDTH;
-localparam Y_BEGIN = (LCD_HEIGHT - IM_HEIGHT) / 2;
-localparam Y_END   = Y_BEGIN + IM_HEIGHT;
+localparam IMAGE_WIDTH = 100;
+localparam IMAGE_HEIGHT = 133;
+localparam X_BEGIN = (LCD_WIDTH - IMAGE_WIDTH) / 2;
+localparam X_END   = X_BEGIN + IMAGE_WIDTH;
+localparam Y_BEGIN = (LCD_HEIGHT - IMAGE_HEIGHT) / 2;
+localparam Y_END   = Y_BEGIN + IMAGE_HEIGHT;
 
-LT24Display #(
+LT24Display
+#(
     .WIDTH       (LCD_WIDTH  ),
     .HEIGHT      (LCD_HEIGHT ),
     .CLOCK_FREQ  (50000000   )
@@ -106,7 +119,8 @@ LT24Display #(
 // x counter for lcd
 wire [7:0] x_count;
 
-CounterNBit #(
+CounterNBit
+#(
     .WIDTH    (          8),
     .MAX_VALUE(LCD_WIDTH-1)
 ) xCounter (
@@ -120,7 +134,8 @@ CounterNBit #(
 wire [8:0] y_count;
 wire y_count_enable = pixel_ready && (x_count == (LCD_WIDTH-1));
 
-CounterNBit #(
+CounterNBit
+#(
     .WIDTH    (           9),
     .MAX_VALUE(LCD_HEIGHT-1)
 ) yCounter (
@@ -131,22 +146,21 @@ CounterNBit #(
 );
 
 // pixel write
-always @ (posedge clock or posedge reset_app) begin
+always @ (posedge clock or posedge reset_app) 
+begin
     if (reset_app)
     begin
         pixel_write <= 1'b0;
     end
     else 
     begin
-        //In this example we always set write high, and use pixel_ready to detect when
-        //to update the data.
         pixel_write <= 1'b1;
-        //You could also control pixel_write and pixel_data in a State Machine.
     end
 end
  
 // display image on lcd screen
-always @ (posedge clock or posedge reset_app) begin
+always @ (posedge clock or posedge reset_app)
+begin
     if (reset_app)
     begin
         pixel_data              <= 16'b0;
@@ -167,11 +181,11 @@ always @ (posedge clock or posedge reset_app) begin
             // if user input is low, display image 1, if high, display image 2
             if (image_state == 1'b0)
             begin
-                pixel_data <= large_image[IM_WIDTH * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
+                pixel_data <= large_image[IMAGE_WIDTH * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
             end
             else
             begin
-                pixel_data <= large_image_2[IM_WIDTH * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
+                pixel_data <= large_image_2[IMAGE_WIDTH * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
             end
         end
         else
