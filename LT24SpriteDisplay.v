@@ -81,7 +81,9 @@ LT24Display
     .WIDTH       (LCD_WIDTH  ),
     .HEIGHT      (LCD_HEIGHT ),
     .CLOCK_FREQ  (50000000   )
-) Display (
+) 
+Display 
+(
     // clock and reset in
     .clock       (clock      ),
     .globalReset (global_reset),
@@ -123,7 +125,9 @@ CounterNBit
 #(
     .WIDTH    (          8),
     .MAX_VALUE(LCD_WIDTH-1)
-) xCounter (
+) 
+xCounter 
+(
     .clock     (clock     ),
     .reset     (resetApp  ),
     .enable    (pixel_ready),
@@ -138,7 +142,9 @@ CounterNBit
 #(
     .WIDTH    (           9),
     .MAX_VALUE(LCD_HEIGHT-1)
-) yCounter (
+) 
+yCounter 
+(
     .clock     (clock     ),
     .reset     (reset_app  ),
     .enable    (y_count_enable),
