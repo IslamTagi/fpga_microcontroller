@@ -59,8 +59,8 @@ initial
 
 // read rgb565 image file from lcd_image_files folder
 begin
-	$readmemh("lcd_image_files/lcd_image_100_133.txt",large_image);
-	$readmemh("lcd_image_files/lcd_image_100_133_greyscale.txt",large_image_2);
+    $readmemh("lcd_image_files/lcd_image_100_133.txt",large_image);
+    $readmemh("lcd_image_files/lcd_image_100_133_greyscale.txt",large_image_2);
 end
 
 // lcd display
