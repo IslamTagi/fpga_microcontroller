@@ -26,17 +26,17 @@ localparam X_INDEX = 0;
 localparam Y_INDEX = 1;
 
 //inputs
-reg [WORD_SIZE-1:0]     x;
-reg [WORD_SIZE-1:0]     y;
-reg [1:0]               zero_input;
-reg [1:0]               negate_input;
-reg                     function_switch;
-reg                     negate_output;
+reg signed [WORD_SIZE-1:0]  x;
+reg signed [WORD_SIZE-1:0]  y;
+reg [1:0]                   zero_input;
+reg [1:0]                   negate_input;
+reg                         function_switch;
+reg                         negate_output;
 
 //outputs
-wire                    zero_flag;
-wire                    negative_flag;
-wire [WORD_SIZE-1:0]    computed_output;
+wire                        zero_flag;
+wire                        negative_flag;
+wire signed [WORD_SIZE-1:0] computed_output;
 
 ArithmeticLogicUnit
 #(
@@ -71,7 +71,7 @@ begin
     negate_output   = 1'b0;
     $display("Module Reset"); 
     #10;
-    if(computed_output == 16'0)
+    if(computed_output == 16'h0)
     begin
         $display("TEST 1:1 OUTPUT ZERO SUCCESS"); 
     end
@@ -81,11 +81,11 @@ begin
     end
     if(zero_flag == 1'b1)
     begin
-        $display("TEST 1:2 OUTPUT ZERO SUCCESS"); 
+        $display("TEST 1:2 ZERO FLAG SUCCESS"); 
     end
     else
     begin
-        $display("TEST 1:2 OUTPUT ZERO FAIL"); 
+        $display("TEST 1:2 ZERO FLAG FAIL"); 
     end
     
     // TEST 2 - outputting input value
@@ -106,8 +106,8 @@ begin
     end
     
     // TEST 3 - flag checking
-    x = 16'hF000;
-    y = 16'hFFFF;
+    x = 16'hF00;
+    y = 16'hFFF;
     zero_input      = 2'b0;
     negate_input[X_INDEX] = 1'b0;
     negate_input[Y_INDEX] = 1'b1; // y = -y
