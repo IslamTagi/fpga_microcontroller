@@ -10,7 +10,8 @@ Requirements:
 - Images must already be resized to the desired resolution. This website can be used: https://imageresizer.com/
 
 Steps: 
-1. Open UBUNTU terminal (can use WSL to access this)
+1. Add the appropriately sized image to the repository folder under lcd_image_files
+1. Open UBUNTU terminal (can use WSL to access this) - We need ubuntu for the bash file
 2. Enter the repositry directory (ELEC5566M-Mini-Project-Group-3)
 2. Execute the following lines 
 ```bash
