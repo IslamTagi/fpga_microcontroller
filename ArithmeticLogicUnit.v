@@ -59,8 +59,8 @@ localparam ADD_2S_COMPLIMENT    = 1'b1;
 // carry intermediate x and y values
 reg [WORD_SIZE-1:0] zeroed_outputs [1:0];   // post zero_input
 reg [WORD_SIZE-1:0] negated_outputs [1:0];  // post negate_input
-reg [WORD_SIZE-1:0] function_output;  // post function_switch
-reg [WORD_SIZE-1:0] temp_output;  // for processing output flags
+reg [WORD_SIZE-1:0] function_output;        // post function_switch
+reg [WORD_SIZE-1:0] temp_output;            // for processing output flags
 
 
 always @ (*) 
