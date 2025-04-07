@@ -22,12 +22,16 @@
  
 */
 
-module RandomAccessMemory 
+module RandomAccessMemory
 #(
     parameter   WORD_SIZE                     = 8,
     parameter   INTERNAL_STATE_ADDRESS_SIZE   = 3,
     parameter   GENERAL_MEMORY_ADDRESS_SIZE   = 3,
-    parameter   PERIPHERALS_ADDRESS_SIZE      = 3
+    parameter   PERIPHERALS_ADDRESS_SIZE      = 3,
+    parameter   TOTAL_ADDRESS_SIZE =    INTERNAL_STATE_ADDRESS_SIZE + 
+                                        GENERAL_MEMORY_ADDRESS_SIZE + 
+                                        PERIPHERALS_ADDRESS_SIZE
+
 ) 
 (
     //  sequential parameters
@@ -41,9 +45,6 @@ module RandomAccessMemory
     output reg [WORD_SIZE-1:0]        read_data
 );
 
-localparam TOTAL_ADDRESS_SIZE = INTERNAL_STATE_ADDRESS_SIZE + 
-                                GENERAL_MEMORY_ADDRESS_SIZE + 
-                                PERIPHERALS_ADDRESS_SIZE;
 
 //  a register to route the read/write to the correct partition
 reg  [2:0]                      partition_selector;
@@ -109,7 +110,6 @@ begin
     begin
         partition_selector = 3'b0;
         routed_address = 3'b0;
-        
     end
     else
         begin
@@ -134,14 +134,14 @@ begin
     end
 end
 
-always @ *
+always @ (partition_selector)
 begin
     case(partition_selector)
         3'b001:     read_data <= read_outputs[0];
         3'b010:     read_data <= read_outputs[1];
         3'b100:     read_data <= read_outputs[2];
         default:    read_data <= {WORD_SIZE{1'b0}};
-    endcase;
+    endcase
     
 end
 
