@@ -130,7 +130,7 @@ begin
     write_enable = 1'b1;
     address = 16'hXXXX;
     clock = 1'b1;
-    #10
+    #10;
     if(read_data == 16'h0000) // --> not overwritten because not clocked
     begin
         $display("TEST 3:1 RESET SUCCESS"); 
@@ -142,6 +142,30 @@ begin
     clock = 1'b0;
     reset = 1'b0;
     write_enable = 1'b0;
+    
+    
+    // TEST 4 - writing first
+    #10;
+    reset = 1'b0;
+    write_enable = 1'b1;
+    write_data = 16'hF00D;
+    address = 16'h0;
+    clock = 1'b1;
+    #10;
+    if(read_data == 16'hF00D)
+    begin
+        $display("TEST 3:1 REGISTER 0 SUCCESS"); 
+    end
+    else
+    begin
+        $display("TEST 3:1 REGISTER 0 FAIL"); 
+    end
+    clock = 1'b0;
+    reset = 1'b0;
+    write_enable = 1'b0;
+    
+    
+    
     
 end
 
