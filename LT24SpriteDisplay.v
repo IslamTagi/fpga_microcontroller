@@ -78,48 +78,6 @@ localparam WHITE        = 16'hFFFF;
 localparam X_END   = X_BEGIN + IMAGE_WIDTH;
 localparam Y_END   = Y_BEGIN + IMAGE_HEIGHT;
 
-LT24Display
-#(
-    .WIDTH       (LCD_WIDTH  ),
-    .HEIGHT      (LCD_HEIGHT ),
-    .CLOCK_FREQ  (50000000   )
-) 
-Display 
-(
-    // clock and reset in
-    .clock       (clock      ),
-    .globalReset (global_reset),
-    
-    // reset for user logic
-    .resetApp    (reset_app   ),
-    
-    // pixel interface
-    .xAddr       (x_address      ),
-    .yAddr       (y_address      ),
-    .pixelData   (pixel_data  ),
-    .pixelWrite  (pixel_write ),
-    .pixelReady  (pixel_ready ),
-    
-    // use pixel addressing mode
-    .pixelRawMode(1'b0       ),
-    
-    // unused command interface
-    .cmdData     (8'b0       ),
-    .cmdWrite    (1'b0       ),
-    .cmdDone     (1'b0       ),
-    .cmdReady    (           ),
-    
-    // display connections
-    .LT24Wr_n    (lt24_wr_n   ),
-    .LT24Rd_n    (lt24_rd_n   ),
-    .LT24CS_n    (lt24_cs_n   ),
-    .LT24RS      (lt24_rs     ),
-    .LT24Reset_n (lt24_reset_n),
-    .LT24Data    (lt24_data   ),
-    .LT24LCDOn   (lt24_lcd_on  )
-);
-
-
 // x counter for lcd
 wire [7:0] x_count;
 
