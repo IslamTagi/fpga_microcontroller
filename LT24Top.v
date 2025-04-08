@@ -98,6 +98,6 @@ sprite_1
     .pixel_data(sprite1_pixel)
 );
 
-assign pixel_data = sprite1_pixel;
+// assign pixel_data = sprite1_pixel;
 
 endmodule
