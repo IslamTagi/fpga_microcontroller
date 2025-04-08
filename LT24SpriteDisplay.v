@@ -16,7 +16,7 @@
  global_reset: resets the screen to default setting
  image_state: reads the input to determine what sprite image to display
  
- reset_app: reset for user logic
+ global_reset: reset for user logic
  lt24_wr_n: tells the screen to save new data
  lt24_rd_n: tells the screen to send back data
  lt24_cs_n: turns communication with the screen on or off
@@ -36,28 +36,16 @@ module LT24SpriteDisplay
     parameter Y_BEGIN = 0
 )
 (
-    input              clock,
-    input              global_reset,
-    input              image_state,
+    input               clock,
+    input               global_reset,
+    input               image_state,
+    input               pixel_ready,
     
-    output reg  [15:0]  pixel_data
+    output reg          pixel_write,
+    output reg  [15:0]  pixel_data,
+    output reg  [ 7:0]  x_address,
+    output reg  [ 8:0]  y_address
 );
-
-// local variables
-reg  [ 7:0] x_address;
-reg  [ 8:0] y_address;
-wire        pixel_ready;
-reg         pixel_write;
-
-reg [15:0] large_image[13299:0]; // Depth of 13300 as image is 100 x 133 pi
-reg [15:0] large_image_2[13299:0]; 
-initial
-
-// read rgb565 image file from lcd_image_files folder
-begin
-    $readmemh("lcd_image_files/lcd_image_100_133.txt",large_image);
-    $readmemh("lcd_image_files/lcd_image_100_133_greyscale.txt",large_image_2);
-end
 
 // lcd display
 localparam LCD_WIDTH    = 240;
@@ -67,6 +55,18 @@ localparam WHITE        = 16'hFFFF;
 // image location
 localparam X_END   = X_BEGIN + IMAGE_WIDTH;
 localparam Y_END   = Y_BEGIN + IMAGE_HEIGHT;
+
+// local variables
+
+reg [15:0] large_image[13299:0]; // Depth of 13300 as image is 100 x 133 pi
+reg [15:0] large_image_2[13299:0];
+
+// read rgb565 image file from lcd_image_files folder
+initial
+begin
+    $readmemh("lcd_image_files/lcd_image_100_133.txt",large_image);
+    $readmemh("lcd_image_files/lcd_image_100_133_greyscale.txt",large_image_2);
+end
 
 // x counter for lcd
 wire [7:0] x_count;
@@ -79,7 +79,7 @@ CounterNBit
 xCounter 
 (
     .clock     (clock     ),
-    .reset     (resetApp  ),
+    .reset     (global_reset  ),
     .enable    (pixel_ready),
     .count_value(x_count    )
 );
@@ -96,15 +96,15 @@ CounterNBit
 yCounter 
 (
     .clock     (clock     ),
-    .reset     (reset_app  ),
+    .reset     (global_reset  ),
     .enable    (y_count_enable),
     .count_value(y_count    )
 );
 
 // pixel write
-always @ (posedge clock or posedge reset_app) 
+always @ (posedge clock or posedge global_reset) 
 begin
-    if (reset_app)
+    if (global_reset)
     begin
         pixel_write <= 1'b0;
     end
@@ -115,9 +115,9 @@ begin
 end
  
 // display image on lcd screen
-always @ (posedge clock or posedge reset_app)
+always @ (posedge clock or posedge global_reset)
 begin
-    if (reset_app)
+    if (global_reset)
     begin
         pixel_data              <= 16'b0;
         x_address               <= 8'b0;

@@ -29,17 +29,24 @@
     output             lt24_lcd_on
  );
  
+
+// lcd display
+localparam LCD_WIDTH    = 240;
+localparam LCD_HEIGHT   = 320;
+
  // Image properties
 localparam IMAGE_WIDTH = 100;
 localparam IMAGE_HEIGHT = 133;
 localparam X_1_BEGIN = (LCD_WIDTH - IMAGE_WIDTH) / 2; // Must be under 240 
 localparam Y_1_BEGIN = (LCD_HEIGHT - IMAGE_HEIGHT) / 2; // Must be under 320
 
-// lcd display
-localparam LCD_WIDTH    = 240;
-localparam LCD_HEIGHT   = 320;
+wire [15:0] sprite1_pixel;
 
-wire [15:0] sprite1_pixel; // this will hold the 16 bit rgb565 value
+wire        pixel_ready;
+wire        pixel_write;
+wire [15:0] pixel_data; // this will hold the 16 bit rgb565 value
+wire [7:0]  x_address;
+wire [8:0]  y_address;
 
 // instantiate display module
 LT24Display
@@ -95,9 +102,15 @@ sprite_1
     .clock(clock),
     .global_reset(reset),
     .image_state(image_1_input),
-    .pixel_data(sprite1_pixel)
+    .pixel_ready    (pixel_ready),
+    
+    .pixel_write    (pixel_write),
+    .pixel_data(sprite1_pixel),
+    .x_address  (x_address),
+    .y_address  (y_address)
 );
 
-// assign pixel_data = sprite1_pixel;
+// assign pixel_data = (pixel_ready) ? sprite1_pixel : 16'hF60F;
+assign pixel_data = sprite1_pixel;
 
 endmodule
