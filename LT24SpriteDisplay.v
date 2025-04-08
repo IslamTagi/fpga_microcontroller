@@ -32,30 +32,20 @@ module LT24SpriteDisplay
 #(
     parameter IMAGE_WIDTH = 100,
     parameter IMAGE_HEIGHT = 133,
-    parameter X_BEGIN = (LCD_WIDTH - IMAGE_WIDTH) / 2,
-    parameter Y_BEGIN = (LCD_HEIGHT - IMAGE_HEIGHT) / 2
+    parameter X_BEGIN = 0,
+    parameter Y_BEGIN = 0
 )
 (
     input              clock,
     input              global_reset,
     input              image_state,
     
-    output             reset_app,
-    
-    // lt24 interface
-    output             lt24_wr_n,
-    output             lt24_rd_n,
-    output             lt24_cs_n,
-    output             lt24_rs,
-    output             lt24_reset_n,
-    output [     15:0] lt24_data,
-    output             lt24_lcd_on
+    output reg  [15:0]  pixel_data
 );
 
 // local variables
 reg  [ 7:0] x_address;
 reg  [ 8:0] y_address;
-reg  [15:0] pixel_data;
 wire        pixel_ready;
 reg         pixel_write;
 
