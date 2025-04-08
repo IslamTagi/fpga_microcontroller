@@ -8,7 +8,7 @@
  -----------------
  This module is designed to interface with the LT24 Display Module
  from Terasic. It makes use of the LT24Display IP core to show images/sprites
- where I position them on the display.
+ on the LCD screen.
  
  Chip Parameters 
  ------------
@@ -29,6 +29,12 @@
 
  
 module LT24SpriteDisplay
+#(
+    parameter IMAGE_WIDTH = 100,
+    parameter IMAGE_HEIGHT = 133,
+    parameter X_BEGIN = (LCD_WIDTH - IMAGE_WIDTH) / 2,
+    parameter Y_BEGIN = (LCD_HEIGHT - IMAGE_HEIGHT) / 2
+)
 (
     input              clock,
     input              global_reset,
@@ -69,11 +75,7 @@ localparam LCD_HEIGHT   = 320;
 localparam WHITE        = 16'hFFFF;
 
 // image location
-localparam IMAGE_WIDTH = 100;
-localparam IMAGE_HEIGHT = 133;
-localparam X_BEGIN = (LCD_WIDTH - IMAGE_WIDTH) / 2;
 localparam X_END   = X_BEGIN + IMAGE_WIDTH;
-localparam Y_BEGIN = (LCD_HEIGHT - IMAGE_HEIGHT) / 2;
 localparam Y_END   = Y_BEGIN + IMAGE_HEIGHT;
 
 LT24Display
