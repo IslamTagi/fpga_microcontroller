@@ -19,7 +19,6 @@
     input clock,
     input reset,
     input image_1_input,
-    input image_2_input,
     
     output             lt24_wr_n,
     output             lt24_rd_n,
@@ -33,9 +32,16 @@
  // Image properties
 localparam IMAGE_WIDTH = 100;
 localparam IMAGE_HEIGHT = 133;
-localparam X_1_BEGIN = 0; // Must be under 240 
-localparam Y_1_BEGIN = 0; // Must be under 320
+localparam X_1_BEGIN = (LCD_WIDTH - IMAGE_WIDTH) / 2; // Must be under 240 
+localparam Y_1_BEGIN = (LCD_HEIGHT - IMAGE_HEIGHT) / 2; // Must be under 320
 
+// lcd display
+localparam LCD_WIDTH    = 240;
+localparam LCD_HEIGHT   = 320;
+
+wire [15:0] sprite1_pixel; // this will hold the 16 bit rgb565 value
+
+// instantiate display module
 LT24Display
 #(
     .WIDTH       (LCD_WIDTH  ),
@@ -46,10 +52,10 @@ Display
 (
     // clock and reset in
     .clock       (clock      ),
-    .globalReset (global_reset),
+    .globalReset (reset),
     
     // reset for user logic
-    .resetApp    (reset_app   ),
+    .resetApp    (             ),
     
     // pixel interface
     .xAddr       (x_address      ),
@@ -79,16 +85,19 @@ Display
 
 LT24SpriteDisplay
 #(
-    .IMAGE_WIDTH (       IMAGE_WIDTH),
+    .IMAGE_WIDTH  (       IMAGE_WIDTH),
     .IMAGE_HEIGHT (      IMAGE_HEIGHT),
-    .X_BEGIN        (      X_1_BEGIN),
-    .Y_BEGIN        (      Y_1_BEGIN)
+    .X_BEGIN         (      X_1_BEGIN),
+    .Y_BEGIN         (      Y_1_BEGIN)
 ) 
 sprite_1
 (
     .clock(clock),
     .global_reset(reset),
-    .image_state(image_1_input)
+    .image_state(image_1_input),
+    .pixel_data(sprite1_pixel)
 );
+
+assign pixel_data = sprite1_pixel;
 
 endmodule
