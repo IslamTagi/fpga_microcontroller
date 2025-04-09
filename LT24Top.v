@@ -48,18 +48,19 @@ localparam LCD_HEIGHT   = 320;
  // Image properties
 localparam IMAGE_WIDTH = 100;
 localparam IMAGE_HEIGHT = 133;
-localparam X_1_BEGIN = 0; // Must be under 240 
-localparam X_2_BEGIN = 110; // Must be under 240 
-localparam Y_1_BEGIN = 0; // Must be under 240 
-localparam Y_2_BEGIN = 150; // Must be under 320
+//localparam X_1_BEGIN = 0; // Must be under 240 
+//localparam X_2_BEGIN = 110; // Must be under 240 
+//localparam Y_1_BEGIN = 0; // Must be under 240 
+//localparam Y_2_BEGIN = 150; // Must be under 320
 
-wire [15:0] sprite_1_pixel;
-wire [15:0] sprite_2_pixel;
+//wire [15:0] sprite_1_pixel;
+//wire [15:0] sprite_2_pixel;
+//wire [15:0] sprite_pixel [1:0];
 
 wire        reset_app;
 wire        pixel_ready;
-wire        pixel_1_write;
-wire        pixel_2_write;
+//wire        pixel_1_write;
+//wire        pixel_2_write;
 wire        pixel_write;
 wire [15:0] pixel_data; // this will hold the 16 bit rgb565 value
 wire [7:0]  x_address;
@@ -143,6 +144,8 @@ yCounter
     .count_value(y_count    )
 );
 
+/*
+
 LT24SpriteDisplay
 #(
     .IMAGE_WIDTH  (       IMAGE_WIDTH),
@@ -182,8 +185,51 @@ sprite_2
     .x_address  (x_count),
     .y_address  (y_count)
 );
+*/
+localparam N = 2;
 
-assign pixel_write = pixel_1_write & pixel_2_write;
-assign pixel_data = sprite_1_pixel & sprite_2_pixel;
+reg [7:0] x_begin [1:0];
+reg [7:0] y_begin [1:0];
+wire [15:0] sprite_pixel [1:0];
+wire [15:0] pixel_image_write [1:0];
+
+
+initial 
+begin
+    x_begin[0] = 0;
+    x_begin[1] = 110;
+    
+    y_begin[0] = 0;
+    y_begin[1] = 150;
+end
+
+generate
+    genvar i;
+    for (i = 0; i < N; i = i + 1)
+    begin : identical_sprite_display
+        LT24SpriteDisplay
+        #(
+            .IMAGE_WIDTH  (       IMAGE_WIDTH),
+            .IMAGE_HEIGHT (      IMAGE_HEIGHT),
+            .X_BEGIN         (      x_begin[i]),
+            .Y_BEGIN         (      y_begin[i])
+        ) 
+        sprite_2
+        (
+            .clock(clock),
+            .global_reset(global_reset),
+            .reset_app (reset_app),
+            .image_state(~image_1_input),
+            .pixel_ready    (pixel_ready),
+            .pixel_write    (pixel_image_write[i]),
+            .pixel_data(sprite_pixel[i]),
+            .x_address  (x_count),
+            .y_address  (y_count)
+        ); 
+    end
+endgenerate
+
+assign pixel_write = pixel_image_write[0] & pixel_image_write[1];
+assign pixel_data = sprite_pixel[0] & sprite_pixel[1];
 
 endmodule
