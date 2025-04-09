@@ -17,13 +17,7 @@
  image_state: reads the input to determine what sprite image to display
  
  global_reset: reset for user logic
- lt24_wr_n: tells the screen to save new data
- lt24_rd_n: tells the screen to send back data
- lt24_cs_n: turns communication with the screen on or off
- lt24_rs: tells the screen if we're sending a command or actual image data
- lt24_reset_n: resets the screen
- lt24_data: the actual data (colors, commands etc.) being sent to the screen
- lt24_lcd_on: enable backlight
+
  
  */
 
@@ -38,13 +32,14 @@ module LT24SpriteDisplay
 (
     input               clock,
     input               global_reset,
+    input               reset_app,
     input               image_state,
     input               pixel_ready,
     
     output reg          pixel_write,
     output reg  [15:0]  pixel_data,
-    output reg  [ 7:0]  x_address,
-    output reg  [ 8:0]  y_address
+    input  [ 7:0]  x_address,
+    input [ 8:0]  y_address
 );
 
 // lcd display
@@ -68,43 +63,11 @@ begin
     $readmemh("lcd_image_files/lcd_image_100_133_greyscale.txt",large_image_2);
 end
 
-// x counter for lcd
-wire [7:0] x_count;
-
-CounterNBit
-#(
-    .WIDTH    (          8),
-    .MAX_VALUE(LCD_WIDTH-1)
-) 
-xCounter 
-(
-    .clock     (clock     ),
-    .reset     (global_reset  ),
-    .enable    (pixel_ready),
-    .count_value(x_count    )
-);
-
-// y counter for lcd
-wire [8:0] y_count;
-wire y_count_enable = pixel_ready && (x_count == (LCD_WIDTH-1));
-
-CounterNBit
-#(
-    .WIDTH    (           9),
-    .MAX_VALUE(LCD_HEIGHT-1)
-) 
-yCounter 
-(
-    .clock     (clock     ),
-    .reset     (global_reset  ),
-    .enable    (y_count_enable),
-    .count_value(y_count    )
-);
 
 // pixel write
-always @ (posedge clock or posedge global_reset) 
+always @ (posedge clock or posedge reset_app) 
 begin
-    if (global_reset)
+    if (1'b1 == reset_app)
     begin
         pixel_write <= 1'b0;
     end
@@ -115,24 +78,17 @@ begin
 end
  
 // display image on lcd screen
-always @ (posedge clock or posedge global_reset)
+always @ (posedge clock or posedge reset_app)
 begin
-    if (global_reset)
+    if (reset_app)
     begin
         pixel_data              <= 16'b0;
-        x_address               <= 8'b0;
-        y_address               <= 9'b0;
     end
-    else 
-    if (pixel_ready)
+    else if (1'b1 == pixel_ready)
     begin
-       
-        // x/y address are counters, they help us know our position on the lcd
-        x_address               <= x_count;
-        y_address               <= y_count;
         
         // image is displayed on lcd screen
-        if ((x_count >= X_BEGIN && x_count < X_END) && (y_count >= Y_BEGIN && y_count < Y_END))
+        if ((x_address >= X_BEGIN && x_address < X_END) && (y_address >= Y_BEGIN && y_address < Y_END))
         begin
             // if user input is low, display image 1, if high, display image 2
             if (image_state == 1'b0)
