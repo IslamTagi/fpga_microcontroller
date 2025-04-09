@@ -123,6 +123,56 @@ begin
         $display("TEST 3:1 NEGATIVE FLAG FAIL"); 
     end
     
+    // TEST 4 - checking arithmetic
+    x = 9;
+    y = 10;
+    zero_input      = 2'b0;
+    negate_input[X_INDEX] = 1'b0;
+    negate_input[Y_INDEX] = 1'b1; // y = -y
+    function_switch = 1'b1; // x + (-y)
+    negate_output = 1'b0;
+    #10;
+    if(computed_output == -1)
+    begin
+        $display("TEST 4:1 SUBTRACTION SUCCESS"); 
+    end
+    else
+    begin
+        $display("TEST 4:1 SUBTRACTION FAIL"); 
+    end
+    
+    x = 9;
+    y = 10;
+    zero_input      = 2'b0;
+    negate_input      = 2'b0;
+    function_switch = 1'b1; // x + y
+    negate_output = 1'b0;
+    #10;
+    if(computed_output == 19)
+    begin
+        $display("TEST 4:2 ADDITION SUCCESS"); 
+    end
+    else
+    begin
+        $display("TEST 4:2 ADDITION FAIL"); 
+    end
+    
+    x = 16'hF0F0;
+    y = 16'h0F0F;
+    zero_input      = 2'b0;
+    negate_input      = 2'b0;
+    function_switch = 1'b0; // x & y
+    negate_output = 1'b0;
+    #10;
+    if(computed_output == 0)
+    begin
+        $display("TEST 4:3 AND SUCCESS"); 
+    end
+    else
+    begin
+        $display("TEST 4:3 AND FAIL"); 
+    end
+    
 end
 
 endmodule
