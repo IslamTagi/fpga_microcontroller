@@ -12,12 +12,20 @@
  
  Chip Parameters 
  ------------
+ IMAGE_WIDTH: width of image inputted by user
+ IMAGE_HEIGHT: height of imnage inputted by user in top level
+ X_BEGIN: beginning position of image in x
+ Y_BEGIN: beginning position of image in y
+ 
  clock: functions on positive clock edge
  global_reset: resets the screen to default setting
+ reset_app: resets user logic
  image_state: reads the input to determine what sprite image to display
- 
- global_reset: reset for user logic
-
+ pixel_ready: 
+ x_address: position in x
+ y_address: position in y 
+ pixel_write: gives the green light to write on a pixel
+ pixel_data: holds the 16 bit rgb565 value of the pixel
  
  */
 
@@ -84,8 +92,8 @@ begin
     begin
         pixel_data              <= 16'b0;
     end
-    else if (1'b1 == pixel_ready)
-    begin
+  else if (1'b1 == pixel_ready)
+  begin
         
         // image is displayed on lcd screen
         if ((x_address >= X_BEGIN && x_address < X_END) && (y_address >= Y_BEGIN && y_address < Y_END))

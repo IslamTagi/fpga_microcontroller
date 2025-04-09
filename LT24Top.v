@@ -11,6 +11,17 @@
  
  Chip Parameters 
  ------------
+ clock: functions on positive clock edge
+ global_reset: resets the screen to default setting
+ image_1_input: input state for image, currently a button, later will be receiving commands from various parts of hte microcontroller
+ 
+ lt24_wr_n: tells the screen to save new data
+ lt24_rd_n: tells the screen to send back data
+ lt24_cs_n: turns communication with the screen on or off
+ lt24_rs: tells the screen if we're sending a command or actual image data
+ lt24_reset_n: resets the screen
+ lt24_data: the actual data (colors, commands etc.) being sent to the screen
+ lt24_lcd_on: enable backlight
  
  */
  
@@ -132,8 +143,6 @@ yCounter
     .count_value(y_count    )
 );
 
-
-
 LT24SpriteDisplay
 #(
     .IMAGE_WIDTH  (       IMAGE_WIDTH),
@@ -168,7 +177,6 @@ sprite_2
     .reset_app (reset_app),
     .image_state(~image_1_input),
     .pixel_ready    (pixel_ready),
-    
     .pixel_write    (pixel_2_write),
     .pixel_data(sprite_2_pixel),
     .x_address  (x_count),
@@ -178,13 +186,4 @@ sprite_2
 assign pixel_write = pixel_1_write & pixel_2_write;
 assign pixel_data = sprite_1_pixel & sprite_2_pixel;
 
-/*always @ (posedge clock or posedge reset)
-begin
-    if (1'b1 == reset)
-    begin
-        x_count               <= 8'b0;
-        y_count               <= 9'b0;
-    end
-end
-*/
 endmodule
