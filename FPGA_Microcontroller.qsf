@@ -57,10 +57,15 @@ set_global_assignment -name MAX_CORE_JUNCTION_TEMP 85
 set_global_assignment -name POWER_PRESET_COOLING_SOLUTION "23 MM HEAT SINK WITH 200 LFPM AIRFLOW"
 set_global_assignment -name POWER_BOARD_THERMAL_MODEL "NONE (CONSERVATIVE)"
 set_global_assignment -name EDA_TEST_BENCH_ENABLE_STATUS TEST_BENCH_MODE -section_id eda_simulation
-set_global_assignment -name EDA_NATIVELINK_SIMULATION_TEST_BENCH MemoryInterface_tb -section_id eda_simulation
+set_global_assignment -name EDA_NATIVELINK_SIMULATION_TEST_BENCH ArithmeticLogicUnit_tb -section_id eda_simulation
 set_global_assignment -name EDA_TEST_BENCH_NAME MemoryInterface_tb -section_id eda_simulation
 set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id MemoryInterface_tb
 set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME MemoryInterface_tb -section_id MemoryInterface_tb
+set_global_assignment -name VERILOG_FILE test_benches/ArithmeticLogicUnit_tb.v
+set_global_assignment -name VERILOG_FILE ArithmeticLogicUnit.v
+set_global_assignment -name EDA_TEST_BENCH_NAME ArithmeticLogicUnit_tb -section_id eda_simulation
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id ArithmeticLogicUnit_tb
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME ArithmeticLogicUnit_tb -section_id ArithmeticLogicUnit_tb
 set_global_assignment -name EDA_TEST_BENCH_FILE test_benches/MemoryInterface_tb.v -section_id MemoryInterface_tb
 set_location_assignment PIN_AA16 -to clock
 set_location_assignment PIN_AB12 -to image_state
