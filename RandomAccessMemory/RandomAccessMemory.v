@@ -86,9 +86,12 @@ reg  [2:0]                      partition_selector;
 reg  [TOTAL_ADDRESS_SIZE-1:0]   routed_address;
 wire [WORD_SIZE-1:0]            read_outputs [2:0];
 
-wire write_internal = partition_selector[0] && write_enable;
-wire write_general = partition_selector[1] && write_enable;
-wire write_peripheral = partition_selector[2] && write_enable;
+wire write_internal   = (address < PARTITION_1_SIZE) && write_enable;
+wire write_general    = (address >= PARTITION_1_SIZE) && 
+                        (address < (PARTITION_1_SIZE + PARTITION_2_SIZE)) && write_enable;
+wire write_peripheral = (address >= (PARTITION_1_SIZE + PARTITION_2_SIZE)) &&
+                        (address < FULL_MEMORY_SIZE) && write_enable;
+
 
 //  instantiation of internal state memory
 MemoryInterface

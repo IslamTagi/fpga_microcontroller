@@ -94,95 +94,18 @@ begin
     reset = 1'b0;
     #10;
     clock = 1'b0;
+    #10;
     
     write_enable = 1'b1;
-    
-    address = 10;
-        write_data = 10;
-        clock = 1'b1;
-        #10;
-        clock = 1'b0;
-        #10;
-        
-        
-        address = 40;
-        write_data = 40;
-        clock = 1'b1;
-        #10;
-        clock = 1'b0;
-        #10;
-        
-        
-        address = 53;
-        write_data = 53;
-        clock = 1'b1;
-        #10;
-        clock = 1'b0;
-        #10;
-        
-        address = 9;
-        write_data = 9;
-        clock = 1'b1;
-        #10;
-        clock = 1'b0;
-        #10;
-        
-        
-        address = 41;
-        write_data = 41;
-        clock = 1'b1;
-        #10;
-        clock = 1'b0;
-        #10;
-        
-        
-        address = 52;
-        write_data = 52;
-        clock = 1'b1;
-        #10;
-        clock = 1'b0;
-        #10;
-        
-        address = 32;
-        write_data = 32;
-        clock = 1'b1;
-        #10;
-        clock = 1'b0;
-        #10;
-        clock = 1'b1;
-        #10;
-        clock = 1'b0;
-        #10;
-        
-        address = 33;
-        write_data = 33;
-        clock = 1'b1;
-        #10;
-        clock = 1'b0;
-        #10;
-        clock = 1'b1;
-        #10;
-        clock = 1'b0;
-        #10;
-        
-        
-        address = 48;
-        write_data = 48;
-        clock = 1'b1;
-        #10;
-        clock = 1'b0;
-        #10;
-        clock = 1'b1;
-        #10;
-        clock = 1'b0;
-        #10;
      
-    /*
     for (i = 0; i <= 2**TOTAL_ADDRESS_SIZE; i = i + 1)
     begin
-        
-        
-        
+        address = i;
+        write_data = i;
+        clock = 1'b1;
+        #10;
+        clock = 1'b0;
+        #10;
         if(read_data != i) 
         begin
             $display("Error: read_data = %d when i = %d", read_data, i);
@@ -190,8 +113,6 @@ begin
         
     
     end
-    */
-    
     
 end
 
