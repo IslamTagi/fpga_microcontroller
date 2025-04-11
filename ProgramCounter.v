@@ -27,3 +27,35 @@
  negative_flag: set if ALU output < 0
  computed_output: computed output of ALU after evaluation(signed)
 */
+
+module ProgramCounter
+#(
+   parameter   WORD_SIZE = 8,
+	parameter   ADDRESS_SIZE = 3
+)
+(  
+    // sequential parameters
+    input                    	 clock,
+    input                    	 reset,
+	 input 							 increment,
+	 input							 load, 			//address to jump to
+	 input	[ADDRESS_SIZE-1:0] load_value,
+    
+    // memory mappings
+	 output reg [ADDRESS_SIZE-1:0] counter_output;
+);
+
+ CounterNBit #(
+	  .WIDTH(ADDRESS_SIZE),
+	  .INCREMENT(1)
+ ) pc_counter (
+	  .clock(clock),
+	  .reset(reset),
+	  .enable(increment & ~load),    // Only enable if not jumping
+	  .count_value(counter_output)
+ );
+
+
+always @ (posedge clock)
+begin
+
