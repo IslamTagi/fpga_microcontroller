@@ -32,8 +32,7 @@
  
 module LT24SpriteDisplay
 #(
-    parameter IMAGE_WIDTH = 100,
-    parameter IMAGE_HEIGHT = 133,
+    parameter IMAGE_SELECTOR = 0,
     parameter X_BEGIN = 0,
     parameter Y_BEGIN = 0
 )
@@ -55,20 +54,35 @@ localparam LCD_WIDTH    = 240;
 localparam LCD_HEIGHT   = 320;
 localparam WHITE        = 16'hFFFF;
 
-// image location
-localparam X_END   = X_BEGIN + IMAGE_WIDTH;
-localparam Y_END   = Y_BEGIN + IMAGE_HEIGHT;
+// image end location
+reg [8:0] x_end;
+reg [8:0] y_end;
+
+// to be assigned to pixel_data during the case statement
+reg [15:00] display_image;      
+reg [15:00] display_image_pair;
+reg [7:0] image_width = 100;    // 8 bits is enough becuase value will be under 256 (2^8)
+reg [8:0] image_height = 133;   // 9 bits becuase value will be under 512 (2^9)
 
 // local variables
 
-reg [15:0] large_image[13299:0]; // Depth of 13300 as image is 100 x 133 pi
-reg [15:0] large_image_2[13299:0];
+reg [15:0] image_1[13299:0]; // depth of image is 100 x 133 pi
+reg [15:0] image_2[13299:0]; // greyscale of above image
+reg [15:0] image_3[3299:0];  // depth of image 50 x 66 pi
+reg [15:0] image_4[3299:0];  // greyscale of above image
 
 // read rgb565 image file from lcd_image_files folder
 initial
 begin
-    $readmemh("lcd_image_files/lcd_image_100_133.txt",large_image);
-    $readmemh("lcd_image_files/lcd_image_100_133_greyscale.txt",large_image_2);
+    $readmemh("lcd_image_files/lcd_image_100_133.txt",image_1);
+    $readmemh("lcd_image_files/lcd_image_100_133_greyscale.txt",image_2);
+    $readmemh("lcd_image_files/lcd_image_50_66.txt",image_3);
+    $readmemh("lcd_image_files/lcd_image_50_66_greyscale.txt",image_4);
+end
+
+always @(*) begin
+    x_end = X_BEGIN + image_width;
+    y_end = Y_BEGIN + image_height;
 end
 
 
@@ -92,20 +106,36 @@ begin
     begin
         pixel_data              <= 16'b0;
     end
-  else if (1'b1 == pixel_ready)
-  begin
-        
+    else if (1'b1 == pixel_ready)
+    begin
+        case (IMAGE_SELECTOR)
+            1:
+            begin
+                image_width = 100;
+                image_height = 133;
+                display_image = image_1[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
+                display_image_pair = image_2[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
+            end
+            2: 
+            begin
+                image_width = 50;
+                image_height = 66;
+                display_image = image_3[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
+                display_image_pair = image_4[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
+            end
+            default: display_image = 1; // defualt displays image_1
+        endcase
         // image is displayed on lcd screen
-        if ((x_address >= X_BEGIN && x_address < X_END) && (y_address >= Y_BEGIN && y_address < Y_END))
+        if ((x_address >= X_BEGIN && x_address < x_end) && (y_address >= Y_BEGIN && y_address < y_end))
         begin
-            // if user input is low, display image 1, if high, display image 2
+            // depending on image state input, display image 1 or image 2
             if (image_state == 1'b0)
             begin
-                pixel_data <= large_image[IMAGE_WIDTH * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
+                pixel_data <= display_image;
             end
             else
             begin
-                pixel_data <= large_image_2[IMAGE_WIDTH * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
+                pixel_data <= display_image_pair;
             end
         end
         else

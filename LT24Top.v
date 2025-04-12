@@ -46,8 +46,8 @@ localparam LCD_WIDTH    = 240;
 localparam LCD_HEIGHT   = 320;
 
  // Image properties
-localparam IMAGE_WIDTH = 100;
-localparam IMAGE_HEIGHT = 133;
+ // Localparam IMAGE_WIDTH = 100;
+ // localparam IMAGE_HEIGHT = 133;
 localparam X_1_BEGIN = 0; // Must be under 240 
 localparam X_2_BEGIN = 110; // Must be under 240 
 localparam Y_1_BEGIN = 0; // Must be under 240 
@@ -145,8 +145,7 @@ yCounter
 
 LT24SpriteDisplay
 #(
-    .IMAGE_WIDTH  (       IMAGE_WIDTH),
-    .IMAGE_HEIGHT (      IMAGE_HEIGHT),
+    .IMAGE_SELECTOR  (       1),
     .X_BEGIN         (      X_1_BEGIN),
     .Y_BEGIN         (      Y_1_BEGIN)
 ) 
@@ -165,8 +164,7 @@ sprite_1
 
 LT24SpriteDisplay
 #(
-    .IMAGE_WIDTH  (       IMAGE_WIDTH),
-    .IMAGE_HEIGHT (      IMAGE_HEIGHT),
+    .IMAGE_SELECTOR  (       2),
     .X_BEGIN         (      X_2_BEGIN),
     .Y_BEGIN         (      Y_2_BEGIN)
 ) 
