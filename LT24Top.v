@@ -13,7 +13,7 @@
  ------------
  clock: functions on positive clock edge
  global_reset: resets the screen to default setting
- image_1_input: input state for image, currently a button, later will be receiving commands from various parts of hte microcontroller
+ image_1_input: dictates the state of the image
  
  lt24_wr_n: tells the screen to save new data
  lt24_rd_n: tells the screen to send back data
@@ -55,8 +55,7 @@
  (
     input clock,
     input global_reset,
-    input image_1_input,
-    input image_2_input,
+    input [2:0] image_input,
     
     output             lt24_wr_n,
     output             lt24_rd_n,
@@ -80,22 +79,27 @@ localparam X_1_BEGIN = 0;
 localparam Y_1_BEGIN = 0;
 localparam X_2_BEGIN = 110;
 localparam Y_2_BEGIN = 150;
+localparam X_3_BEGIN = 130;
+localparam Y_3_BEGIN = 150;
 
 localparam IMAGE_1 = 1;
 localparam IMAGE_2 = 2;
 
 wire [15:0] sprite_1_pixel;
 wire [15:0] sprite_2_pixel;
+wire [15:0] sprite_3_pixel;
 
 wire        reset_app;
 wire        pixel_ready;
 wire        pixel_1_write;
 wire        pixel_2_write;
+wire        pixel_3_write;
+
 wire        pixel_write;
 wire [15:0] pixel_data; // this will hold the 16 bit rgb565 value
 wire [7:0]  x_address;
-wire [7:0]  x_2_address;
-wire [8:0]  y_2_address;
+//wire [7:0]  x_2_address;
+//wire [8:0]  y_2_address;
 wire [8:0]  y_address;
 
 
@@ -186,7 +190,7 @@ sprite_1
     .clock(clock),
     .global_reset(global_reset),
     .reset_app (reset_app),
-    .image_state(image_1_input),
+    .image_state(image_input[0]),
     .pixel_ready    (pixel_ready),
     .pixel_write    (pixel_1_write),
     .pixel_data     (sprite_1_pixel),
@@ -205,15 +209,35 @@ sprite_2
     .clock(clock),
     .global_reset(global_reset),
     .reset_app (reset_app),
-    .image_state(image_2_input),
+    .image_state(image_input[1]),
     .pixel_ready    (pixel_ready),
     .pixel_write    (pixel_2_write),
     .pixel_data(sprite_2_pixel),
     .x_address  (x_count),
     .y_address  (y_count)
+
 );
 
-assign pixel_write = pixel_1_write & pixel_2_write;
-assign pixel_data = sprite_1_pixel & sprite_2_pixel;
+LT24SpriteDisplay
+#(
+    .IMAGE_SELECTOR  (       IMAGE_1),
+    .X_BEGIN         (      X_3_BEGIN),
+    .Y_BEGIN         (      Y_3_BEGIN)
+) 
+sprite_3
+(
+    .clock(clock),
+    .global_reset(global_reset),
+    .reset_app (reset_app),
+    .image_state(image_input[2]),
+    .pixel_ready    (pixel_ready),
+    .pixel_write    (pixel_3_write),
+    .pixel_data(sprite_3_pixel),
+    .x_address  (x_count),
+    .y_address  (y_count)
+);
+
+assign pixel_write = pixel_1_write & pixel_2_write & pixel_3_write;
+assign pixel_data = sprite_1_pixel & sprite_2_pixel & sprite_3_pixel;
 
 endmodule
