@@ -22,14 +22,41 @@
  lt24_reset_n: resets the screen
  lt24_data: the actual data (colors, commands etc.) being sent to the screen
  lt24_lcd_on: enable backlight
- 
  */
+ 
+ `define CLOG2(x) \
+    (x <= 2) ? 1 : \
+    (x <= 4) ? 2 : \
+    (x <= 8) ? 3 : \
+    (x <= 16) ? 4 : \
+    (x <= 32) ? 5 : \
+    (x <= 64) ? 6 : \
+    (x <= 128) ? 7 : \
+    (x <= 256) ? 8 : \
+    (x <= 512) ? 9 : \
+    (x <= 1024) ? 10 : \
+    (x <= 2048) ? 11 : \
+    (x <= 4096) ? 12 : \
+    (x <= 8192) ? 13 : \
+    (x <= 16384) ? 14 : \
+    (x <= 32768) ? 15 : \
+    (x <= 65536) ? 16 : \
+    (x <= 131072) ? 17 : \
+    (x <= 262144) ? 18 : \
+    (x <= 524288) ? 19 : \
+    (x <= 1048576) ? 20 : \
+    (x <= 2097152) ? 21 : \
+    (x <= 4194304) ? 22 : \
+    (x <= 8388608) ? 23 : \
+    (x <= 16777216) ? 24 : \
+    -1 //This one will trigger compiler error.
  
  module LT24Top
  (
     input clock,
     input global_reset,
     input image_1_input,
+    input image_2_input,
     
     output             lt24_wr_n,
     output             lt24_rd_n,
@@ -45,13 +72,17 @@
 localparam LCD_WIDTH    = 240;
 localparam LCD_HEIGHT   = 320;
 
- // Image properties
- // Localparam IMAGE_WIDTH = 100;
- // localparam IMAGE_HEIGHT = 133;
-localparam X_1_BEGIN = 0; // Must be under 240 
-localparam X_2_BEGIN = 110; // Must be under 240 
-localparam Y_1_BEGIN = 0; // Must be under 240 
-localparam Y_2_BEGIN = 150; // Must be under 320
+localparam X_COUNTER_REGISTER_WIDTH = 8;
+localparam Y_COUNTER_REGISTER_WIDTH = 9;
+
+ // Image properties. x must be under 240, y must be under 320
+localparam X_1_BEGIN = 0; 
+localparam Y_1_BEGIN = 0;
+localparam X_2_BEGIN = 110;
+localparam Y_2_BEGIN = 150;
+
+localparam IMAGE_1 = 1;
+localparam IMAGE_2 = 2;
 
 wire [15:0] sprite_1_pixel;
 wire [15:0] sprite_2_pixel;
@@ -67,6 +98,15 @@ wire [7:0]  x_2_address;
 wire [8:0]  y_2_address;
 wire [8:0]  y_address;
 
+
+// x counter for lcd
+wire [7:0] x_count;
+
+// y counter for lcd
+wire [8:0] y_count;
+wire y_count_enable = pixel_ready && (x_count == (LCD_WIDTH-1));
+
+
 // instantiate display module
 LT24Display
 #(
@@ -74,7 +114,7 @@ LT24Display
     .HEIGHT      (LCD_HEIGHT ),
     .CLOCK_FREQ  (50000000   )
 ) 
-Display 
+lcd_display 
 (
     // clock and reset in
     .clock       (clock      ),
@@ -109,16 +149,12 @@ Display
     .LT24LCDOn   (lt24_lcd_on  )
 );
 
-
-// x counter for lcd
-wire [7:0] x_count;
-
 CounterNBit
 #(
-    .WIDTH    (          8),
+    .WIDTH    (X_COUNTER_REGISTER_WIDTH),
     .MAX_VALUE(LCD_WIDTH-1)
 ) 
-xCounter 
+x_counter 
 (
     .clock     (clock     ),
     .reset     (reset_app  ),
@@ -126,16 +162,12 @@ xCounter
     .count_value(x_count    )
 );
 
-// y counter for lcd
-wire [8:0] y_count;
-wire y_count_enable = pixel_ready && (x_count == (LCD_WIDTH-1));
-
 CounterNBit
 #(
-    .WIDTH    (           9),
+    .WIDTH    (Y_COUNTER_REGISTER_WIDTH),
     .MAX_VALUE(LCD_HEIGHT-1)
 ) 
-yCounter 
+y_counter 
 (
     .clock     (clock     ),
     .reset     (reset_app  ),
@@ -145,7 +177,7 @@ yCounter
 
 LT24SpriteDisplay
 #(
-    .IMAGE_SELECTOR  (       1),
+    .IMAGE_SELECTOR  (       IMAGE_1),
     .X_BEGIN         (      X_1_BEGIN),
     .Y_BEGIN         (      Y_1_BEGIN)
 ) 
@@ -164,7 +196,7 @@ sprite_1
 
 LT24SpriteDisplay
 #(
-    .IMAGE_SELECTOR  (       2),
+    .IMAGE_SELECTOR  (       IMAGE_2),
     .X_BEGIN         (      X_2_BEGIN),
     .Y_BEGIN         (      Y_2_BEGIN)
 ) 
@@ -173,7 +205,7 @@ sprite_2
     .clock(clock),
     .global_reset(global_reset),
     .reset_app (reset_app),
-    .image_state(~image_1_input),
+    .image_state(image_2_input),
     .pixel_ready    (pixel_ready),
     .pixel_write    (pixel_2_write),
     .pixel_data(sprite_2_pixel),

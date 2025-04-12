@@ -12,10 +12,11 @@
  
  Chip Parameters 
  ------------
- IMAGE_WIDTH: width of image inputted by user
- IMAGE_HEIGHT: height of imnage inputted by user in top level
- X_BEGIN: beginning position of image in x
- Y_BEGIN: beginning position of image in y
+ IMAGE_SELECTOR: dictates what images would appear on the screen
+     - 1 -> 100 x 133 image
+     - 2 -> 50 x 66 image
+ X_BEGIN: sets beginning position of image in x
+ Y_BEGIN: defined by top level and sets beginning position of image in y
  
  clock: functions on positive clock edge
  global_reset: resets the screen to default setting
@@ -28,13 +29,42 @@
  pixel_data: holds the 16 bit rgb565 value of the pixel
  
  */
-
  
+`define CLOG2(x) \
+    (x <= 2) ? 1 : \
+    (x <= 4) ? 2 : \
+    (x <= 8) ? 3 : \
+    (x <= 16) ? 4 : \
+    (x <= 32) ? 5 : \
+    (x <= 64) ? 6 : \
+    (x <= 128) ? 7 : \
+    (x <= 256) ? 8 : \
+    (x <= 512) ? 9 : \
+    (x <= 1024) ? 10 : \
+    (x <= 2048) ? 11 : \
+    (x <= 4096) ? 12 : \
+    (x <= 8192) ? 13 : \
+    (x <= 16384) ? 14 : \
+    (x <= 32768) ? 15 : \
+    (x <= 65536) ? 16 : \
+    (x <= 131072) ? 17 : \
+    (x <= 262144) ? 18 : \
+    (x <= 524288) ? 19 : \
+    (x <= 1048576) ? 20 : \
+    (x <= 2097152) ? 21 : \
+    (x <= 4194304) ? 22 : \
+    (x <= 8388608) ? 23 : \
+    (x <= 16777216) ? 24 : \
+    -1 // this one will trigger compiler error.
+
 module LT24SpriteDisplay
 #(
     parameter IMAGE_SELECTOR = 0,
     parameter X_BEGIN = 0,
-    parameter Y_BEGIN = 0
+    parameter Y_BEGIN = 0,
+    parameter LCD_WIDTH = 240,
+    parameter LCD_HEIGHT = 320,
+    parameter RGB_WIDTH = 16
 )
 (
     input               clock,
@@ -49,27 +79,29 @@ module LT24SpriteDisplay
     input [ 8:0]  y_address
 );
 
-// lcd display
-localparam LCD_WIDTH    = 240;
-localparam LCD_HEIGHT   = 320;
 localparam WHITE        = 16'hFFFF;
 
+
 // image end location
-reg [8:0] x_end;
-reg [8:0] y_end;
+reg [`CLOG2(LCD_WIDTH)-1:0] x_end;
+reg [`CLOG2(LCD_HEIGHT)-1:0] y_end;
 
-// to be assigned to pixel_data during the case statement
-reg [15:00] display_image;      
-reg [15:00] display_image_pair;
-reg [7:0] image_width = 100;    // 8 bits is enough becuase value will be under 256 (2^8)
-reg [8:0] image_height = 133;   // 9 bits becuase value will be under 512 (2^9)
+// registors containing image data
+reg [RGB_WIDTH-1:00] display_image;      
+reg [RGB_WIDTH-1:00] display_image_pair;
+reg [`CLOG2(LCD_WIDTH)-1:0] image_width = 100;
+reg [`CLOG2(LCD_HEIGHT)-1:0] image_height = 133;
 
-// local variables
+// registors containing image data
+localparam IMAGE_1_W = 100;
+localparam IMAGE_1_H = 133;
+localparam IMAGE_2_W = 50;
+localparam IMAGE_2_H = 66;
 
-reg [15:0] image_1[13299:0]; // depth of image is 100 x 133 pi
-reg [15:0] image_2[13299:0]; // greyscale of above image
-reg [15:0] image_3[3299:0];  // depth of image 50 x 66 pi
-reg [15:0] image_4[3299:0];  // greyscale of above image
+reg [RGB_WIDTH-1:0] image_1[(IMAGE_1_W*IMAGE_1_H)-1:0];
+reg [RGB_WIDTH-1:0] image_2[(IMAGE_1_W*IMAGE_1_H)-1:0]; // greyscale of above image
+reg [RGB_WIDTH-1:0] image_3[(IMAGE_2_W*IMAGE_2_H)-1:0];
+reg [RGB_WIDTH-1:0] image_4[(IMAGE_2_W*IMAGE_2_H)-1:0];  // greyscale of above image
 
 // read rgb565 image file from lcd_image_files folder
 initial
@@ -108,24 +140,25 @@ begin
     end
     else if (1'b1 == pixel_ready)
     begin
+        // decide what images will be displayed depending on value of image selector
         case (IMAGE_SELECTOR)
             1:
             begin
-                image_width = 100;
-                image_height = 133;
+                image_width = IMAGE_1_W;
+                image_height = IMAGE_1_H;
                 display_image = image_1[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
                 display_image_pair = image_2[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
             end
             2: 
             begin
-                image_width = 50;
-                image_height = 66;
+                image_width = IMAGE_2_W;
+                image_height = IMAGE_2_H;
                 display_image = image_3[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
                 display_image_pair = image_4[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
             end
-            default: display_image = 1; // defualt displays image_1
+            default: display_image = 1; // default displays image_1
         endcase
-        // image is displayed on lcd screen
+        // image is displayed on lcd screen if it fits within required position range
         if ((x_address >= X_BEGIN && x_address < x_end) && (y_address >= Y_BEGIN && y_address < y_end))
         begin
             // depending on image state input, display image 1 or image 2
@@ -140,7 +173,7 @@ begin
         end
         else
         begin
-            pixel_data <= WHITE; // background is white
+            pixel_data <= WHITE;
         end
     end
 end
