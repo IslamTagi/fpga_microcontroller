@@ -17,15 +17,18 @@
      - 2 -> 50 x 66 image
  X_BEGIN: sets beginning position of image in x
  Y_BEGIN: defined by top level and sets beginning position of image in y
+ LCD_WIDTH: width of screen
+ LCD_HEIGHT: height of screen
+ RGB_WIDTH: width of rgb values array
  
  clock: functions on positive clock edge
  global_reset: resets the screen to default setting
  reset_app: resets user logic
  image_state: reads the input to determine what sprite image to display
- pixel_ready: 
- x_address: position in x
- y_address: position in y 
- pixel_write: gives the green light to write on a pixel
+ pixel_ready: decides when pixel is ready to be written
+ x_address: position in x axis
+ y_address: position in y axis
+ pixel_write: writes to pixel
  pixel_data: holds the 16 bit rgb565 value of the pixel
  
  */

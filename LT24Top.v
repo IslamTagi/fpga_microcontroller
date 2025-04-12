@@ -74,42 +74,27 @@ localparam LCD_HEIGHT   = 320;
 localparam X_COUNTER_REGISTER_WIDTH = 8;
 localparam Y_COUNTER_REGISTER_WIDTH = 9;
 
- // Image properties. x must be under 240, y must be under 320
+// Image properties. x must be under 240, y must be under 320
 localparam X_1_BEGIN = 0; 
 localparam Y_1_BEGIN = 0;
 localparam X_2_BEGIN = 110;
 localparam Y_2_BEGIN = 150;
 localparam X_3_BEGIN = 130;
-localparam Y_3_BEGIN = 150;
-
+localparam Y_3_BEGIN = 0;
 localparam IMAGE_1 = 1;
 localparam IMAGE_2 = 2;
 
-wire [15:0] sprite_1_pixel;
-wire [15:0] sprite_2_pixel;
-wire [15:0] sprite_3_pixel;
-
+wire [15:0] sprite_pixel [2:0];
 wire        reset_app;
 wire        pixel_ready;
-wire        pixel_1_write;
-wire        pixel_2_write;
-wire        pixel_3_write;
-
+wire [2:0]  update_pixel;
 wire        pixel_write;
-wire [15:0] pixel_data; // this will hold the 16 bit rgb565 value
+wire [15:0] pixel_data;
 wire [7:0]  x_address;
-//wire [7:0]  x_2_address;
-//wire [8:0]  y_2_address;
 wire [8:0]  y_address;
-
-
-// x counter for lcd
 wire [7:0] x_count;
-
-// y counter for lcd
 wire [8:0] y_count;
 wire y_count_enable = pixel_ready && (x_count == (LCD_WIDTH-1));
-
 
 // instantiate display module
 LT24Display
@@ -131,7 +116,7 @@ lcd_display
     .xAddr       (x_count      ),
     .yAddr       (y_count      ),
     .pixelData   (pixel_data  ),
-    .pixelWrite  (pixel_write ),
+    .pixelWrite  (pixel_write),
     .pixelReady  (pixel_ready ),
     
     // use pixel addressing mode
@@ -153,6 +138,7 @@ lcd_display
     .LT24LCDOn   (lt24_lcd_on  )
 );
 
+// begin x counter to be used in LT24SpriteDisplay
 CounterNBit
 #(
     .WIDTH    (X_COUNTER_REGISTER_WIDTH),
@@ -166,6 +152,7 @@ x_counter
     .count_value(x_count    )
 );
 
+// begin y counter to be used in LT24SpriteDisplay
 CounterNBit
 #(
     .WIDTH    (Y_COUNTER_REGISTER_WIDTH),
@@ -179,6 +166,7 @@ y_counter
     .count_value(y_count    )
 );
 
+// call sprite 1
 LT24SpriteDisplay
 #(
     .IMAGE_SELECTOR  (       IMAGE_1),
@@ -192,12 +180,13 @@ sprite_1
     .reset_app (reset_app),
     .image_state(image_input[0]),
     .pixel_ready    (pixel_ready),
-    .pixel_write    (pixel_1_write),
-    .pixel_data     (sprite_1_pixel),
+    .pixel_write    (update_pixel[0]),
+    .pixel_data     (sprite_pixel[0]),
     .x_address  (x_count),
     .y_address  (y_count)
 );
 
+// call sprite 2
 LT24SpriteDisplay
 #(
     .IMAGE_SELECTOR  (       IMAGE_2),
@@ -211,13 +200,14 @@ sprite_2
     .reset_app (reset_app),
     .image_state(image_input[1]),
     .pixel_ready    (pixel_ready),
-    .pixel_write    (pixel_2_write),
-    .pixel_data(sprite_2_pixel),
+    .pixel_write    (update_pixel[1]),
+    .pixel_data(sprite_pixel[1]),
     .x_address  (x_count),
     .y_address  (y_count)
 
 );
 
+// call sprite 3
 LT24SpriteDisplay
 #(
     .IMAGE_SELECTOR  (       IMAGE_1),
@@ -231,13 +221,13 @@ sprite_3
     .reset_app (reset_app),
     .image_state(image_input[2]),
     .pixel_ready    (pixel_ready),
-    .pixel_write    (pixel_3_write),
-    .pixel_data(sprite_3_pixel),
+    .pixel_write    (update_pixel[2]),
+    .pixel_data(sprite_pixel[2]),
     .x_address  (x_count),
     .y_address  (y_count)
 );
 
-assign pixel_write = pixel_1_write & pixel_2_write & pixel_3_write;
-assign pixel_data = sprite_1_pixel & sprite_2_pixel & sprite_3_pixel;
+assign pixel_write = update_pixel[0] & update_pixel[1] & update_pixel[2];
+assign pixel_data = sprite_pixel[0] & sprite_pixel[1] & sprite_pixel[2];
 
 endmodule
