@@ -43,7 +43,7 @@ module ProgramCounter
 	 input	[ADDRESS_SIZE-1:0] load_value,
     
     // memory mappings
-	 output reg [ADDRESS_SIZE-1:0] address;
+	 output reg [ADDRESS_SIZE-1:0] address
 );
 
 wire [ADDRESS_SIZE-1:0] counter_output;
@@ -64,7 +64,7 @@ begin
 
 	if (reset)
 	begin
-		adddres <= 0;
+		address <= 0;
 	end
 	
 	else if (load)
@@ -79,7 +79,7 @@ begin
 	
 	else
 	begin
-		address => address;
+		address <= address;
 	end
 end
 
