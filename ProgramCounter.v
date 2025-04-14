@@ -32,6 +32,7 @@ module ProgramCounter
 #(
    parameter   WORD_SIZE = 8,
 	parameter   ADDRESS_SIZE = 3
+	
 )
 (  
     // sequential parameters
@@ -42,8 +43,10 @@ module ProgramCounter
 	 input	[ADDRESS_SIZE-1:0] load_value,
     
     // memory mappings
-	 output reg [ADDRESS_SIZE-1:0] counter_output;
+	 output reg [ADDRESS_SIZE-1:0] address;
 );
+
+wire [ADDRESS_SIZE-1:0] counter_output;
 
  CounterNBit #(
 	  .WIDTH(ADDRESS_SIZE),
@@ -58,4 +61,27 @@ module ProgramCounter
 
 always @ (posedge clock)
 begin
+
+	if (reset)
+	begin
+		adddres <= 0;
+	end
+	
+	else if (load)
+	begin
+		address <= load_value;
+	end
+	
+	else if (increment)
+	begin
+		address <= counter_output;
+	end
+	
+	else
+	begin
+		address => address;
+	end
+end
+
+endmodule
 
