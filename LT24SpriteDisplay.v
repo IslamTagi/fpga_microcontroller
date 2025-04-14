@@ -8,153 +8,123 @@
  -----------------
  This module is designed to interface with the LT24 Display Module
  from Terasic. It makes use of the LT24Display IP core to show images/sprites
- where I position them on the display.
+ on the LCD screen.
  
  Chip Parameters 
  ------------
+ IMAGE_SELECTOR: dictates what images would appear on the screen
+     - 1 -> 100 x 133 image
+     - 2 -> 50 x 66 image
+ X_BEGIN: sets beginning position of image in x
+ Y_BEGIN: defined by top level and sets beginning position of image in y
+ LCD_WIDTH: width of screen
+ LCD_HEIGHT: height of screen
+ RGB_WIDTH: width of rgb values array
+ 
  clock: functions on positive clock edge
  global_reset: resets the screen to default setting
+ reset_app: resets user logic
  image_state: reads the input to determine what sprite image to display
- 
- reset_app: reset for user logic
- lt24_wr_n: tells the screen to save new data
- lt24_rd_n: tells the screen to send back data
- lt24_cs_n: turns communication with the screen on or off
- lt24_rs: tells the screen if we're sending a command or actual image data
- lt24_reset_n: resets the screen
- lt24_data: the actual data (colors, commands etc.) being sent to the screen
- lt24_lcd_on: enable backlight
+ pixel_ready: decides when pixel is ready to be written
+ x_address: position in x axis
+ y_address: position in y axis
+ pixel_write: writes to pixel
+ pixel_data: holds the 16 bit rgb565 value of the pixel
  
  */
-
  
+`define CLOG2(x) \
+    (x <= 2) ? 1 : \
+    (x <= 4) ? 2 : \
+    (x <= 8) ? 3 : \
+    (x <= 16) ? 4 : \
+    (x <= 32) ? 5 : \
+    (x <= 64) ? 6 : \
+    (x <= 128) ? 7 : \
+    (x <= 256) ? 8 : \
+    (x <= 512) ? 9 : \
+    (x <= 1024) ? 10 : \
+    (x <= 2048) ? 11 : \
+    (x <= 4096) ? 12 : \
+    (x <= 8192) ? 13 : \
+    (x <= 16384) ? 14 : \
+    (x <= 32768) ? 15 : \
+    (x <= 65536) ? 16 : \
+    (x <= 131072) ? 17 : \
+    (x <= 262144) ? 18 : \
+    (x <= 524288) ? 19 : \
+    (x <= 1048576) ? 20 : \
+    (x <= 2097152) ? 21 : \
+    (x <= 4194304) ? 22 : \
+    (x <= 8388608) ? 23 : \
+    (x <= 16777216) ? 24 : \
+    -1 // this one will trigger compiler error.
+
 module LT24SpriteDisplay
+#(
+    parameter IMAGE_SELECTOR = 0,
+    parameter X_BEGIN = 0,
+    parameter Y_BEGIN = 0,
+    parameter LCD_WIDTH = 240,
+    parameter LCD_HEIGHT = 320,
+    parameter RGB_WIDTH = 16
+)
 (
-    input              clock,
-    input              global_reset,
-    input              image_state,
+    input               clock,
+    input               global_reset,
+    input               reset_app,
+    input               image_state,
+    input               pixel_ready,
     
-    output             reset_app,
-    
-    // lt24 interface
-    output             lt24_wr_n,
-    output             lt24_rd_n,
-    output             lt24_cs_n,
-    output             lt24_rs,
-    output             lt24_reset_n,
-    output [     15:0] lt24_data,
-    output             lt24_lcd_on
+    output reg          pixel_write,
+    output reg  [15:0]  pixel_data,
+    input  [ 7:0]  x_address,
+    input [ 8:0]  y_address
 );
 
-// local variables
-reg  [ 7:0] x_address;
-reg  [ 8:0] y_address;
-reg  [15:0] pixel_data;
-wire        pixel_ready;
-reg         pixel_write;
-
-reg [15:0] large_image[13299:0]; // Depth of 13300 as image is 100 x 133 pi
-reg [15:0] large_image_2[13299:0]; 
-initial
-
-// read rgb565 image file from lcd_image_files folder
-begin
-    $readmemh("lcd_image_files/lcd_image_100_133.txt",large_image);
-    $readmemh("lcd_image_files/lcd_image_100_133_greyscale.txt",large_image_2);
-end
-
-// lcd display
-localparam LCD_WIDTH    = 240;
-localparam LCD_HEIGHT   = 320;
 localparam WHITE        = 16'hFFFF;
 
-// image location
-localparam IMAGE_WIDTH = 100;
-localparam IMAGE_HEIGHT = 133;
-localparam X_BEGIN = (LCD_WIDTH - IMAGE_WIDTH) / 2;
-localparam X_END   = X_BEGIN + IMAGE_WIDTH;
-localparam Y_BEGIN = (LCD_HEIGHT - IMAGE_HEIGHT) / 2;
-localparam Y_END   = Y_BEGIN + IMAGE_HEIGHT;
 
-LT24Display
-#(
-    .WIDTH       (LCD_WIDTH  ),
-    .HEIGHT      (LCD_HEIGHT ),
-    .CLOCK_FREQ  (50000000   )
-) 
-Display 
-(
-    // clock and reset in
-    .clock       (clock      ),
-    .globalReset (global_reset),
-    
-    // reset for user logic
-    .resetApp    (reset_app   ),
-    
-    // pixel interface
-    .xAddr       (x_address      ),
-    .yAddr       (y_address      ),
-    .pixelData   (pixel_data  ),
-    .pixelWrite  (pixel_write ),
-    .pixelReady  (pixel_ready ),
-    
-    // use pixel addressing mode
-    .pixelRawMode(1'b0       ),
-    
-    // unused command interface
-    .cmdData     (8'b0       ),
-    .cmdWrite    (1'b0       ),
-    .cmdDone     (1'b0       ),
-    .cmdReady    (           ),
-    
-    // display connections
-    .LT24Wr_n    (lt24_wr_n   ),
-    .LT24Rd_n    (lt24_rd_n   ),
-    .LT24CS_n    (lt24_cs_n   ),
-    .LT24RS      (lt24_rs     ),
-    .LT24Reset_n (lt24_reset_n),
-    .LT24Data    (lt24_data   ),
-    .LT24LCDOn   (lt24_lcd_on  )
-);
+// image end location
+reg [`CLOG2(LCD_WIDTH)-1:0] x_end;
+reg [`CLOG2(LCD_HEIGHT)-1:0] y_end;
 
+// registors containing image data
+reg [RGB_WIDTH-1:00] display_image;      
+reg [RGB_WIDTH-1:00] display_image_pair;
+reg [`CLOG2(LCD_WIDTH)-1:0] image_width = 100;
+reg [`CLOG2(LCD_HEIGHT)-1:0] image_height = 133;
 
-// x counter for lcd
-wire [7:0] x_count;
+// registors containing image data
+localparam IMAGE_1_W = 100;
+localparam IMAGE_1_H = 133;
+localparam IMAGE_2_W = 50;
+localparam IMAGE_2_H = 66;
 
-CounterNBit
-#(
-    .WIDTH    (          8),
-    .MAX_VALUE(LCD_WIDTH-1)
-) 
-xCounter 
-(
-    .clock     (clock     ),
-    .reset     (resetApp  ),
-    .enable    (pixel_ready),
-    .count_value(x_count    )
-);
+reg [RGB_WIDTH-1:0] image_1[(IMAGE_1_W*IMAGE_1_H)-1:0];
+reg [RGB_WIDTH-1:0] image_2[(IMAGE_1_W*IMAGE_1_H)-1:0]; // greyscale of above image
+reg [RGB_WIDTH-1:0] image_3[(IMAGE_2_W*IMAGE_2_H)-1:0];
+reg [RGB_WIDTH-1:0] image_4[(IMAGE_2_W*IMAGE_2_H)-1:0];  // greyscale of above image
 
-// y counter for lcd
-wire [8:0] y_count;
-wire y_count_enable = pixel_ready && (x_count == (LCD_WIDTH-1));
+// read rgb565 image file from lcd_image_files folder
+initial
+begin
+    $readmemh("lcd_image_files/lcd_image_100_133.txt",image_1);
+    $readmemh("lcd_image_files/lcd_image_100_133_greyscale.txt",image_2);
+    $readmemh("lcd_image_files/lcd_image_50_66.txt",image_3);
+    $readmemh("lcd_image_files/lcd_image_50_66_greyscale.txt",image_4);
+end
 
-CounterNBit
-#(
-    .WIDTH    (           9),
-    .MAX_VALUE(LCD_HEIGHT-1)
-) 
-yCounter 
-(
-    .clock     (clock     ),
-    .reset     (reset_app  ),
-    .enable    (y_count_enable),
-    .count_value(y_count    )
-);
+always @(*) begin
+    x_end = X_BEGIN + image_width;
+    y_end = Y_BEGIN + image_height;
+end
+
 
 // pixel write
 always @ (posedge clock or posedge reset_app) 
 begin
-    if (reset_app)
+    if (1'b1 == reset_app)
     begin
         pixel_write <= 1'b0;
     end
@@ -170,33 +140,43 @@ begin
     if (reset_app)
     begin
         pixel_data              <= 16'b0;
-        x_address               <= 8'b0;
-        y_address               <= 9'b0;
     end
-    else 
-    if (pixel_ready)
+    else if (1'b1 == pixel_ready)
     begin
-       
-        // x/y address are counters, they help us know our position on the lcd
-        x_address               <= x_count;
-        y_address               <= y_count;
-        
-        // image is displayed on lcd screen
-        if ((x_count >= X_BEGIN && x_count < X_END) && (y_count >= Y_BEGIN && y_count < Y_END))
+        // decide what images will be displayed depending on value of image selector
+        case (IMAGE_SELECTOR)
+            1:
+            begin
+                image_width = IMAGE_1_W;
+                image_height = IMAGE_1_H;
+                display_image = image_1[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
+                display_image_pair = image_2[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
+            end
+            2: 
+            begin
+                image_width = IMAGE_2_W;
+                image_height = IMAGE_2_H;
+                display_image = image_3[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
+                display_image_pair = image_4[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
+            end
+            default: display_image = 1; // default displays image_1
+        endcase
+        // image is displayed on lcd screen if it fits within required position range
+        if ((x_address >= X_BEGIN && x_address < x_end) && (y_address >= Y_BEGIN && y_address < y_end))
         begin
-            // if user input is low, display image 1, if high, display image 2
+            // depending on image state input, display image 1 or image 2
             if (image_state == 1'b0)
             begin
-                pixel_data <= large_image[IMAGE_WIDTH * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
+                pixel_data <= display_image;
             end
             else
             begin
-                pixel_data <= large_image_2[IMAGE_WIDTH * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
+                pixel_data <= display_image_pair;
             end
         end
         else
         begin
-            pixel_data <= WHITE; // background is white
+            pixel_data <= WHITE;
         end
     end
 end

@@ -1,0 +1,233 @@
+/*
+ LT24 Top
+ ------------------------
+ By: Abdelkarim Deesi
+ Date: 08.04.2025
+
+ Description
+ -----------------
+ This module is designed to call the LT24SpriteDisplay module and display
+ images/sprites where I position them on the display.
+ 
+ Chip Parameters 
+ ------------
+ clock: functions on positive clock edge
+ global_reset: resets the screen to default setting
+ image_1_input: dictates the state of the image
+ 
+ lt24_wr_n: tells the screen to save new data
+ lt24_rd_n: tells the screen to send back data
+ lt24_cs_n: turns communication with the screen on or off
+ lt24_rs: tells the screen if we're sending a command or actual image data
+ lt24_reset_n: resets the screen
+ lt24_data: the actual data (colors, commands etc.) being sent to the screen
+ lt24_lcd_on: enable backlight
+ */
+ 
+ `define CLOG2(x) \
+    (x <= 2) ? 1 : \
+    (x <= 4) ? 2 : \
+    (x <= 8) ? 3 : \
+    (x <= 16) ? 4 : \
+    (x <= 32) ? 5 : \
+    (x <= 64) ? 6 : \
+    (x <= 128) ? 7 : \
+    (x <= 256) ? 8 : \
+    (x <= 512) ? 9 : \
+    (x <= 1024) ? 10 : \
+    (x <= 2048) ? 11 : \
+    (x <= 4096) ? 12 : \
+    (x <= 8192) ? 13 : \
+    (x <= 16384) ? 14 : \
+    (x <= 32768) ? 15 : \
+    (x <= 65536) ? 16 : \
+    (x <= 131072) ? 17 : \
+    (x <= 262144) ? 18 : \
+    (x <= 524288) ? 19 : \
+    (x <= 1048576) ? 20 : \
+    (x <= 2097152) ? 21 : \
+    (x <= 4194304) ? 22 : \
+    (x <= 8388608) ? 23 : \
+    (x <= 16777216) ? 24 : \
+    -1 //This one will trigger compiler error.
+ 
+ module LT24Top
+ (
+    input clock,
+    input global_reset,
+    input [2:0] image_input,
+    
+    output             lt24_wr_n,
+    output             lt24_rd_n,
+    output             lt24_cs_n,
+    output             lt24_rs,
+    output             lt24_reset_n,
+    output [     15:0] lt24_data,
+    output             lt24_lcd_on
+ );
+ 
+
+// lcd display
+localparam LCD_WIDTH    = 240;
+localparam LCD_HEIGHT   = 320;
+
+localparam X_COUNTER_REGISTER_WIDTH = 8;
+localparam Y_COUNTER_REGISTER_WIDTH = 9;
+
+// Image properties. x must be under 240, y must be under 320
+localparam X_1_BEGIN = 0; 
+localparam Y_1_BEGIN = 0;
+localparam X_2_BEGIN = 110;
+localparam Y_2_BEGIN = 150;
+localparam X_3_BEGIN = 130;
+localparam Y_3_BEGIN = 0;
+localparam IMAGE_1 = 1;
+localparam IMAGE_2 = 2;
+
+wire [15:0] sprite_pixel [2:0];
+wire        reset_app;
+wire        pixel_ready;
+wire [2:0]  update_pixel;
+wire        pixel_write;
+wire [15:0] pixel_data;
+wire [7:0]  x_address;
+wire [8:0]  y_address;
+wire [7:0] x_count;
+wire [8:0] y_count;
+wire y_count_enable = pixel_ready && (x_count == (LCD_WIDTH-1));
+
+// instantiate display module
+LT24Display
+#(
+    .WIDTH       (LCD_WIDTH  ),
+    .HEIGHT      (LCD_HEIGHT ),
+    .CLOCK_FREQ  (50000000   )
+) 
+lcd_display 
+(
+    // clock and reset in
+    .clock       (clock      ),
+    .globalReset (global_reset),
+    
+    // reset for user logic
+    .resetApp    (reset_app     ),
+    
+    // pixel interface
+    .xAddr       (x_count      ),
+    .yAddr       (y_count      ),
+    .pixelData   (pixel_data  ),
+    .pixelWrite  (pixel_write),
+    .pixelReady  (pixel_ready ),
+    
+    // use pixel addressing mode
+    .pixelRawMode(1'b0       ),
+    
+    // unused command interface
+    .cmdData     (8'b0       ),
+    .cmdWrite    (1'b0       ),
+    .cmdDone     (1'b0       ),
+    .cmdReady    (           ),
+    
+    // display connections
+    .LT24Wr_n    (lt24_wr_n   ),
+    .LT24Rd_n    (lt24_rd_n   ),
+    .LT24CS_n    (lt24_cs_n   ),
+    .LT24RS      (lt24_rs     ),
+    .LT24Reset_n (lt24_reset_n),
+    .LT24Data    (lt24_data   ),
+    .LT24LCDOn   (lt24_lcd_on  )
+);
+
+// begin x counter to be used in LT24SpriteDisplay
+CounterNBit
+#(
+    .WIDTH    (X_COUNTER_REGISTER_WIDTH),
+    .MAX_VALUE(LCD_WIDTH-1)
+) 
+x_counter 
+(
+    .clock     (clock     ),
+    .reset     (reset_app  ),
+    .enable    (pixel_ready),
+    .count_value(x_count    )
+);
+
+// begin y counter to be used in LT24SpriteDisplay
+CounterNBit
+#(
+    .WIDTH    (Y_COUNTER_REGISTER_WIDTH),
+    .MAX_VALUE(LCD_HEIGHT-1)
+) 
+y_counter 
+(
+    .clock     (clock     ),
+    .reset     (reset_app  ),
+    .enable    (y_count_enable),
+    .count_value(y_count    )
+);
+
+// call sprite 1
+LT24SpriteDisplay
+#(
+    .IMAGE_SELECTOR  (       IMAGE_1),
+    .X_BEGIN         (      X_1_BEGIN),
+    .Y_BEGIN         (      Y_1_BEGIN)
+) 
+sprite_1
+(
+    .clock(clock),
+    .global_reset(global_reset),
+    .reset_app (reset_app),
+    .image_state(image_input[0]),
+    .pixel_ready    (pixel_ready),
+    .pixel_write    (update_pixel[0]),
+    .pixel_data     (sprite_pixel[0]),
+    .x_address  (x_count),
+    .y_address  (y_count)
+);
+
+// call sprite 2
+LT24SpriteDisplay
+#(
+    .IMAGE_SELECTOR  (       IMAGE_2),
+    .X_BEGIN         (      X_2_BEGIN),
+    .Y_BEGIN         (      Y_2_BEGIN)
+) 
+sprite_2
+(
+    .clock(clock),
+    .global_reset(global_reset),
+    .reset_app (reset_app),
+    .image_state(image_input[1]),
+    .pixel_ready    (pixel_ready),
+    .pixel_write    (update_pixel[1]),
+    .pixel_data(sprite_pixel[1]),
+    .x_address  (x_count),
+    .y_address  (y_count)
+
+);
+
+// call sprite 3
+LT24SpriteDisplay
+#(
+    .IMAGE_SELECTOR  (       IMAGE_1),
+    .X_BEGIN         (      X_3_BEGIN),
+    .Y_BEGIN         (      Y_3_BEGIN)
+) 
+sprite_3
+(
+    .clock(clock),
+    .global_reset(global_reset),
+    .reset_app (reset_app),
+    .image_state(image_input[2]),
+    .pixel_ready    (pixel_ready),
+    .pixel_write    (update_pixel[2]),
+    .pixel_data(sprite_pixel[2]),
+    .x_address  (x_count),
+    .y_address  (y_count)
+);
+
+assign pixel_write = update_pixel[0] & update_pixel[1] & update_pixel[2];
+assign pixel_data = sprite_pixel[0] & sprite_pixel[1] & sprite_pixel[2];
+
+endmodule
