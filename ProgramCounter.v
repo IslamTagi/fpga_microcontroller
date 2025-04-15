@@ -30,7 +30,6 @@
 
 module ProgramCounter
 #(
-   parameter   WORD_SIZE = 8,
 	parameter   ADDRESS_SIZE = 3
 	
 )
