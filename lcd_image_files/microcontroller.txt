@@ -844,26 +844,6 @@
 0000
 0000
 0000
-0000
-0000
-0000
-0000
-0000
-0000
-0000
-0000
-0000
-0000
-0000
-0000
-0000
-0000
-0000
-0000
-0000
-0000
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -877,7 +857,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
 0000
 0000
 0000
@@ -990,9 +969,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -1163,9 +1139,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -1278,7 +1251,6 @@ ffff
 0000
 0000
 0000
-ffff
 ffff
 ffff
 ffff
@@ -1308,8 +1280,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -1422,8 +1392,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -1453,7 +1421,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
 0000
 0000
 0000
@@ -1566,9 +1533,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -1739,9 +1703,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -1854,7 +1815,6 @@ ffff
 0000
 0000
 0000
-ffff
 ffff
 ffff
 ffff
@@ -1884,8 +1844,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -1998,8 +1956,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -2029,7 +1985,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
 0000
 0000
 0000
@@ -2142,9 +2097,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -2315,9 +2267,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -2430,7 +2379,6 @@ ffff
 0000
 0000
 0000
-ffff
 ffff
 ffff
 ffff
@@ -2460,8 +2408,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -2574,8 +2520,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -2605,7 +2549,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
 0000
 0000
 0000
@@ -2718,9 +2661,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -2891,9 +2831,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -3006,7 +2943,6 @@ ffff
 0000
 0000
 0000
-ffff
 ffff
 ffff
 ffff
@@ -3036,8 +2972,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -3150,8 +3084,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -3181,7 +3113,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
 0000
 0000
 0000
@@ -3294,9 +3225,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -3467,9 +3395,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -3582,7 +3507,6 @@ ffff
 0000
 0000
 0000
-ffff
 ffff
 ffff
 ffff
@@ -3612,8 +3536,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -3726,8 +3648,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -3757,7 +3677,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
 0000
 0000
 0000
@@ -3870,9 +3789,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -4043,9 +3959,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -4158,7 +4071,6 @@ ffff
 0000
 0000
 0000
-ffff
 ffff
 ffff
 ffff
@@ -4188,8 +4100,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -4302,8 +4212,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -4333,7 +4241,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
 0000
 0000
 0000
@@ -4446,9 +4353,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -4625,9 +4529,6 @@ ffff
 0000
 0000
 0000
-0000
-0000
-0000
 ffff
 ffff
 ffff
@@ -4728,7 +4629,6 @@ ffff
 ffff
 ffff
 ffff
-0000
 0000
 0000
 0000
@@ -4770,8 +4670,6 @@ ffff
 0000
 0000
 0000
-0000
-0000
 ffff
 ffff
 ffff
@@ -4872,8 +4770,6 @@ ffff
 ffff
 ffff
 ffff
-0000
-0000
 0000
 0000
 0000
@@ -4915,7 +4811,6 @@ ffff
 0000
 0000
 0000
-0000
 ffff
 ffff
 ffff
@@ -5016,9 +4911,6 @@ ffff
 ffff
 ffff
 ffff
-0000
-0000
-0000
 0000
 0000
 0000
@@ -5201,9 +5093,6 @@ ffff
 0000
 0000
 0000
-0000
-0000
-0000
 ffff
 ffff
 ffff
@@ -5304,7 +5193,6 @@ ffff
 ffff
 ffff
 ffff
-0000
 0000
 0000
 0000
@@ -5346,8 +5234,6 @@ ffff
 0000
 0000
 0000
-0000
-0000
 ffff
 ffff
 ffff
@@ -5470,8 +5356,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -5485,7 +5369,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
 0000
 0000
 0000
@@ -5598,9 +5481,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -5771,9 +5651,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -5886,7 +5763,6 @@ ffff
 0000
 0000
 0000
-ffff
 ffff
 ffff
 ffff
@@ -5916,8 +5792,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -6030,8 +5904,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -6061,7 +5933,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
 0000
 0000
 0000
@@ -6174,9 +6045,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -6347,9 +6215,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -6462,7 +6327,6 @@ ffff
 0000
 0000
 0000
-ffff
 ffff
 ffff
 ffff
@@ -6492,8 +6356,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -6606,8 +6468,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -6637,7 +6497,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
 0000
 0000
 0000
@@ -6750,9 +6609,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -6923,9 +6779,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -7038,7 +6891,6 @@ ffff
 0000
 0000
 0000
-ffff
 ffff
 ffff
 ffff
@@ -7068,8 +6920,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -7182,8 +7032,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -7213,7 +7061,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
 0000
 0000
 0000
@@ -7326,9 +7173,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -7499,9 +7343,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -7614,7 +7455,6 @@ ffff
 0000
 0000
 0000
-ffff
 ffff
 ffff
 ffff
@@ -7644,8 +7484,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -7758,8 +7596,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -7789,7 +7625,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
 0000
 0000
 0000
@@ -7902,9 +7737,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -8075,9 +7907,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -8190,7 +8019,6 @@ ffff
 0000
 0000
 0000
-ffff
 ffff
 ffff
 ffff
@@ -8220,8 +8048,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -8334,8 +8160,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -8365,7 +8189,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
 0000
 0000
 0000
@@ -8478,9 +8301,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -8651,9 +8471,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -8766,7 +8583,6 @@ ffff
 0000
 0000
 0000
-ffff
 ffff
 ffff
 ffff
@@ -8796,8 +8612,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -8910,8 +8724,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -8941,7 +8753,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
 0000
 0000
 0000
@@ -9054,9 +8865,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -9233,9 +9041,6 @@ ffff
 0000
 0000
 0000
-0000
-0000
-0000
 ffff
 ffff
 ffff
@@ -9336,7 +9141,6 @@ ffff
 ffff
 ffff
 ffff
-0000
 0000
 0000
 0000
@@ -9378,8 +9182,6 @@ ffff
 0000
 0000
 0000
-0000
-0000
 ffff
 ffff
 ffff
@@ -9480,8 +9282,6 @@ ffff
 ffff
 ffff
 ffff
-0000
-0000
 0000
 0000
 0000
@@ -9523,7 +9323,6 @@ ffff
 0000
 0000
 0000
-0000
 ffff
 ffff
 ffff
@@ -9624,9 +9423,6 @@ ffff
 ffff
 ffff
 ffff
-0000
-0000
-0000
 0000
 0000
 0000
@@ -9809,9 +9605,6 @@ ffff
 0000
 0000
 0000
-0000
-0000
-0000
 ffff
 ffff
 ffff
@@ -9912,7 +9705,6 @@ ffff
 ffff
 ffff
 ffff
-0000
 0000
 0000
 0000
@@ -9954,8 +9746,6 @@ ffff
 0000
 0000
 0000
-0000
-0000
 ffff
 ffff
 ffff
@@ -10078,8 +9868,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -10093,7 +9881,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
 0000
 0000
 0000
@@ -10206,9 +9993,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -10379,9 +10163,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -10494,7 +10275,6 @@ ffff
 0000
 0000
 0000
-ffff
 ffff
 ffff
 ffff
@@ -10524,8 +10304,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -10638,8 +10416,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -10669,7 +10445,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
 0000
 0000
 0000
@@ -10782,9 +10557,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -10955,9 +10727,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -11070,7 +10839,6 @@ ffff
 0000
 0000
 0000
-ffff
 ffff
 ffff
 ffff
@@ -11100,8 +10868,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -11214,8 +10980,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -11245,7 +11009,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
 0000
 0000
 0000
@@ -11358,9 +11121,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -11531,9 +11291,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -11646,7 +11403,6 @@ ffff
 0000
 0000
 0000
-ffff
 ffff
 ffff
 ffff
@@ -11676,8 +11432,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -11790,8 +11544,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -11821,7 +11573,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
 0000
 0000
 0000
@@ -11934,9 +11685,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -12107,9 +11855,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -12222,8 +11967,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -12253,7 +11996,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
 0000
 0000
 0000
@@ -12366,9 +12108,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -12539,9 +12278,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -12654,7 +12390,6 @@ ffff
 0000
 0000
 0000
-ffff
 ffff
 ffff
 ffff
@@ -12684,8 +12419,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -12798,8 +12531,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -12829,7 +12560,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
 0000
 0000
 0000
@@ -12942,9 +12672,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -13115,9 +12842,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -13230,7 +12954,6 @@ ffff
 0000
 0000
 0000
-ffff
 ffff
 ffff
 ffff
@@ -13260,8 +12983,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -13374,8 +13095,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -13405,7 +13124,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
 0000
 0000
 0000
@@ -13518,9 +13236,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -13691,9 +13406,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -13822,7 +13534,6 @@ ffff
 ffff
 ffff
 ffff
-0000
 0000
 0000
 0000
@@ -13842,8 +13553,6 @@ ffff
 0000
 0000
 0000
-0000
-0000
 ffff
 ffff
 ffff
@@ -13944,8 +13653,6 @@ ffff
 ffff
 ffff
 ffff
-0000
-0000
 0000
 0000
 0000
@@ -13987,7 +13694,6 @@ ffff
 0000
 0000
 0000
-0000
 ffff
 ffff
 ffff
@@ -14088,9 +13794,6 @@ ffff
 ffff
 ffff
 ffff
-0000
-0000
-0000
 0000
 0000
 0000
@@ -14273,9 +13976,6 @@ ffff
 0000
 0000
 0000
-0000
-0000
-0000
 ffff
 ffff
 ffff
@@ -14376,7 +14076,6 @@ ffff
 ffff
 ffff
 ffff
-0000
 0000
 0000
 0000
@@ -14418,8 +14117,6 @@ ffff
 0000
 0000
 0000
-0000
-0000
 ffff
 ffff
 ffff
@@ -14520,8 +14217,6 @@ ffff
 ffff
 ffff
 ffff
-0000
-0000
 0000
 0000
 0000
@@ -14563,7 +14258,6 @@ ffff
 0000
 0000
 0000
-0000
 ffff
 ffff
 ffff
@@ -14686,9 +14380,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -14843,9 +14534,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -14958,7 +14646,6 @@ ffff
 0000
 0000
 0000
-ffff
 ffff
 ffff
 ffff
@@ -14988,8 +14675,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -15102,8 +14787,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -15133,7 +14816,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
 0000
 0000
 0000
@@ -15246,9 +14928,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -15419,9 +15098,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -15534,7 +15210,6 @@ ffff
 0000
 0000
 0000
-ffff
 ffff
 ffff
 ffff
@@ -15564,8 +15239,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -15678,8 +15351,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -15709,7 +15380,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
 0000
 0000
 0000
@@ -15822,9 +15492,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -15995,9 +15662,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -16110,7 +15774,6 @@ ffff
 0000
 0000
 0000
-ffff
 ffff
 ffff
 ffff
@@ -16140,8 +15803,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -16254,8 +15915,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -16285,7 +15944,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
 0000
 0000
 0000
@@ -16398,9 +16056,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -16571,9 +16226,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -16686,7 +16338,6 @@ ffff
 0000
 0000
 0000
-ffff
 ffff
 ffff
 ffff
@@ -16716,8 +16367,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -16830,8 +16479,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -16861,7 +16508,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
 0000
 0000
 0000
@@ -16974,9 +16620,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -17147,9 +16790,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -17262,7 +16902,6 @@ ffff
 0000
 0000
 0000
-ffff
 ffff
 ffff
 ffff
@@ -17292,8 +16931,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -17406,8 +17043,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -17437,7 +17072,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
 0000
 0000
 0000
@@ -17550,9 +17184,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -17723,9 +17354,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -17838,7 +17466,6 @@ ffff
 0000
 0000
 0000
-ffff
 ffff
 ffff
 ffff
@@ -17868,8 +17495,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -17982,8 +17607,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -18013,7 +17636,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
 0000
 0000
 0000
@@ -18126,9 +17748,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -18299,9 +17918,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -18430,7 +18046,6 @@ ffff
 ffff
 ffff
 ffff
-0000
 0000
 0000
 0000
@@ -18450,8 +18065,6 @@ ffff
 0000
 0000
 0000
-0000
-0000
 ffff
 ffff
 ffff
@@ -18552,8 +18165,6 @@ ffff
 ffff
 ffff
 ffff
-0000
-0000
 0000
 0000
 0000
@@ -18595,7 +18206,6 @@ ffff
 0000
 0000
 0000
-0000
 ffff
 ffff
 ffff
@@ -18696,9 +18306,6 @@ ffff
 ffff
 ffff
 ffff
-0000
-0000
-0000
 0000
 0000
 0000
@@ -18881,9 +18488,6 @@ ffff
 0000
 0000
 0000
-0000
-0000
-0000
 ffff
 ffff
 ffff
@@ -18984,7 +18588,6 @@ ffff
 ffff
 ffff
 ffff
-0000
 0000
 0000
 0000
@@ -19026,8 +18629,6 @@ ffff
 0000
 0000
 0000
-0000
-0000
 ffff
 ffff
 ffff
@@ -19128,8 +18729,6 @@ ffff
 ffff
 ffff
 ffff
-0000
-0000
 0000
 0000
 0000
@@ -19171,7 +18770,6 @@ ffff
 0000
 0000
 0000
-0000
 ffff
 ffff
 ffff
@@ -19294,9 +18892,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -19451,9 +19046,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -19566,7 +19158,6 @@ ffff
 0000
 0000
 0000
-ffff
 ffff
 ffff
 ffff
@@ -19596,8 +19187,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -19710,8 +19299,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -19741,7 +19328,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
 0000
 0000
 0000
@@ -19854,9 +19440,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -20027,9 +19610,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -20142,7 +19722,6 @@ ffff
 0000
 0000
 0000
-ffff
 ffff
 ffff
 ffff
@@ -20172,8 +19751,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -20286,8 +19863,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -20317,7 +19892,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
 0000
 0000
 0000
@@ -20430,9 +20004,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -20603,9 +20174,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -20718,7 +20286,6 @@ ffff
 0000
 0000
 0000
-ffff
 ffff
 ffff
 ffff
@@ -20748,8 +20315,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -20862,8 +20427,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -20893,7 +20456,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
 0000
 0000
 0000
@@ -21006,9 +20568,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -21179,9 +20738,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -21294,7 +20850,6 @@ ffff
 0000
 0000
 0000
-ffff
 ffff
 ffff
 ffff
@@ -21324,8 +20879,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -21438,8 +20991,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -21469,7 +21020,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
 0000
 0000
 0000
@@ -21582,9 +21132,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -21755,9 +21302,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -21870,7 +21414,6 @@ ffff
 0000
 0000
 0000
-ffff
 ffff
 ffff
 ffff
@@ -21900,8 +21443,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -22014,8 +21555,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -22045,7 +21584,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
 0000
 0000
 0000
@@ -22158,9 +21696,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -22331,9 +21866,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -22446,7 +21978,6 @@ ffff
 0000
 0000
 0000
-ffff
 ffff
 ffff
 ffff
@@ -22476,8 +22007,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -22590,8 +22119,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -22621,7 +22148,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
 0000
 0000
 0000
@@ -22734,9 +22260,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -22907,9 +22430,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -23038,7 +22558,6 @@ ffff
 ffff
 ffff
 ffff
-0000
 0000
 0000
 0000
@@ -23058,8 +22577,6 @@ ffff
 0000
 0000
 0000
-0000
-0000
 ffff
 ffff
 ffff
@@ -23160,8 +22677,6 @@ ffff
 ffff
 ffff
 ffff
-0000
-0000
 0000
 0000
 0000
@@ -23203,7 +22718,6 @@ ffff
 0000
 0000
 0000
-0000
 ffff
 ffff
 ffff
@@ -23304,9 +22818,6 @@ ffff
 ffff
 ffff
 ffff
-0000
-0000
-0000
 0000
 0000
 0000
@@ -23489,9 +23000,6 @@ ffff
 0000
 0000
 0000
-0000
-0000
-0000
 ffff
 ffff
 ffff
@@ -23592,7 +23100,6 @@ ffff
 ffff
 ffff
 ffff
-0000
 0000
 0000
 0000
@@ -23634,8 +23141,6 @@ ffff
 0000
 0000
 0000
-0000
-0000
 ffff
 ffff
 ffff
@@ -23736,8 +23241,6 @@ ffff
 ffff
 ffff
 ffff
-0000
-0000
 0000
 0000
 0000
@@ -23779,7 +23282,6 @@ ffff
 0000
 0000
 0000
-0000
 ffff
 ffff
 ffff
@@ -23902,9 +23404,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -24059,9 +23558,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -24174,7 +23670,6 @@ ffff
 0000
 0000
 0000
-ffff
 ffff
 ffff
 ffff
@@ -24204,8 +23699,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -24318,8 +23811,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -24349,7 +23840,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
 0000
 0000
 0000
@@ -24462,7 +23952,6 @@ ffff
 0000
 0000
 0000
-ffff
 ffff
 ffff
 ffff
@@ -24492,8 +23981,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -24606,7 +24093,6 @@ ffff
 0000
 0000
 0000
-ffff
 ffff
 ffff
 ffff
@@ -24636,8 +24122,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -24750,7 +24234,6 @@ ffff
 0000
 0000
 0000
-ffff
 ffff
 ffff
 ffff
@@ -24780,8 +24263,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -24894,8 +24375,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -24925,7 +24404,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
 0000
 0000
 0000
@@ -25038,8 +24516,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -25069,7 +24545,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
 0000
 0000
 0000
@@ -25182,9 +24657,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -25355,9 +24827,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -25499,9 +24968,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -25614,7 +25080,6 @@ ffff
 0000
 0000
 0000
-ffff
 ffff
 ffff
 ffff
@@ -25644,8 +25109,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -25758,8 +25221,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -25789,7 +25250,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
 0000
 0000
 0000
@@ -25902,9 +25362,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -26075,9 +25532,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -26219,9 +25673,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -26334,7 +25785,6 @@ ffff
 0000
 0000
 0000
-ffff
 ffff
 ffff
 ffff
@@ -26364,8 +25814,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -26478,7 +25926,6 @@ ffff
 0000
 0000
 0000
-ffff
 ffff
 ffff
 ffff
@@ -26508,8 +25955,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -26622,8 +26067,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -26653,7 +26096,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
 0000
 0000
 0000
@@ -26766,8 +26208,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -26797,7 +26237,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
 0000
 0000
 0000
@@ -26910,9 +26349,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -27083,9 +26519,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -27198,7 +26631,6 @@ ffff
 0000
 0000
 0000
-ffff
 ffff
 ffff
 ffff
@@ -27228,8 +26660,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -27342,8 +26772,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -27373,7 +26801,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
 0000
 0000
 0000
@@ -27486,8 +26913,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -27517,7 +26942,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
 0000
 0000
 0000
@@ -27646,9 +27070,6 @@ ffff
 ffff
 ffff
 ffff
-0000
-0000
-0000
 0000
 0000
 0000
@@ -27809,9 +27230,6 @@ ffff
 0000
 0000
 0000
-0000
-0000
-0000
 ffff
 ffff
 ffff
@@ -27953,9 +27371,6 @@ ffff
 0000
 0000
 0000
-0000
-0000
-0000
 ffff
 ffff
 ffff
@@ -28056,7 +27471,6 @@ ffff
 ffff
 ffff
 ffff
-0000
 0000
 0000
 0000
@@ -28098,8 +27512,6 @@ ffff
 0000
 0000
 0000
-0000
-0000
 ffff
 ffff
 ffff
@@ -28200,7 +27612,6 @@ ffff
 ffff
 ffff
 ffff
-0000
 0000
 0000
 0000
@@ -28242,8 +27653,6 @@ ffff
 0000
 0000
 0000
-0000
-0000
 ffff
 ffff
 ffff
@@ -28344,8 +27753,6 @@ ffff
 ffff
 ffff
 ffff
-0000
-0000
 0000
 0000
 0000
@@ -28387,14 +27794,6 @@ ffff
 0000
 0000
 0000
-0000
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -28479,37 +27878,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-0000
-0000
-0000
-0000
-0000
-0000
-0000
-0000
-0000
-0000
-0000
-0000
-0000
-0000
-0000
-0000
-0000
-0000
-0000
-0000
-0000
-0000
 ffff
 ffff
 ffff
@@ -28526,272 +27894,28 @@ ffff
 ffff
 ffff
 ffff
-0000
 0000
 0000
 0000
 0000
-0000
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
 0000
 0000
 0000
 0000
 0000
 0000
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
 0000
 0000
 0000
 0000
 0000
 0000
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
 0000
 0000
 0000
 0000
 0000
 0000
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -28805,15 +27929,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -28926,8 +28041,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -28957,7 +28070,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
 0000
 0000
 0000
@@ -29070,9 +28182,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -29243,9 +28352,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -29387,9 +28493,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -29502,7 +28605,6 @@ ffff
 0000
 0000
 0000
-ffff
 ffff
 ffff
 ffff
@@ -29532,8 +28634,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -29646,7 +28746,6 @@ ffff
 0000
 0000
 0000
-ffff
 ffff
 ffff
 ffff
@@ -29676,8 +28775,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -29790,8 +28887,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -29821,7 +28916,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
 0000
 0000
 0000
@@ -29934,8 +29028,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -29965,7 +29057,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
 0000
 0000
 0000
@@ -30078,9 +29169,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -30251,9 +29339,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -30366,7 +29451,6 @@ ffff
 0000
 0000
 0000
-ffff
 ffff
 ffff
 ffff
@@ -30396,8 +29480,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -30510,8 +29592,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -30541,7 +29621,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
 0000
 0000
 0000
@@ -30654,8 +29733,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -30685,7 +29762,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
 0000
 0000
 0000
@@ -30798,9 +29874,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -30971,9 +30044,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -31115,9 +30185,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -31230,7 +30297,6 @@ ffff
 0000
 0000
 0000
-ffff
 ffff
 ffff
 ffff
@@ -31260,8 +30326,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -31374,7 +30438,6 @@ ffff
 0000
 0000
 0000
-ffff
 ffff
 ffff
 ffff
@@ -31404,8 +30467,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -31518,8 +30579,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -31549,7 +30608,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
 0000
 0000
 0000
@@ -31662,9 +30720,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -31835,9 +30890,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -31950,7 +31002,6 @@ ffff
 0000
 0000
 0000
-ffff
 ffff
 ffff
 ffff
@@ -31980,8 +31031,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -32094,7 +31143,6 @@ ffff
 0000
 0000
 0000
-ffff
 ffff
 ffff
 ffff
@@ -32124,8 +31172,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
-ffff
 0000
 0000
 0000
@@ -32238,8 +31284,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -32269,7 +31313,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
 0000
 0000
 0000
@@ -32382,8 +31425,6 @@ ffff
 0000
 0000
 0000
-ffff
-ffff
 ffff
 ffff
 ffff
@@ -32413,7 +31454,6 @@ ffff
 ffff
 ffff
 ffff
-ffff
 0000
 0000
 0000
@@ -32542,24 +31582,6 @@ ffff
 ffff
 ffff
 ffff
-0000
-0000
-0000
-0000
-0000
-0000
-0000
-0000
-0000
-0000
-0000
-0000
-0000
-0000
-0000
-0000
-0000
-0000
 0000
 0000
 0000
