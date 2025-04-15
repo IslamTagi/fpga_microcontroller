@@ -91,7 +91,6 @@ reg [`CLOG2(LCD_HEIGHT)-1:0] y_end;
 
 // registors containing image data
 reg [RGB_WIDTH-1:00] display_image;      
-reg [RGB_WIDTH-1:00] display_image_pair;
 reg [`CLOG2(LCD_WIDTH)-1:0] image_width;
 reg [`CLOG2(LCD_HEIGHT)-1:0] image_height;
 
@@ -138,7 +137,7 @@ always @ (posedge clock or posedge reset_app)
 begin
     if (reset_app)
     begin
-        pixel_data              <= 16'b0;
+        pixel_data              <= WHITE;
     end
     else if (1'b1 == pixel_ready)
     begin
@@ -171,7 +170,7 @@ begin
             end
         endcase
         // image is displayed on lcd screen if it fits within required position range
-        if ((x_address >= X_BEGIN && x_address < x_end) && (y_address >= Y_BEGIN && y_address < y_end))
+        if ((x_address > X_BEGIN && x_address < x_end) && (y_address > Y_BEGIN && y_address < y_end))
         begin
             // write the display image value to pixel data
             pixel_data <= display_image;
