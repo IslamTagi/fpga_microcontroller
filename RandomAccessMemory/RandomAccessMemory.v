@@ -10,19 +10,21 @@
  
  Chip Parameters 
  ------------
- WORD_SIZE: Yhe width of the RAM in bits
+ WORD_SIZE: The width of the RAM in bits
  {SECTION}_ADDRESS_SIZE: Size of memory generated (2^ADDRESS_SIZE words will be generated)
  
  clock: functions on positive clock edge
  reset: clears all buffers
- write_enable: sets if write data should be written to address
- write_data: data to write to register (if write_enable bit set)
  address: register to access for read/write
+ write_enable: set if write data should be written to address
+ write_data: data to write to register
  read_data: data being returned from register
+ overflow_flag_out: output flag set high if the address given is larger than the RAM size
  
 */
 
 //Calculates ceil(log2(x))
+//Source: ELEC5566 Module Material
 `define CLOG2(x) \
     (x <= 2) ? 1 : \
     (x <= 4) ? 2 : \
@@ -61,7 +63,7 @@ module RandomAccessMemory
                                              2**PERIPHERALS_ADDRESS_SIZE)
 ) 
 (
-    //  sequential parameters
+    // sequential parameters
     input clock,
     input reset,
 
@@ -73,19 +75,16 @@ module RandomAccessMemory
     output                            overflow_flag_out
 );
 
-//  local parameters
-
+//  local parameters: sizes of each memory partition
 localparam PARTITION_1_SIZE         = 2**INTERNAL_STATE_ADDRESS_SIZE;
 localparam PARTITION_2_SIZE         = 2**GENERAL_MEMORY_ADDRESS_SIZE;
 localparam PARTITION_3_SIZE         = 2**PERIPHERALS_ADDRESS_SIZE;
 localparam FULL_MEMORY_SIZE         = PARTITION_1_SIZE + PARTITION_2_SIZE + PARTITION_3_SIZE;                       
                          
 
-//  registers and wires for internal wiring
-reg  [2:0]                      partition_selector;
+//  registers and wires for internal routing
 reg  [TOTAL_ADDRESS_SIZE-1:0]   routed_address;
 wire [WORD_SIZE-1:0]            read_outputs [2:0];
-
 wire write_internal   = (address < PARTITION_1_SIZE) && write_enable;
 wire write_general    = (address >= PARTITION_1_SIZE) && 
                         (address < (PARTITION_1_SIZE + PARTITION_2_SIZE)) && write_enable;
@@ -146,58 +145,42 @@ PeripheralMemory
 
 integer i;
 
+//  adjusts address for each partition
+//  e.g., if partition 2 starts at address = 8, routed_address gets set to (address - 8)
 always @ *
 begin
 
     if (1'b1 == reset) 
     begin
-        partition_selector = 3'b000;
         routed_address     = {TOTAL_ADDRESS_SIZE{1'b0}};
     end 
     
     else if (address >= 0 && address < PARTITION_1_SIZE) 
     begin
-        partition_selector = 3'b001;
         routed_address     = address;
         read_data = read_outputs[0];
     end 
     
     else if ((address >= PARTITION_1_SIZE) && (address < (PARTITION_1_SIZE + PARTITION_2_SIZE))) 
     begin
-        partition_selector = 3'b010;
         routed_address     = address - PARTITION_1_SIZE;
         read_data = read_outputs[1];
     end 
     
     else if (address >= (PARTITION_1_SIZE + PARTITION_2_SIZE) && (address < FULL_MEMORY_SIZE)) 
     begin
-        partition_selector = 3'b100;
         routed_address     = address - (PARTITION_1_SIZE + PARTITION_2_SIZE);
         read_data = read_outputs[2];
     end
     
-    //else if (address >= FULL_MEMORY_SIZE) 
     else
     begin
-        partition_selector = 3'b000; // Invalid
-        routed_address     = {TOTAL_ADDRESS_SIZE{1'bx}}; // Optional: flag
-        read_data = 8'hFF;
+        routed_address     = {TOTAL_ADDRESS_SIZE{1'bx}};
+        read_data = {WORD_SIZE{1'b1}};
     end
 end
 
-/*
-always @ *
-begin
-    case(partition_selector)
-        3'b001:     read_data <= read_outputs[0];
-        3'b010:     read_data <= read_outputs[1];
-        3'b100:     read_data <= read_outputs[2];
-    endcase
-    
-end
-*/
-
-
-
+//  overflow flag set high if address is larger than RAM
 assign overflow_flag_out = address > (FULL_MEMORY_SIZE-1) ? 1'b1: 1'b0;
+
 endmodule
