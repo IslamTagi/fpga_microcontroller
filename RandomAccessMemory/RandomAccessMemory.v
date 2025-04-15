@@ -153,6 +153,7 @@ begin
     if (1'b1 == reset) 
     begin
         routed_address     = {TOTAL_ADDRESS_SIZE{1'b0}};
+        read_data = read_outputs[0];
     end 
     
     else if (address >= 0 && address < PARTITION_1_SIZE) 
@@ -175,7 +176,7 @@ begin
     
     else
     begin
-        routed_address     = {TOTAL_ADDRESS_SIZE{1'bx}};
+        routed_address = {TOTAL_ADDRESS_SIZE{1'bx}};
         read_data = {WORD_SIZE{1'b1}};
     end
 end
