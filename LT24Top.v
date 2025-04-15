@@ -75,10 +75,10 @@ localparam X_COUNTER_REGISTER_WIDTH = 8;
 localparam Y_COUNTER_REGISTER_WIDTH = 9;
 
 // Image properties. x must be under 240, y must be under 320
-localparam X_1_BEGIN = 0; 
-localparam Y_1_BEGIN = 0;
-localparam X_2_BEGIN = 110;
-localparam Y_2_BEGIN = 150;
+localparam X_1_BEGIN = 49; // center of the screen when taking the dimension of the sprite into account
+localparam Y_1_BEGIN = 40;
+localparam X_2_BEGIN = 23;
+localparam Y_2_BEGIN = 29;
 localparam X_3_BEGIN = 130;
 localparam Y_3_BEGIN = 0;
 localparam IMAGE_1 = 1;
@@ -186,6 +186,7 @@ sprite_1
     .y_address  (y_count)
 );
 
+ 
 // call sprite 2
 LT24SpriteDisplay
 #(
@@ -207,6 +208,7 @@ sprite_2
 
 );
 
+/*
 // call sprite 3
 LT24SpriteDisplay
 #(
@@ -227,7 +229,11 @@ sprite_3
     .y_address  (y_count)
 );
 
-assign pixel_write = update_pixel[0] & update_pixel[1] & update_pixel[2];
-assign pixel_data = sprite_pixel[0] & sprite_pixel[1] & sprite_pixel[2];
+*/
+//assign pixel_write = update_pixel[0] & update_pixel[1] & update_pixel[2];
+//assign pixel_data = sprite_pixel[0] & sprite_pixel[1] & sprite_pixel[2];
+
+assign pixel_write = update_pixel[0] & update_pixel[1];
+assign pixel_data = sprite_pixel[0] & sprite_pixel[1];
 
 endmodule

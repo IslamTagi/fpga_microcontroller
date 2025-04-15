@@ -92,14 +92,14 @@ reg [`CLOG2(LCD_HEIGHT)-1:0] y_end;
 // registors containing image data
 reg [RGB_WIDTH-1:00] display_image;      
 reg [RGB_WIDTH-1:00] display_image_pair;
-reg [`CLOG2(LCD_WIDTH)-1:0] image_width = 100;
-reg [`CLOG2(LCD_HEIGHT)-1:0] image_height = 133;
+reg [`CLOG2(LCD_WIDTH)-1:0] image_width;
+reg [`CLOG2(LCD_HEIGHT)-1:0] image_height;
 
 // registors containing image data
-localparam IMAGE_1_W = 100;
-localparam IMAGE_1_H = 133;
-localparam IMAGE_2_W = 50;
-localparam IMAGE_2_H = 66;
+localparam IMAGE_1_W = 144; // microcontroller image
+localparam IMAGE_1_H = 232;
+localparam IMAGE_2_W = 28; // gpio off/on image
+localparam IMAGE_2_H = 28; // gpio off/on image
 
 reg [RGB_WIDTH-1:0] image_1[(IMAGE_1_W*IMAGE_1_H)-1:0];
 reg [RGB_WIDTH-1:0] image_2[(IMAGE_1_W*IMAGE_1_H)-1:0]; // greyscale of above image
@@ -109,10 +109,9 @@ reg [RGB_WIDTH-1:0] image_4[(IMAGE_2_W*IMAGE_2_H)-1:0];  // greyscale of above i
 // read rgb565 image file from lcd_image_files folder
 initial
 begin
-    $readmemh("lcd_image_files/lcd_image_100_133.txt",image_1);
-    $readmemh("lcd_image_files/lcd_image_100_133_greyscale.txt",image_2);
-    $readmemh("lcd_image_files/lcd_image_50_66.txt",image_3);
-    $readmemh("lcd_image_files/lcd_image_50_66_greyscale.txt",image_4);
+    $readmemh("lcd_image_files/microcontroller.txt",image_1);
+    $readmemh("lcd_image_files/gpio_off.txt",image_2);
+    $readmemh("lcd_image_files/gpio_on.txt",image_3);
 end
 
 always @(*) begin
@@ -149,30 +148,33 @@ begin
             begin
                 image_width = IMAGE_1_W;
                 image_height = IMAGE_1_H;
-                display_image = image_1[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
-                display_image_pair = image_2[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
+                display_image <= image_1[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
             end
             2: 
             begin
                 image_width = IMAGE_2_W;
                 image_height = IMAGE_2_H;
-                display_image = image_3[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
-                display_image_pair = image_4[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
+                if (image_state == 1'b0)
+                begin
+                    display_image <= image_2[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
+                end
+                else
+                begin
+                    display_image <= image_3[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
+                end
             end
-            default: display_image = 1; // default displays image_1
+            default: // default is case 1
+            begin
+                image_width = IMAGE_1_W;
+                image_height = IMAGE_1_H;
+                display_image <= image_1[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
+            end
         endcase
         // image is displayed on lcd screen if it fits within required position range
         if ((x_address >= X_BEGIN && x_address < x_end) && (y_address >= Y_BEGIN && y_address < y_end))
         begin
-            // depending on image state input, display image 1 or image 2
-            if (image_state == 1'b0)
-            begin
-                pixel_data <= display_image;
-            end
-            else
-            begin
-                pixel_data <= display_image_pair;
-            end
+            // write the display image value to pixel data
+            pixel_data <= display_image;
         end
         else
         begin
