@@ -75,12 +75,21 @@ localparam X_COUNTER_REGISTER_WIDTH = 8;
 localparam Y_COUNTER_REGISTER_WIDTH = 9;
 
 // Image properties. x must be under 240, y must be under 320
-localparam X_1_BEGIN = 49; // center of the screen when taking the dimension of the sprite into account
-localparam Y_1_BEGIN = 40;
-localparam X_2_BEGIN = 23;
-localparam Y_2_BEGIN = 29;
-localparam X_3_BEGIN = 130;
-localparam Y_3_BEGIN = 0;
+localparam MICROCONTROLLER_X_1 = 50; // center of the screen when taking the dimension of the sprite into account
+localparam MICROCONTROLLER_Y_1 = 41;
+
+localparam PINS_X_1 = 22;
+localparam PINS_X_2 = 191;
+localparam PINS_Y_OFFSET = 32;
+localparam PINS_Y_1 = 30;
+localparam PINS_Y_2 = PINS_Y_1 + PINS_Y_OFFSET * 1;
+localparam PINS_Y_3 = PINS_Y_1 + PINS_Y_OFFSET * 2;
+localparam PINS_Y_4 = PINS_Y_1 + PINS_Y_OFFSET * 3;
+localparam PINS_Y_5 = PINS_Y_1 + PINS_Y_OFFSET * 4;
+localparam PINS_Y_6 = PINS_Y_1 + PINS_Y_OFFSET * 5;
+localparam PINS_Y_7 = PINS_Y_1 + PINS_Y_OFFSET * 6;
+localparam PINS_Y_8 = PINS_Y_1 + PINS_Y_OFFSET * 7;
+
 localparam IMAGE_1 = 1;
 localparam IMAGE_2 = 2;
 
@@ -170,8 +179,8 @@ y_counter
 LT24SpriteDisplay
 #(
     .IMAGE_SELECTOR  (       IMAGE_1),
-    .X_BEGIN         (      X_1_BEGIN),
-    .Y_BEGIN         (      Y_1_BEGIN)
+    .X_BEGIN         (      MICROCONTROLLER_X_1),
+    .Y_BEGIN         (      MICROCONTROLLER_Y_1)
 ) 
 sprite_1
 (
@@ -191,8 +200,8 @@ sprite_1
 LT24SpriteDisplay
 #(
     .IMAGE_SELECTOR  (       IMAGE_2),
-    .X_BEGIN         (      X_2_BEGIN),
-    .Y_BEGIN         (      Y_2_BEGIN)
+    .X_BEGIN         (      PINS_X_1),
+    .Y_BEGIN         (      PINS_Y_1)
 ) 
 sprite_2
 (
@@ -208,20 +217,19 @@ sprite_2
 
 );
 
-/*
 // call sprite 3
 LT24SpriteDisplay
 #(
-    .IMAGE_SELECTOR  (       IMAGE_1),
-    .X_BEGIN         (      X_3_BEGIN),
-    .Y_BEGIN         (      Y_3_BEGIN)
+    .IMAGE_SELECTOR  (       IMAGE_2),
+    .X_BEGIN         (      PINS_X_1),
+    .Y_BEGIN         (      PINS_Y_2)
 ) 
 sprite_3
 (
     .clock(clock),
     .global_reset(global_reset),
     .reset_app (reset_app),
-    .image_state(image_input[2]),
+    .image_state(~image_input[1]), // the negation of sprite 2 state
     .pixel_ready    (pixel_ready),
     .pixel_write    (update_pixel[2]),
     .pixel_data(sprite_pixel[2]),
@@ -229,11 +237,8 @@ sprite_3
     .y_address  (y_count)
 );
 
-*/
-//assign pixel_write = update_pixel[0] & update_pixel[1] & update_pixel[2];
-//assign pixel_data = sprite_pixel[0] & sprite_pixel[1] & sprite_pixel[2];
 
-assign pixel_write = update_pixel[0] & update_pixel[1];
-assign pixel_data = sprite_pixel[0] & sprite_pixel[1];
+assign pixel_write = update_pixel[0] & update_pixel[1] & update_pixel[2];
+assign pixel_data = sprite_pixel[0] & sprite_pixel[1] & sprite_pixel[2];
 
 endmodule
