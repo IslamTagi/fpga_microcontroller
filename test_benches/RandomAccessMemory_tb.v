@@ -74,26 +74,93 @@ RandomAccessMemory_dut
     .overflow_flag_out  (overflow_flag)
 );
 
-//  monitor values to see changes over time
-initial
-begin
-    $display("%d ns\tSimulation Started",$time);  
-    $monitor("%d ns, clock: %b, reset: %b, address: %d, write_enable: %b, write_data: %d, read_data: %d, overflow_flag: %b",
-              $time, clock, reset, address, write_enable, write_data, read_data, overflow_flag);
-end
+/*
 
-//  test init
+integer i = 0;
+
 initial
 begin
-    reset = 1'b1;
-    clock = 0;
+
     address = 0;
-    write_enable = 1;
+    write_enable = 0;
     write_data = 0;
+    
+    clock = 1'b0;
+    reset = 1'b1;
+    #10;
+    clock = 1'b1;
     #10;
     reset = 1'b0;
     #10;
+    clock = 1'b0;
+    #10;
+    
+    write_enable = 1'b1;
+     
+    for (i = 0; i <= 2**TOTAL_ADDRESS_SIZE; i = i + 1)
+    begin
+    
+        
+        address = i;
+        write_data = i;
+        $display("Display: %d ns, clock: %b, reset: %b, address: %d, write_enable: %b, write_data: %d, read_data: %d, overflow_flag: %b",
+              $time, clock, reset, address, write_enable, write_data, read_data, overflow_flag); 
+        clock = 1'b1;
+        #10;
+        clock = 1'b0;
+        #10;
+        
+        
+        if(read_data != i) 
+        begin
+            $display("Error: read_data = %d when i = %d", read_data, i);
+        end 
+        
+        
+    end
+    
 end
+*/
+
+///*
+
+//  test init
+
+
+integer loopVal = 0;
+
+initial
+begin
+    $monitor("Monitor: %d ns, clock: %b, reset: %b, address: %d, write_enable: %b, write_data: %d, read_data: %d, overflow_flag: %b",
+            $time, clock, reset, address, write_enable, write_data, read_data, overflow_flag); 
+
+    address = 0;
+    write_enable = 0;
+    write_data = 0;
+    
+    clock = 1'b0;
+    reset = 1'b1;
+    #20; //clock = 1->0
+    reset = 1'b0;
+    #20; // clock -> 0
+    write_enable = 1'b1; 
+
+    /*
+    for (loopVal = 0; loopVal <= MAX_ADDRESS; loopVal = loopVal + 1)
+    begin
+        address = loopVal;
+        write_data = loopVal % (2**WORD_SIZE);
+        $display("Display: %d ns, clock: %b, reset: %b, address: %d, write_enable: %b, write_data: %d, read_data: %d, overflow_flag: %b",
+                $time, clock, reset, address, write_enable, write_data, read_data, overflow_flag);
+
+        #20;
+    end
+    
+    $stop();
+    */
+    
+end
+
 
 //  i: loop variable for each test state
 //  test_index: loops through each test state
@@ -135,17 +202,20 @@ begin
         else 
         begin
             
+            
             //  error-handling: sets bool_test_failed to true if read_data is not equal to previous i value
             if (i != read_data + 1)
             begin
                 bool_test_failed = 1;
                 $display("Error!: At %d ns, when address = %d and i = %d and clock = %b, read_data = %d", 
                 $time, address, i, clock, read_data); 
-            end
+            end 
             
             i = i + 1;
             address = i;
             write_data = i % (2**WORD_SIZE);
+            $display("Display: %d ns, clock: %b, reset: %b, address: %d, write_enable: %b, write_data: %d, read_data: %d, overflow_flag: %b",
+              $time, clock, reset, address, write_enable, write_data, read_data, overflow_flag); 
         end
     end
     
@@ -277,5 +347,6 @@ begin
     #HALF_CLOCK_PERIOD;
     clock = ~clock;
 end
+//*/
 
 endmodule
