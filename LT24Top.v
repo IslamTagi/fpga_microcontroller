@@ -76,9 +76,9 @@ localparam Y_COUNTER_REGISTER_WIDTH = 9;
 
 // Image properties. x must be under 240, y must be under 320
 localparam MICROCONTROLLER_X_1 = 50; // center of the screen when taking the dimension of the sprite into account
-localparam MICROCONTROLLER_Y_1 = 41;
+localparam MICROCONTROLLER_Y_1 = 41; 
 
-localparam PINS_X_1 = 22;
+localparam PINS_X_1 = 23;
 localparam PINS_X_2 = 191;
 localparam PINS_Y_OFFSET = 32;
 localparam PINS_Y_1 = 30;
@@ -93,10 +93,13 @@ localparam PINS_Y_8 = PINS_Y_1 + PINS_Y_OFFSET * 7;
 localparam IMAGE_1 = 1;
 localparam IMAGE_2 = 2;
 
-wire [15:0] sprite_pixel [2:0];
+// size of sprite_pixel and update_pixel must match sprite instances
+wire [15:0] sprite_pixel [4:0];
+//wire [4:0] sprite_and;
+wire [4:0]  update_pixel;
+
 wire        reset_app;
 wire        pixel_ready;
-wire [2:0]  update_pixel;
 wire        pixel_write;
 wire [15:0] pixel_data;
 wire [7:0]  x_address;
@@ -237,8 +240,64 @@ sprite_3
     .y_address  (y_count)
 );
 
+// call sprite 4
+LT24SpriteDisplay
+#(
+    .IMAGE_SELECTOR  (       IMAGE_2),
+    .X_BEGIN         (      PINS_X_1),
+    .Y_BEGIN         (      PINS_Y_3)
+) 
+sprite_4
+(
+    .clock(clock),
+    .global_reset(global_reset),
+    .reset_app (reset_app),
+    .image_state(image_input[2]),
+    .pixel_ready    (pixel_ready),
+    .pixel_write    (update_pixel[3]),
+    .pixel_data(sprite_pixel[3]),
+    .x_address  (x_count),
+    .y_address  (y_count)
 
-assign pixel_write = update_pixel[0] & update_pixel[1] & update_pixel[2];
-assign pixel_data = sprite_pixel[0] & sprite_pixel[1] & sprite_pixel[2];
+);
+
+// call sprite 5
+LT24SpriteDisplay
+#(
+    .IMAGE_SELECTOR  (       IMAGE_2),
+    .X_BEGIN         (      PINS_X_1),
+    .Y_BEGIN         (      PINS_Y_4)
+) 
+sprite_5
+(
+    .clock(clock),
+    .global_reset(global_reset),
+    .reset_app (reset_app),
+    .image_state(~image_input[2]), // the negation of sprite 4 state
+    .pixel_ready    (pixel_ready),
+    .pixel_write    (update_pixel[4]),
+    .pixel_data(sprite_pixel[4]),
+    .x_address  (x_count),
+    .y_address  (y_count)
+);
+
+
+//assign pixel_write = update_pixel[0] & update_pixel[1] & update_pixel[2] & & update_pixel[3] & update_pixel[4];
+//assign pixel_data = sprite_pixel[0] & sprite_pixel[1] & sprite_pixel[2] & sprite_pixel[3] & sprite_pixel[4];
+/*
+genvar i;
+generate
+    for (i = 0; i < 5; i = i + 1)
+    begin: and_sprite_pixels
+        assign sprite_and[i] = &sprite_pixel[i];  // reduce each 16-bit pixel to 1 bit
+    end
+endgenerate
+*/
+assign pixel_write = &update_pixel;
+assign pixel_data = sprite_pixel[0] &
+                    sprite_pixel[1] &
+                    sprite_pixel[2] &
+                    sprite_pixel[3] & 
+                    sprite_pixel[4];
 
 endmodule

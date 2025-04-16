@@ -13,8 +13,8 @@
  Chip Parameters 
  ------------
  IMAGE_SELECTOR: dictates what images would appear on the screen
-     - 1 -> 100 x 133 image
-     - 2 -> 50 x 66 image
+     - 1 -> microcontroller image
+     - 2 -> gpio pins (off and on)
  X_BEGIN: sets beginning position of image in x
  Y_BEGIN: defined by top level and sets beginning position of image in y
  LCD_WIDTH: width of screen
@@ -94,16 +94,16 @@ reg [RGB_WIDTH-1:00] display_image;
 reg [`CLOG2(LCD_WIDTH)-1:0] image_width;
 reg [`CLOG2(LCD_HEIGHT)-1:0] image_height;
 
-// registors containing image data
-localparam IMAGE_1_W = 144; // microcontroller image
-localparam IMAGE_1_H = 232;
+// localparams containing image width and height
+localparam IMAGE_1_W = 141; // microcontroller image
+localparam IMAGE_1_H = 230;
 localparam IMAGE_2_W = 28; // gpio off/on image
 localparam IMAGE_2_H = 28; // gpio off/on image
 
-reg [RGB_WIDTH-1:0] image_1[(IMAGE_1_W*IMAGE_1_H)-1:0];
-reg [RGB_WIDTH-1:0] image_2[(IMAGE_1_W*IMAGE_1_H)-1:0]; // greyscale of above image
-reg [RGB_WIDTH-1:0] image_3[(IMAGE_2_W*IMAGE_2_H)-1:0];
-reg [RGB_WIDTH-1:0] image_4[(IMAGE_2_W*IMAGE_2_H)-1:0];  // greyscale of above image
+// registors same size as corresponding image resolution
+reg [RGB_WIDTH-1:0] image_1[(IMAGE_1_W*IMAGE_1_H)-1:0]; // microcontroller
+reg [RGB_WIDTH-1:0] image_2[(IMAGE_2_W*IMAGE_2_H)-1:0]; // gpio off
+reg [RGB_WIDTH-1:0] image_3[(IMAGE_2_W*IMAGE_2_H)-1:0]; // gpio on
 
 // read rgb565 image file from lcd_image_files folder
 initial
