@@ -1,4 +1,20 @@
 
+/*
+ RandomAccessMemory Testbench
+ ----------------------------
+ By: Ryan Jamal
+ Date: 16.04.2025
+ 
+ Description
+ ------------
+ Testbench for RandomAccessMemory.
+ Tests:
+    - Loops through each address and writes the address value to the register (modulo word width)
+    - resets all values and checks if output equals zero
+    - checks overflow flag when given too large address
+*/
+
+
 //Calculates ceil(log2(x))
 //Source: ELEC5566 Module Material
 `define CLOG2(x) \
@@ -126,11 +142,11 @@ begin
         #CLOCK_PERIOD;
         
         //  Sets bool_test_failed to true if read_data is not equal to previous i value
-        if (i != read_data)
+        if (i != read_data || overflow_flag == 1)
         begin
             bool_test_failed = 1;
-            $display("Error at %d ns, where address = %d, i = %d, clock = %b, read_data = %d", 
-                      $time, address, i, clock, read_data); 
+            $display("Error at %d ns, address = %d, i = %d, clock = %b, read_data = %d, overflow_flag = %b", 
+                      $time, address, i, clock, read_data, overflow_flag); 
         end 
     end
     
@@ -169,11 +185,11 @@ begin
         #CLOCK_PERIOD;
         
         //  Sets bool_test_failed to true if read_data is not equal to zero
-        if (read_data != 0)
+        if (read_data != 0  || overflow_flag == 1)
         begin
             bool_test_failed = 1;
-            $display("Error at %d ns, where address = %d, i = %d, clock = %b, read_data = %d", 
-                      $time, address, i, clock, read_data); 
+            $display("Error at %d ns, address = %d, i = %d, clock = %b, read_data = %d, overflow_flag = %b", 
+                      $time, address, i, clock, read_data, overflow_flag);  
         end 
     end
     
@@ -210,8 +226,8 @@ begin
         if (overflow_flag != 1 || read_data != {WORD_SIZE{1'b1}})
         begin
             bool_test_failed = 1;
-            $display("Overflow logic fails when address = %d, giving flag = %b and read_data = %b", 
-                      address, overflow_flag, read_data);
+            $display("Error at %d ns, address = %d, i = %d, clock = %b, read_data = %d, overflow_flag = %b", 
+                      $time, address, i, clock, read_data, overflow_flag); 
         end
     end
     

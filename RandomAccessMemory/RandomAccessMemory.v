@@ -13,13 +13,13 @@
  WORD_SIZE: The width of the RAM in bits
  {SECTION}_ADDRESS_SIZE: Size of memory generated (2^ADDRESS_SIZE words will be generated)
  
- clock: functions on positive clock edge
- reset: clears all buffers
- address: register to access for read/write
- write_enable: set if write data should be written to address
- write_data: data to write to register
- read_data: data being returned from register
- overflow_flag_out: output flag set high if the address given is larger than the RAM size
+ INPUT  clock: functions on positive clock edge
+ INPUT  reset: clears all buffers
+ INPUT  address: register to access for read/write
+ INPUT  write_enable: set if write data should be written to address
+ INPUT  write_data: data to write to register
+ OUTPUT read_data: data being returned from register
+ OUTPUT overflow_flag_out: flag set high if the address given is larger than the RAM size
  
 */
 
