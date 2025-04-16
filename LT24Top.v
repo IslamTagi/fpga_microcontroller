@@ -55,7 +55,7 @@
  (
     input clock,
     input global_reset,
-    input [2:0] image_input,
+    input [1:0] image_input,
     
     output             lt24_wr_n,
     output             lt24_rd_n,
@@ -90,6 +90,9 @@ localparam PINS_Y_7 = PINS_Y_1 + PINS_Y_OFFSET * 6;
 localparam PINS_Y_8 = PINS_Y_1 + PINS_Y_OFFSET * 7;
 localparam IMAGE_1 = 1;
 localparam IMAGE_2 = 2;
+localparam IMAGE_3 = 3;
+localparam IMAGE_4 = 4;
+localparam IMAGE_5 = 5;
 localparam SPRITE_INSTANCE = 9;
 
 // size of sprite_pixel and update_pixel must match sprite instances
@@ -187,7 +190,7 @@ sprite_1
     .clock(clock),
     .global_reset(global_reset),
     .reset_app (reset_app),
-    .image_state(image_input[0]),
+    .image_state(               ), // empty as the image does not change
     .pixel_ready    (pixel_ready),
     .pixel_write    (update_pixel[0]),
     .pixel_data     (sprite_pixel[0]),
@@ -199,7 +202,7 @@ sprite_1
 // call sprite 2
 LT24SpriteDisplay
 #(
-    .IMAGE_SELECTOR  (       IMAGE_2),
+    .IMAGE_SELECTOR  (       IMAGE_3),
     .X_BEGIN         (      PINS_X_1),
     .Y_BEGIN         (      PINS_Y_1)
 ) 
@@ -208,7 +211,7 @@ sprite_2
     .clock(clock),
     .global_reset(global_reset),
     .reset_app (reset_app),
-    .image_state(image_input[1]),
+    .image_state(               ),
     .pixel_ready    (pixel_ready),
     .pixel_write    (update_pixel[1]),
     .pixel_data(sprite_pixel[1]),
@@ -220,7 +223,7 @@ sprite_2
 // call sprite 3
 LT24SpriteDisplay
 #(
-    .IMAGE_SELECTOR  (       IMAGE_2),
+    .IMAGE_SELECTOR  (       IMAGE_4),
     .X_BEGIN         (      PINS_X_1),
     .Y_BEGIN         (      PINS_Y_2)
 ) 
@@ -229,7 +232,7 @@ sprite_3
     .clock(clock),
     .global_reset(global_reset),
     .reset_app (reset_app),
-    .image_state(~image_input[1]), // the negation of sprite 2 state
+    .image_state(                   ),
     .pixel_ready    (pixel_ready),
     .pixel_write    (update_pixel[2]),
     .pixel_data(sprite_pixel[2]),
@@ -240,7 +243,7 @@ sprite_3
 // call sprite 4
 LT24SpriteDisplay
 #(
-    .IMAGE_SELECTOR  (       IMAGE_2),
+    .IMAGE_SELECTOR  (       IMAGE_5),
     .X_BEGIN         (      PINS_X_1),
     .Y_BEGIN         (      PINS_Y_3)
 ) 
@@ -249,7 +252,7 @@ sprite_4
     .clock(clock),
     .global_reset(global_reset),
     .reset_app (reset_app),
-    .image_state(image_input[2]),
+    .image_state(                   ),
     .pixel_ready    (pixel_ready),
     .pixel_write    (update_pixel[3]),
     .pixel_data(sprite_pixel[3]),
@@ -261,7 +264,7 @@ sprite_4
 // call sprite 5
 LT24SpriteDisplay
 #(
-    .IMAGE_SELECTOR  (       IMAGE_2),
+    .IMAGE_SELECTOR  (       IMAGE_5),
     .X_BEGIN         (      PINS_X_1),
     .Y_BEGIN         (      PINS_Y_4)
 ) 
@@ -270,7 +273,7 @@ sprite_5
     .clock(clock),
     .global_reset(global_reset),
     .reset_app (reset_app),
-    .image_state(~image_input[2]), // the negation of sprite 4 state
+    .image_state(                   ),
     .pixel_ready    (pixel_ready),
     .pixel_write    (update_pixel[4]),
     .pixel_data(sprite_pixel[4]),
@@ -290,7 +293,7 @@ sprite_6
     .clock(clock),
     .global_reset(global_reset),
     .reset_app (reset_app),
-    .image_state(image_input[1]),
+    .image_state(image_input[0]),
     .pixel_ready    (pixel_ready),
     .pixel_write    (update_pixel[5]),
     .pixel_data(sprite_pixel[5]),
@@ -311,7 +314,7 @@ sprite_7
     .clock(clock),
     .global_reset(global_reset),
     .reset_app (reset_app),
-    .image_state(~image_input[1]), // the negation of sprite 6 state
+    .image_state(~image_input[0]), // the negation of sprite 6 state
     .pixel_ready    (pixel_ready),
     .pixel_write    (update_pixel[6]),
     .pixel_data(sprite_pixel[6]),
@@ -331,7 +334,7 @@ sprite_8
     .clock(clock),
     .global_reset(global_reset),
     .reset_app (reset_app),
-    .image_state(image_input[2]),
+    .image_state(image_input[1]),
     .pixel_ready    (pixel_ready),
     .pixel_write    (update_pixel[7]),
     .pixel_data(sprite_pixel[7]),
@@ -352,7 +355,7 @@ sprite_9
     .clock(clock),
     .global_reset(global_reset),
     .reset_app (reset_app),
-    .image_state(~image_input[2]), // the negation of sprite 8 state
+    .image_state(~image_input[1]), // the negation of sprite 8 state
     .pixel_ready    (pixel_ready),
     .pixel_write    (update_pixel[8]),
     .pixel_data(sprite_pixel[8]),

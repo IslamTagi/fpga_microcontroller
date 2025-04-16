@@ -104,6 +104,9 @@ localparam IMAGE_2_H = 28; // gpio off/on image
 reg [RGB_WIDTH-1:0] image_1[(IMAGE_1_W*IMAGE_1_H)-1:0]; // microcontroller
 reg [RGB_WIDTH-1:0] image_2[(IMAGE_2_W*IMAGE_2_H)-1:0]; // gpio off
 reg [RGB_WIDTH-1:0] image_3[(IMAGE_2_W*IMAGE_2_H)-1:0]; // gpio on
+reg [RGB_WIDTH-1:0] image_4[(IMAGE_2_W*IMAGE_2_H)-1:0]; // 3v power
+reg [RGB_WIDTH-1:0] image_5[(IMAGE_2_W*IMAGE_2_H)-1:0]; // 5v power
+reg [RGB_WIDTH-1:0] image_6[(IMAGE_2_W*IMAGE_2_H)-1:0]; // gnd pin
 
 // read rgb565 image file from lcd_image_files folder
 initial
@@ -111,6 +114,10 @@ begin
     $readmemh("lcd_image_files/microcontroller.txt",image_1);
     $readmemh("lcd_image_files/gpio_off.txt",image_2);
     $readmemh("lcd_image_files/gpio_on.txt",image_3);
+    $readmemh("lcd_image_files/3v_power.txt",image_4);
+    $readmemh("lcd_image_files/5v_power.txt",image_5);
+    $readmemh("lcd_image_files/gnd_pin.txt",image_6);
+
 end
 
 always @(*) begin
@@ -161,6 +168,24 @@ begin
                 begin
                     display_image <= image_3[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
                 end
+            end
+            3:
+            begin
+                image_width = IMAGE_2_W;
+                image_height = IMAGE_2_H;
+                display_image <= image_4[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
+            end
+            4:
+            begin
+                image_width = IMAGE_2_W;
+                image_height = IMAGE_2_H;
+                display_image <= image_5[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
+            end
+            5:
+            begin
+                image_width = IMAGE_2_W;
+                image_height = IMAGE_2_H;
+                display_image <= image_6[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
             end
             default: // default is case 1
             begin
