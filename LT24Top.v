@@ -93,7 +93,8 @@ localparam IMAGE_2 = 2;
 localparam IMAGE_3 = 3;
 localparam IMAGE_4 = 4;
 localparam IMAGE_5 = 5;
-localparam SPRITE_INSTANCE = 9;
+localparam IMAGE_6 = 6;
+localparam SPRITE_INSTANCE = 10;
 
 // size of sprite_pixel and update_pixel must match sprite instances
 wire [15:0] sprite_pixel [SPRITE_INSTANCE-1:0];
@@ -363,6 +364,25 @@ sprite_9
     .y_address  (y_count)
 );
 
+// call sprite 10
+LT24SpriteDisplay
+#(
+    .IMAGE_SELECTOR  (       IMAGE_5),
+    .X_BEGIN         (      PINS_X_2),
+    .Y_BEGIN         (      PINS_Y_1)
+) 
+sprite_10
+(
+    .clock(clock),
+    .global_reset(global_reset),
+    .reset_app (reset_app),
+    .image_state(            ),
+    .pixel_ready    (pixel_ready),
+    .pixel_write    (update_pixel[9]),
+    .pixel_data(sprite_pixel[9]),
+    .x_address  (x_count),
+    .y_address  (y_count)
+);
 assign pixel_write = &update_pixel;
 assign pixel_data = sprite_pixel[0] &
                     sprite_pixel[1] &
@@ -372,6 +392,7 @@ assign pixel_data = sprite_pixel[0] &
                     sprite_pixel[5] & 
                     sprite_pixel[6] &
                     sprite_pixel[7] & 
-                    sprite_pixel[8];
-
+                    sprite_pixel[8] &
+                    sprite_pixel[9];
+                    
 endmodule
