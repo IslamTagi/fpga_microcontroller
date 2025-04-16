@@ -30,13 +30,12 @@ set_location_assignment PIN_AJ21 -to lt24_lcd_on
 set_location_assignment PIN_AA16 -to clock
 
 # Set pin location for global_reset
-set_location_assignment PIN_AA14 -to global_reset
-
-# Set pin location for reset_app
-set_location_assignment PIN_V16 -to reset_app
+set_location_assignment PIN_AE12 -to global_reset
 
 # Set pin location for image_state
-set_location_assignment PIN_AB12 -to image_state
+set_location_assignment PIN_AC12 -to image_input[0]
+set_location_assignment PIN_AB12 -to image_input[1]
+set_location_assignment PIN_AF9 -to image_input[2]
 
 # Commit assignments
 export_assignments
