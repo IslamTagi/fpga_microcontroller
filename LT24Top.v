@@ -92,11 +92,10 @@ localparam PINS_Y_8 = PINS_Y_1 + PINS_Y_OFFSET * 7;
 
 localparam IMAGE_1 = 1;
 localparam IMAGE_2 = 2;
-
+localparam SPRITE_INSTANCE = 5
 // size of sprite_pixel and update_pixel must match sprite instances
-wire [15:0] sprite_pixel [4:0];
-//wire [4:0] sprite_and;
-wire [4:0]  update_pixel;
+wire [15:0] sprite_pixel [SPRITE_INSTANCE-1:0];
+wire [SPRITE_INSTANCE-1:0]  update_pixel;
 
 wire        reset_app;
 wire        pixel_ready;
@@ -281,18 +280,6 @@ sprite_5
     .y_address  (y_count)
 );
 
-
-//assign pixel_write = update_pixel[0] & update_pixel[1] & update_pixel[2] & & update_pixel[3] & update_pixel[4];
-//assign pixel_data = sprite_pixel[0] & sprite_pixel[1] & sprite_pixel[2] & sprite_pixel[3] & sprite_pixel[4];
-/*
-genvar i;
-generate
-    for (i = 0; i < 5; i = i + 1)
-    begin: and_sprite_pixels
-        assign sprite_and[i] = &sprite_pixel[i];  // reduce each 16-bit pixel to 1 bit
-    end
-endgenerate
-*/
 assign pixel_write = &update_pixel;
 assign pixel_data = sprite_pixel[0] &
                     sprite_pixel[1] &
