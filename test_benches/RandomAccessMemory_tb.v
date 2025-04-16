@@ -88,7 +88,7 @@ RandomAccessMemory_dut
     .write_enable       (write_enable),
     .write_data         (write_data),
     .read_data          (read_data),
-    .overflow_flag_out  (overflow_flag)
+    .overflow_flag      (overflow_flag)
 );
 
 

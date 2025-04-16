@@ -19,7 +19,7 @@
  INPUT  write_enable: set if write data should be written to address
  INPUT  write_data: data to write to register
  OUTPUT read_data: data being returned from register
- OUTPUT overflow_flag_out: flag set high if the address given is larger than the RAM size
+ OUTPUT overflow_flag: flag set high if the address given is larger than the RAM size
  
 */
 
@@ -72,7 +72,7 @@ module RandomAccessMemory
     input                             write_enable,
     input [WORD_SIZE-1:0]             write_data,
     output reg [WORD_SIZE-1:0]        read_data,
-    output                            overflow_flag_out
+    output                            overflow_flag
 );
 
 //  local parameters: sizes of each memory partition
@@ -182,6 +182,6 @@ begin
 end
 
 //  overflow flag set high if address is larger than RAM
-assign overflow_flag_out = address > (FULL_MEMORY_SIZE-1) ? 1'b1: 1'b0;
+assign overflow_flag = address > (FULL_MEMORY_SIZE-1) ? 1'b1: 1'b0;
 
 endmodule
