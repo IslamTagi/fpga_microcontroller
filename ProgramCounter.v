@@ -13,19 +13,14 @@
  
  Chip Parameters 
  ------------
- WORD_SIZE: functions on positive clock edge
+ADDRESS_SIZE: Bit width of the address register (number of bits to represent memory addresses). 
  
- x: first input for computation to be performed on  (signed)
- y: second input for computation to be performed on (signed)
- zero_input: controls which inputs to set to zero (if bit enabled input will equate to 0)
- negate_input: controls which inputs to bitwise negate (if bit enabled input will equate to ~input)
- function_switch:
-    - 1'b0 -> x & y (bitwise and inputs)
-    - 1'b1 -> x + y (2's compliment addition)
- negate_output: performs bitwise negation of output (output = ~output)
- zero_flag: set if ALU output == 0
- negative_flag: set if ALU output < 0
- computed_output: computed output of ALU after evaluation(signed)
+clock: functions on positive clock edge
+reset: clears all buffers
+increment: If high and load is low, increments address by 1.
+load: If high, loads the address from load_value.
+load_value: The value to be loaded into the PC when load is enabled.
+
 */
 
 module ProgramCounter
@@ -37,43 +32,31 @@ module ProgramCounter
     // sequential parameters
     input                    	 clock,
     input                    	 reset,
-	 input 							 increment,
-	 input							 load, 			//address to jump to
+	 input 							 increment_enable,
+	 input							 load_enable, 			//address to jump to
 	 input	[ADDRESS_SIZE-1:0] load_value,
     
     // memory mappings
-	 output reg [ADDRESS_SIZE-1:0] address
+	 output reg [ADDRESS_SIZE-1:0] address,
+	 output reg pc_held
 );
-
-wire [ADDRESS_SIZE-1:0] counter_output;
-//assign counter_output = address + 1;
-
-
-// CounterNBit #(
-//	  .WIDTH(ADDRESS_SIZE),
-//	  .INCREMENT(1)
-// ) pc_counter (
-//	  .clock(clock),
-//	  .reset(reset),
-//	  .enable(increment & ~load),    // Only enable if not jumping
-//	  .count_value(counter_output)
-// );
 
 
 always @ (posedge clock)
 begin
-
-	if (reset)
+	pc_held <= 1'b0;
+	
+	if (1'b1 == reset)
 	begin
 		address <= 0;
 	end
 	
-	else if (load)
+	else if (1'b1 == load_enable)
 	begin
 		address <= load_value;
 	end
 	
-	else if (increment)
+	else if (1'b1 ==increment_enable)
 	begin
 		address <= address+1;
 	end
@@ -81,6 +64,7 @@ begin
 	else
 	begin
 		address <= address;
+		pc_held <= 1'b1;
 	end
 end
 

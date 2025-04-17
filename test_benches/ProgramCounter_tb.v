@@ -8,8 +8,16 @@ Description
 ------------
 Testbench for ProgramCounter.
 Tests:
--
+ Tests:
+ - resetting the PC (reset = 1 → address = 0)
+ - loading a specific address (load = 1 → address = load_value)
+ - incrementing the address (increment = 1 → address++)
+ - verifying correct prioritization of control signals:
+	  - reset has highest priority
+	  - then load
+	  - then increment
 */
+
 
 `timescale 1 ns/100 ps
 
@@ -21,8 +29,8 @@ localparam ADDRESS_SIZE = 3;
 //inputs
 reg clock;
 reg reset;
-reg increment;
-reg load;
+reg increment_enable;
+reg load_enable;
 reg [ADDRESS_SIZE-1:0] load_value;
 
 // outputs
@@ -34,12 +42,12 @@ ProgramCounter
 )
 ProgramCounter_dut
 (
-   .clock         (clock),
-   .reset         (reset),
-   .increment     (increment),
-   .load          (load),
-   .load_value    (load_value),
-   .address       (address)
+   .clock         	(clock),
+   .reset         	(reset),
+   .increment_enable (increment_enable),
+   .load_enable      (load_enable),
+   .load_value    	(load_value),
+   .address       	(address)
 );
 
 // Clock generation
@@ -50,14 +58,14 @@ begin
 
    $display("%d ns\tProgram Counter Simulation Started",$time);  
    $monitor("%d ns, clock: %b, reset: %b, increment: %d, load: %b, load_value: %d, address: %d",
-   $time, clock, reset, increment, load, load_value, address);
+   $time, clock, reset, increment_enable, load_enable, load_value, address);
 
    // init inputs = 0
-   clock =       1'b0;
-   reset =       1'b1;
-   increment =   1'b0;
-   load =        1'b0;
-   load_value =  3'b0;
+   clock =       			1'b0;
+   reset =       			1'b1;
+   increment_enable =   1'b0;
+   load_enable =        1'b0;
+   load_value =  			3'b0;
 
    #5;
    //    clock = 1'b0;
@@ -66,7 +74,7 @@ begin
 
    // TEST 1 - reset
    #10;
-   reset =       1'b0;
+   reset = 1'b0;
    #10;
    if(address == 3'b0)
    begin
@@ -78,8 +86,8 @@ begin
    end
 
    // TEST 2 - load 
-   load_value = 3'd3;
-   load       = 1'b1;
+   load_value = 	3'd3;
+   load_enable = 	1'b1;
    #10;
    if(address == 3'd3)
    begin
@@ -91,8 +99,8 @@ begin
    end
 
    // TEST 3 - increment 
-   load       = 1'b0;
-   increment  = 1'b1;
+   load_enable       = 1'b0;
+   increment_enable  = 1'b1;
    #30;
    if(address == 3'd6)
    begin
@@ -113,8 +121,8 @@ begin
    end
 
    // TEST 4 - PRIORITIES 1
-   load_value = 3'd5;
-   load       = 1'b1;
+   load_value =  3'd5;
+   load_enable = 1'b1;
    #10;
    if(address == 3'd5)
    begin
@@ -138,9 +146,9 @@ begin
       $display("TEST 5: PRIORITIES 2 FAIL"); 
    end
    
-   reset =       1'b0;
-   load =        1'b0;
-   increment =   1'b1;
+   reset =       			1'b0;
+   load_enable =        1'b0;
+   increment_enable =   1'b1;
 	#70;
 
 
