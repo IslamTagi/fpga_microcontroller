@@ -46,16 +46,18 @@ module ProgramCounter
 );
 
 wire [ADDRESS_SIZE-1:0] counter_output;
+//assign counter_output = address + 1;
 
- CounterNBit #(
-	  .WIDTH(ADDRESS_SIZE),
-	  .INCREMENT(1)
- ) pc_counter (
-	  .clock(clock),
-	  .reset(reset),
-	  .enable(increment & ~load),    // Only enable if not jumping
-	  .count_value(counter_output)
- );
+
+// CounterNBit #(
+//	  .WIDTH(ADDRESS_SIZE),
+//	  .INCREMENT(1)
+// ) pc_counter (
+//	  .clock(clock),
+//	  .reset(reset),
+//	  .enable(increment & ~load),    // Only enable if not jumping
+//	  .count_value(counter_output)
+// );
 
 
 always @ (posedge clock)
@@ -73,7 +75,7 @@ begin
 	
 	else if (increment)
 	begin
-		address <= counter_output;
+		address <= address+1;
 	end
 	
 	else

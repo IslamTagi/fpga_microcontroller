@@ -1,14 +1,14 @@
 /*
- ProgramCounter Testbench
- ----------------------------
- By: Sergio Lopez Rubio
- Date: 26.03.2025
- 
- Description
- ------------
- Testbench for ProgramCounter.
- Tests:
-    -
+ProgramCounter Testbench
+----------------------------
+By: Sergio Lopez Rubio
+Date: 26.03.2025
+
+Description
+------------
+Testbench for ProgramCounter.
+Tests:
+-
 */
 
 `timescale 1 ns/100 ps
@@ -30,17 +30,16 @@ wire [ADDRESS_SIZE-1:0] address;
 
 ProgramCounter 
 #(
- .ADDRESS_SIZE  (ADDRESS_SIZE)
+   .ADDRESS_SIZE  (ADDRESS_SIZE)
 )
 ProgramCounter_dut
 (
-	.clock         (clock),
-	.reset         (reset),
-	.address       (address),
-	.increment 		(increment),
-	.load				(load),
-	.load_value    (load_value),
-	.address    	(address)
+   .clock         (clock),
+   .reset         (reset),
+   .increment     (increment),
+   .load          (load),
+   .load_value    (load_value),
+   .address       (address)
 );
 
 // Clock generation
@@ -49,49 +48,105 @@ always #5 clock = ~clock;
 initial
 begin
 
-    $display("%d ns\tProgram Counter Simulation Started",$time);  
-    $monitor("%d ns, clock: %b, reset: %b, increment: %d, load: %b, load_value: %d, address: %d",
-              $time, clock, reset, increment, load, load_value, address);
-    
-    // init inputs = 0
-    clock = 		1'b0;
-    reset = 		1'b1;
-    increment = 	1'b0;
-	 load = 			1'b0;
-	 load_value = 	3'b0;
-    
-    #5;
-//    clock = 1'b0;
-//    reset = 1'b0;
-//    #10
-    
-    // TEST 1 - reset
-	 reset = 		1'b1;
-	 #10;
-    reset = 		1'b0;
-	 #10;
-	 if(address == 3'b0)
-    begin
-        $display("TEST 1: RESET SUCCESS"); 
-    end
-    else
-    begin 
-        $display("TEST 1: RESET SUCCESS"); 
-    end
-	 
-	 // TEST 2 - load 
-    load_value = 3'd5;
-	 load 		= 1'b1,
-	 #10;
-	 if(address == 3'd5)
-    begin
-        $display("TEST 1: LOAD SUCCESS"); 
-    end
-    else
-    begin 
-        $display("TEST 1: LOAD SUCCESS"); 
-    end
-    
+   $display("%d ns\tProgram Counter Simulation Started",$time);  
+   $monitor("%d ns, clock: %b, reset: %b, increment: %d, load: %b, load_value: %d, address: %d",
+   $time, clock, reset, increment, load, load_value, address);
+
+   // init inputs = 0
+   clock =       1'b0;
+   reset =       1'b1;
+   increment =   1'b0;
+   load =        1'b0;
+   load_value =  3'b0;
+
+   #5;
+   //    clock = 1'b0;
+   //    reset = 1'b0;
+   //    #10
+
+   // TEST 1 - reset
+   #10;
+   reset =       1'b0;
+   #10;
+   if(address == 3'b0)
+   begin
+      $display("TEST 1: RESET SUCCESS"); 
+   end
+   else
+   begin 
+      $display("TEST 1: RESET FAIL"); 
+   end
+
+   // TEST 2 - load 
+   load_value = 3'd3;
+   load       = 1'b1;
+   #10;
+   if(address == 3'd3)
+   begin
+      $display("TEST 2: LOAD SUCCESS"); 
+   end
+   else
+   begin 
+      $display("TEST 2: LOAD FAIL"); 
+   end
+
+   // TEST 3 - increment 
+   load       = 1'b0;
+   increment  = 1'b1;
+   #30;
+   if(address == 3'd6)
+   begin
+      $display("TEST 3: INCREMENT SUCCESS"); 
+   end
+   else
+   begin 
+      $display("TEST 3: INCREMENT FAIL"); 
+   end
+   #10;
+   if(address == 3'd7)
+   begin
+      $display("TEST 3.2: INCREMENT SUCCESS"); 
+   end
+   else
+   begin 
+      $display("TEST 3.2: INCREMENT FAIL"); 
+   end
+
+   // TEST 4 - PRIORITIES 1
+   load_value = 3'd5;
+   load       = 1'b1;
+   #10;
+   if(address == 3'd5)
+   begin
+      $display("TEST 4: PRIORITIES 1 SUCCESS"); 
+   end
+   else
+   begin 
+      $display("TEST 4: PRIORITIES 1 FAIL"); 
+   end
+
+   // TEST 5 - PRIORITIES 2
+   reset =       1'b1;
+   load_value =  3'd5;
+   #10;
+   if(address == 3'd0)
+   begin
+      $display("TEST 5: PRIORITIES 2 SUCCESS"); 
+   end
+   else
+   begin 
+      $display("TEST 5: PRIORITIES 2 FAIL"); 
+   end
+   
+   reset =       1'b0;
+   load =        1'b0;
+   increment =   1'b1;
+	#70;
+
+
+   $display("%t ns\tSimulation Finished", $time);
+   $finish;
+
 end
 
 endmodule
