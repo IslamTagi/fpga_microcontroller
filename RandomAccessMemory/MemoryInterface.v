@@ -47,11 +47,11 @@ always @ (posedge clock)
 begin
     if (1'b1 == reset)
     begin
-        for(i=0; i< (1<<ADDRESS_SIZE)-1; i=i+1)
+        for(i=0; i<= (1<<ADDRESS_SIZE)-1; i=i+1)
         begin
-            memory_block[i] <= {WORD_SIZE{1'b0}};
+            memory_block[i] = {WORD_SIZE{1'b0}};
         end
-        read_data <= {WORD_SIZE{1'b0}};
+        read_data = {WORD_SIZE{1'b0}};
     end
     else
     begin
@@ -59,7 +59,7 @@ begin
         begin
             memory_block[address] = write_data;
         end
-        read_data <= memory_block[address];
+        read_data = memory_block[address];
     end
 end
 
