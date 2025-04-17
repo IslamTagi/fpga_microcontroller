@@ -20,7 +20,8 @@ reset: clears all buffers
 increment: If high and load is low, increments address by 1.
 load: If high, loads the address from load_value.
 load_value: The value to be loaded into the PC when load is enabled.
-
+address: address of next ROM instruction
+pc_held: flag showing if ROM is stalled at location due to PC error
 */
 
 module ProgramCounter
@@ -30,15 +31,15 @@ module ProgramCounter
 )
 (  
     // sequential parameters
-    input                    	 clock,
-    input                    	 reset,
-	 input 							 increment_enable,
-	 input							 load_enable, 			//address to jump to
-	 input	[ADDRESS_SIZE-1:0] load_value,
+    input                    	    clock,
+    input                           reset,
+    input 						    increment_enable,
+    input						    load_enable, //address to jump to
+    input [ADDRESS_SIZE-1:0]        load_value,
     
     // memory mappings
-	 output reg [ADDRESS_SIZE-1:0] address,
-	 output reg pc_held
+	 output reg [ADDRESS_SIZE-1:0]  address,
+	 output reg                     pc_held
 );
 
 

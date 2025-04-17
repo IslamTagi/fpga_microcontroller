@@ -153,7 +153,7 @@ begin
 
 
    $display("%t ns\tSimulation Finished", $time);
-   $finish;
+   $stop;
 
 end
 
