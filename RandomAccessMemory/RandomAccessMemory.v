@@ -51,16 +51,15 @@
     (x <= 8388608) ? 23 : \
     (x <= 16777216) ? 24 : \
     -1
-
+ 
+`define TOTAL_ADDRESS_SIZE (`CLOG2(2**INTERNAL_STATE_ADDRESS_SIZE + 2**GENERAL_MEMORY_ADDRESS_SIZE + 2**PERIPHERALS_ADDRESS_SIZE))
+    
 module RandomAccessMemory
 #(
     parameter   WORD_SIZE                     = 8,
     parameter   INTERNAL_STATE_ADDRESS_SIZE   = 3,
     parameter   GENERAL_MEMORY_ADDRESS_SIZE   = 3,
-    parameter   PERIPHERALS_ADDRESS_SIZE      = 3,
-    parameter   TOTAL_ADDRESS_SIZE =  `CLOG2(2**INTERNAL_STATE_ADDRESS_SIZE + 
-                                             2**GENERAL_MEMORY_ADDRESS_SIZE + 
-                                             2**PERIPHERALS_ADDRESS_SIZE)
+    parameter   PERIPHERALS_ADDRESS_SIZE      = 3
 ) 
 (
     // sequential parameters
@@ -68,22 +67,21 @@ module RandomAccessMemory
     input reset,
 
     // memory mappings
-    input [TOTAL_ADDRESS_SIZE-1:0]    address,
-    input                             write_enable,
-    input [WORD_SIZE-1:0]             write_data,
-    output reg [WORD_SIZE-1:0]        read_data,
-    output                            overflow_flag
+    input [(`TOTAL_ADDRESS_SIZE)-1:0]   address,
+    input                               write_enable,
+    input [WORD_SIZE-1:0]               write_data,
+    output reg [WORD_SIZE-1:0]          read_data,
+    output                              overflow_flag
 );
 
 //  local parameters: sizes of each memory partition
 localparam PARTITION_1_SIZE         = 2**INTERNAL_STATE_ADDRESS_SIZE;
 localparam PARTITION_2_SIZE         = 2**GENERAL_MEMORY_ADDRESS_SIZE;
 localparam PARTITION_3_SIZE         = 2**PERIPHERALS_ADDRESS_SIZE;
-localparam FULL_MEMORY_SIZE         = PARTITION_1_SIZE + PARTITION_2_SIZE + PARTITION_3_SIZE;                       
-                         
+localparam FULL_MEMORY_SIZE         = PARTITION_1_SIZE + PARTITION_2_SIZE + PARTITION_3_SIZE;                                             
 
 //  registers and wires for internal routing
-reg  [TOTAL_ADDRESS_SIZE-1:0]   routed_address;
+reg  [(`TOTAL_ADDRESS_SIZE)-1:0]   routed_address;
 wire [WORD_SIZE-1:0]            read_outputs [2:0];
 wire write_internal   = (address < PARTITION_1_SIZE) && write_enable;
 wire write_general    = (address >= PARTITION_1_SIZE) && 
@@ -152,7 +150,7 @@ begin
 
     if (1'b1 == reset) 
     begin
-        routed_address     = {TOTAL_ADDRESS_SIZE{1'b0}};
+        routed_address     = {(`TOTAL_ADDRESS_SIZE){1'b0}};
         read_data = read_outputs[0];
     end 
     
@@ -176,7 +174,7 @@ begin
     
     else
     begin
-        routed_address = {TOTAL_ADDRESS_SIZE{1'bx}};
+        routed_address = {(`TOTAL_ADDRESS_SIZE){1'bx}};
         read_data = {WORD_SIZE{1'b1}};
     end
 end
