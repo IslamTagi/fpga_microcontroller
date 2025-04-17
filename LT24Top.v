@@ -78,7 +78,7 @@ localparam Y_COUNTER_REGISTER_WIDTH = 9;
 localparam MICROCONTROLLER_X_1 = 50; // center of the screen when taking the dimension of the sprite into account
 localparam MICROCONTROLLER_Y_1 = 41; 
 localparam PINS_X_1 = 23;
-localparam PINS_X_2 = 191;
+localparam PINS_X_2 = 190;
 localparam PINS_Y_OFFSET = 32;
 localparam PINS_Y_1 = 30;
 localparam PINS_Y_2 = PINS_Y_1 + PINS_Y_OFFSET * 1;
@@ -88,6 +88,7 @@ localparam PINS_Y_5 = PINS_Y_1 + PINS_Y_OFFSET * 4;
 localparam PINS_Y_6 = PINS_Y_1 + PINS_Y_OFFSET * 5;
 localparam PINS_Y_7 = PINS_Y_1 + PINS_Y_OFFSET * 6;
 localparam PINS_Y_8 = PINS_Y_1 + PINS_Y_OFFSET * 7;
+localparam DIGITS_Y_1 = 35;
 localparam IMAGE_1 = 1;
 localparam IMAGE_2 = 2;
 localparam IMAGE_3 = 3;
@@ -367,9 +368,9 @@ sprite_9
 // call sprite 10
 LT24SpriteDisplay
 #(
-    .IMAGE_SELECTOR  (       IMAGE_5),
+    .IMAGE_SELECTOR  (       IMAGE_6),
     .X_BEGIN         (      PINS_X_2),
-    .Y_BEGIN         (      PINS_Y_1)
+    .Y_BEGIN         (      DIGITS_Y_1)
 ) 
 sprite_10
 (

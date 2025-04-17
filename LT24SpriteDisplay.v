@@ -99,30 +99,30 @@ localparam IMAGE_1_W = 141; // microcontroller image
 localparam IMAGE_1_H = 230;
 localparam IMAGE_2_W = 28; // gpio off/on image
 localparam IMAGE_2_H = 28; // gpio off/on image
-localparam DIGIT_WIDTH  = 11;
-localparam DIGIT_HEIGHT = 17;
+localparam DIGIT_WIDTH  = 12;
+localparam DIGIT_HEIGHT = 18;
 localparam DIGIT_COUNT  = 11; 
-reg [4:0] digit; 
+reg [4:0] digit;
 
 // registors same size as corresponding image resolution
-reg [RGB_WIDTH-1:0] image_1[(IMAGE_1_W*IMAGE_1_H)-1:0]; // microcontroller
-reg [RGB_WIDTH-1:0] image_2[(IMAGE_2_W*IMAGE_2_H)-1:0]; // gpio off
-reg [RGB_WIDTH-1:0] image_3[(IMAGE_2_W*IMAGE_2_H)-1:0]; // gpio on
-reg [RGB_WIDTH-1:0] image_4[(IMAGE_2_W*IMAGE_2_H)-1:0]; // 3v power
-reg [RGB_WIDTH-1:0] image_5[(IMAGE_2_W*IMAGE_2_H)-1:0]; // 5v power
-reg [RGB_WIDTH-1:0] image_6[(IMAGE_2_W*IMAGE_2_H)-1:0]; // gnd pin
-reg [RGB_WIDTH-1:0] image_7[(DIGIT_WIDTH*DIGIT_HEIGHT*DIGIT_COUNT)-1:0]; // digits spritesheet
+reg [RGB_WIDTH-1:0] microcontroller_sprite[(IMAGE_1_W*IMAGE_1_H)-1:0];
+reg [RGB_WIDTH-1:0] gpio_off_sprite[(IMAGE_2_W*IMAGE_2_H)-1:0];
+reg [RGB_WIDTH-1:0] gpio_on_sprite[(IMAGE_2_W*IMAGE_2_H)-1:0];
+reg [RGB_WIDTH-1:0] power_3v_sprite[(IMAGE_2_W*IMAGE_2_H)-1:0];
+reg [RGB_WIDTH-1:0] power_5v_sprite[(IMAGE_2_W*IMAGE_2_H)-1:0];
+reg [RGB_WIDTH-1:0] gnd_pin_sprite[(IMAGE_2_W*IMAGE_2_H)-1:0];
+reg [RGB_WIDTH-1:0] digit_spritesheet[(DIGIT_WIDTH*DIGIT_HEIGHT*DIGIT_COUNT)-1:0];
 
 // read rgb565 image file from lcd_image_files folder
 initial
 begin
-    $readmemh("lcd_image_files/microcontroller.txt",image_1);
-    $readmemh("lcd_image_files/gpio_off.txt",image_2);
-    $readmemh("lcd_image_files/gpio_on.txt",image_3);
-    $readmemh("lcd_image_files/3v_power.txt",image_4);
-    $readmemh("lcd_image_files/5v_power.txt",image_5);
-    $readmemh("lcd_image_files/gnd_pin.txt",image_6);
-    $readmemh("lcd_image_files/digits_spritesheet.txt",image_7);
+    $readmemh("lcd_image_files/microcontroller.txt",microcontroller_sprite);
+    $readmemh("lcd_image_files/gpio_off.txt",gpio_off_sprite);
+    $readmemh("lcd_image_files/gpio_on.txt",gpio_on_sprite);
+    $readmemh("lcd_image_files/3v_power.txt",power_3v_sprite);
+    $readmemh("lcd_image_files/5v_power.txt",power_5v_sprite);
+    $readmemh("lcd_image_files/gnd_pin.txt",gnd_pin_sprite);
+    $readmemh("lcd_image_files/digits_spritesheet.txt",digit_spritesheet);
 
 end
 
@@ -160,7 +160,7 @@ begin
             begin
                 image_width = IMAGE_1_W;
                 image_height = IMAGE_1_H;
-                display_image <= image_1[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
+                display_image <= microcontroller_sprite[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
             end
             2: 
             begin
@@ -168,42 +168,46 @@ begin
                 image_height = IMAGE_2_H;
                 if (image_state == 1'b0)
                 begin
-                    display_image <= image_2[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
+                    display_image <= gpio_off_sprite[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
                 end
                 else
                 begin
-                    display_image <= image_3[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
+                    display_image <= gpio_on_sprite[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
                 end
             end
             3:
             begin
                 image_width = IMAGE_2_W;
                 image_height = IMAGE_2_H;
-                display_image <= image_4[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
+                display_image <= power_3v_sprite[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
             end
             4:
             begin
                 image_width = IMAGE_2_W;
                 image_height = IMAGE_2_H;
-                display_image <= image_5[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
+                display_image <= power_5v_sprite[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
             end
             5:
             begin
                 image_width = IMAGE_2_W;
                 image_height = IMAGE_2_H;
-                display_image <= image_6[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
+                display_image <= gnd_pin_sprite[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
             end
             6:
             begin
                 image_width = DIGIT_WIDTH;
                 image_height = DIGIT_HEIGHT;
-                display_image <= image_7[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
+                digit = 1;
+                display_image <= digit_spritesheet[(digit * DIGIT_WIDTH) +
+                                                    image_width * DIGIT_COUNT * (y_address-Y_BEGIN) +
+                                                    (x_address-X_BEGIN)];
             end
+            
             default: // default is case 1
             begin
                 image_width = IMAGE_1_W;
                 image_height = IMAGE_1_H;
-                display_image <= image_1[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
+                display_image <= microcontroller_sprite[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
             end
         endcase
         // image is displayed on lcd screen if it fits within required position range
