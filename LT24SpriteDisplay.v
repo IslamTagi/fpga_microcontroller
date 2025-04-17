@@ -13,8 +13,12 @@
  Chip Parameters 
  ------------
  IMAGE_SELECTOR: dictates what images would appear on the screen
-     - 1 -> microcontroller image
-     - 2 -> gpio pins (off and on)
+     - microcontroller
+     - gpio_off
+     - gpio_on
+     - power_3v
+     - power_5v
+     - gnd_pin
  X_BEGIN: sets beginning position of image in x
  Y_BEGIN: defined by top level and sets beginning position of image in y
  LCD_WIDTH: width of screen
@@ -73,7 +77,7 @@ module LT24SpriteDisplay
     input               clock,
     input               global_reset,
     input               reset_app,
-    input               image_state,
+    input [4:0]         image_state,
     input               pixel_ready,
     
     output reg          pixel_write,
@@ -82,12 +86,10 @@ module LT24SpriteDisplay
     input [ 8:0]  y_address
 );
 
-localparam WHITE        = 16'hFFFF;
-
 
 // image end location
-reg [`CLOG2(LCD_WIDTH)-1:0] x_end;
-reg [`CLOG2(LCD_HEIGHT)-1:0] y_end;
+wire [`CLOG2(LCD_WIDTH)-1:0] x_end;
+wire [`CLOG2(LCD_HEIGHT)-1:0] y_end;
 
 // registors containing image data
 reg [RGB_WIDTH-1:00] display_image;      
@@ -102,7 +104,15 @@ localparam IMAGE_2_H = 28; // gpio off/on image
 localparam DIGIT_WIDTH  = 12;
 localparam DIGIT_HEIGHT = 18;
 localparam DIGIT_COUNT  = 11; 
-reg [4:0] digit;
+localparam WHITE        = 16'hFFFF;
+
+localparam SPRITE_MODE_FIXED  = 0;
+localparam SPRITE_MODE_DYNAMIC  = 1; // for digits
+
+// image selection
+localparam DIGIT_SPRITE = 6;
+
+
 
 // registors same size as corresponding image resolution
 reg [RGB_WIDTH-1:0] microcontroller_sprite[(IMAGE_1_W*IMAGE_1_H)-1:0];
@@ -126,10 +136,10 @@ begin
 
 end
 
-always @(*) begin
-    x_end = X_BEGIN + image_width;
-    y_end = Y_BEGIN + image_height;
-end
+//always @(*) begin
+assign x_end = X_BEGIN + image_width;
+assign y_end = Y_BEGIN + image_height;
+//end
 
 
 // pixel write
@@ -187,27 +197,28 @@ begin
                 image_height = IMAGE_2_H;
                 display_image <= power_5v_sprite[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
             end
+            
             5:
             begin
                 image_width = IMAGE_2_W;
                 image_height = IMAGE_2_H;
                 display_image <= gnd_pin_sprite[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
             end
-            6:
+            
+            DIGIT_SPRITE:
             begin
                 image_width = DIGIT_WIDTH;
                 image_height = DIGIT_HEIGHT;
-                digit = 1;
-                display_image <= digit_spritesheet[(digit * DIGIT_WIDTH) +
-                                                    image_width * DIGIT_COUNT * (y_address-Y_BEGIN) +
-                                                    (x_address-X_BEGIN)];
+                display_image <= digit_spritesheet[(image_state * DIGIT_WIDTH) +
+                                            image_width * DIGIT_COUNT * (y_address-Y_BEGIN) +
+                                            (x_address-X_BEGIN)];                 
             end
             
-            default: // default is case 1
+            default: // default is gpio_off
             begin
-                image_width = IMAGE_1_W;
-                image_height = IMAGE_1_H;
-                display_image <= microcontroller_sprite[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
+                image_width = IMAGE_2_W;
+                image_height = IMAGE_2_H;
+                display_image <= gpio_off_sprite[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
             end
         endcase
         // image is displayed on lcd screen if it fits within required position range
