@@ -30,7 +30,7 @@ module CUdecoder
 );
 
 // posnot0_flag from ALU (positive and not zero)
-wire positive_non_0_flag = ~zero_flag & ~negative_flag
+wire positive_non_0_flag = ~zero_flag & ~negative_flag;
 
 
 endmodule
