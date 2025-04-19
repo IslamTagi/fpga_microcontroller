@@ -21,6 +21,8 @@
  zero_flag: flag for when timer reaches end. stops if auto_reload is not set
 */
 
+//TODO (IT): make test bench
+
 module TimerController
 #(
     parameter WORD_SIZE = 8
@@ -60,6 +62,7 @@ begin
     if(0 == timer_value && 1'b1 == auto_reload && 1'b1 == timer_enable)
     begin
         timer_value <= load_value;
+        loaded_once <= 1'b0; // reset so can be tuned to one shot later
     end
     else if (0 == timer_value && 1'b0 == loaded_once && 1'b1 == timer_enable)
     begin
