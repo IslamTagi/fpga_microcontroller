@@ -13,15 +13,12 @@
  WORD_SIZE: width of prescale value
  reset: resets state of impulse_out to 1'b0
  clock_in: input clock source to be scaled
- source_select: selects which clock source to use for impulse and clock_out
-    - 1'b0 -> clock_in
-    - 1'b1 -> divider_out
- mode_select: selects between a clock mode or impulse generator
-    - 1'b0 -> impulse_out
-    - 1'b1 -> divider_out
- divider_scalar: how much to downscale clock_in by
- impulse_scalar: count value for impulse output
- clock_out: output of timer clock
+ timer_enable: enables the timer peripheral
+ decrement_input: pulse that dictates when an the timer_value should be decremented
+ auto_reload: input that resets timer_value to load_value when timer_value reaches 0
+ load_value: value of which timer starts counting down from
+ timer_value: current value of timer, useful for tracking how much time passed
+ zero_flag: flag for when timer reaches end. stops if auto_reload is not set
 */
 
 module TimerController
@@ -42,11 +39,13 @@ module TimerController
     output reg                  zero_flag
 );
 
+reg loaded_once;
 always @ (posedge clock_in)
 begin
     if(1'b1 == reset)
     begin
         timer_value <= {WORD_SIZE{1'b0}};
+        loaded_once <= 1'b0;
     end
     else if(1'b1 == timer_enable)
     begin
@@ -61,6 +60,11 @@ begin
     if(0 == timer_value && 1'b1 == auto_reload && 1'b1 == timer_enable)
     begin
         timer_value <= load_value;
+    end
+    else if (0 == timer_value && 1'b0 == loaded_once && 1'b1 == timer_enable)
+    begin
+        timer_value <= load_value;
+        loaded_once <= 1'b1;
     end
 end
 
