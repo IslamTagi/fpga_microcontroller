@@ -29,7 +29,7 @@ module TimerClock
     parameter WORD_SIZE = 8
 )
 (
-    //inputs
+    // inputs
     input                   reset,
     input                   clock_in,
     input                   timer_clock_enable,
@@ -37,6 +37,8 @@ module TimerClock
     input                   mode_select,
     input [WORD_SIZE-1:0]   divider_scalar,
     input [WORD_SIZE-1:0]   impulse_scalar,
+    
+    // outputs
     output                  divider_flag,
     output                  clock_out
 );

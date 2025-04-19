@@ -24,11 +24,13 @@ module EvenClockDivider
     parameter WORD_SIZE = 8
 )
 (
-    //inputs
+    // inputs
     input                   reset,
     input                   clock_in,
     input                   clock_enable,
     input [WORD_SIZE-1:0]   prescale_value,
+    
+    // outputs
     output reg              clock_out,
     output                  prescale_error
 );

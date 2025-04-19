@@ -23,11 +23,13 @@ module OneShotClock
     parameter WORD_SIZE = 8
 )
 (
-    //inputs
+    // inputs
     input                   reset,
     input                   clock_in,
     input                   one_shot_enable,
     input [WORD_SIZE-1:0]   prescale_value,
+    
+    // output
     output reg              impulse_out
 );
 
