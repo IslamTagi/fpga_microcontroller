@@ -1,36 +1,28 @@
 /*
- CUdecoder
- ----------------------------
- By: Sergio Lopez Rubio
- Date: 18.04.2025
- 
- Description
- ------------
+CUdecoder
+----------------------------
+By: Sergio Lopez Rubio
+Date: 18.04.2025
 
- 
- Chip Parameters 
- ------------
+Description
+------------
+Control Unit Decoder for the CPU.
+This module generates control signals from a 16-bit instruction:
+ - Generates control signals for writing to memory, loading registers A and D.
+ - Generates MUX selection signals for ALU input.
 
+Inputs:
+--------
+ - instruction  : Full instruction from ROM 
+ - ALUout       : Output from ALU (used as inA if C-instruction)
+ - inM          : Value from RAM
+ - A            : Value from A register
+
+Outputs:
+--------
+ - writeM       : Write-enable signal for Memory (if instruction writes to M)
+ - loadD        : Load-enable signal for D-register
+ - loadA        : Load-enable signal for A-register
+ - inA          : Input to A-register (either ALUout or instruction)
+ - inB          : Input to ALU from MUX B (either A or inM)
 */
-
-module CUdecoder
-#(
-	parameter INSTR_WIDTH 		= 16,
-	parameter JGT_SHIFT 			= 0,
-	parameter JEQ_SHIFT 			= 1,
-	parameter JLT_SHIFT 			= 2,
-	parameter JMP_ENABLE_SHIFT = 15
-
-)
-(  
-    input [INSTR_WIDTH-1:0] 	instr,
-    input 							zero_flag,
-    input 							negative_flag,
-    output 							ldjump
-);
-
-// posnot0_flag from ALU (positive and not zero)
-wire positive_non_0_flag = ~zero_flag & ~negative_flag;
-
-
-endmodule

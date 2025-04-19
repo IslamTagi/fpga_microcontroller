@@ -55,10 +55,10 @@ begin
 	#10;
 	
 	// TEST 1 - Jump Less Than when ALU result is negative
-	instruction[2] = 1'b1;  // jump_less_than_bit
-	instruction[15] = 1'b1; // jump enabled
-	negative_flag = 1'b1;
-	zero_flag = 1'b0;
+	instruction[2] 	= 1'b1;  // jump_less_than_bit
+	instruction[15] 	= 1'b1; // jump enabled
+	negative_flag 		= 1'b1;
+	zero_flag 			= 1'b0;
 	
 	#10;
 	
@@ -70,6 +70,62 @@ begin
 	begin
 		$display("TEST 1: JLT + NEGATIVE = FAIL");
 	end
+	
+	// TEST 2 - Jump Equal when ALU result is zero
+	instruction 		= 16'b0;
+	instruction[1] 	= 1'b1;  // jump_equal_bit
+	instruction[15] 	= 1'b1; 
+	negative_flag 		= 0;
+	zero_flag 			= 1;
+	
+	#10;
+	
+	if (load_enable)
+	begin
+		$display("TEST 2: JEQ + ZERO = PASS");
+	end
+	
+	else
+	begin
+		$display("TEST 2: JEQ + ZERO = FAIL");
+	end
+		// TEST 3: Jump Greater Than (JGT) when ALU result is positive non-zero
+		instruction = 16'b0;
+		instruction[0] = 1'b1;  // jgt
+		instruction[15] = 1'b1; // jump enabled
+		zero_flag = 0;
+		negative_flag = 0;
+		#10;
+		if (load_enable)
+			$display("TEST 3: JGT + POSITIVE = PASS");
+		else
+			$display("TEST 3: JGT + POSITIVE = FAIL");
+
+		// TEST 4: Jump requested but condition not met (JEQ without zero)
+		instruction = 16'b0;
+		instruction[1] = 1'b1;  // jeq
+		instruction[15] = 1'b1;
+		zero_flag = 0;
+		negative_flag = 0;
+		#10;
+		if (!load_enable)
+		begin
+			
+			$display("TEST 4: JEQ but NOT ZERO = PASS");
+		else
+			$display("TEST 4: JEQ but NOT ZERO = FAIL");
+
+		// TEST 5: Jump enable not set → no jump should happen even if condition is met
+		instruction = 16'b0;
+		instruction[0] = 1'b1;  // jgt
+		instruction[15] = 0;    // jump disabled
+		zero_flag = 0;
+		negative_flag = 0;
+		#10;
+		if (!load_enable)
+			$display("TEST 5: JUMP DISABLED = PASS");
+		else
+			$display("TEST 5: JUMP DISABLED = FAIL");
 		
 	$display("%t ns\tCUjump Simulation Finished", $time);
 	$stop;
