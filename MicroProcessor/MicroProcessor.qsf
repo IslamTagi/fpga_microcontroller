@@ -82,4 +82,5 @@ set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME CUjump_tb -section_id CUj
 set_global_assignment -name EDA_TEST_BENCH_FILE ../test_benches/ArithmeticLogicUnit_tb.v -section_id ArithmeticLogicUnit_tb
 set_global_assignment -name EDA_TEST_BENCH_FILE ../test_benches/ProgramCounter_tb.v -section_id ProgramCounter_tb
 set_global_assignment -name EDA_TEST_BENCH_FILE ../test_benches/CUjump_tb.v -section_id CUjump_tb
+set_global_assignment -name VERILOG_FILE Registers.v
 set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top

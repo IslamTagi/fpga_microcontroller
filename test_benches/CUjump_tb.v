@@ -110,10 +110,12 @@ begin
 		#10;
 		if (!load_enable)
 		begin
-			
 			$display("TEST 4: JEQ but NOT ZERO = PASS");
+		end
 		else
+		begin
 			$display("TEST 4: JEQ but NOT ZERO = FAIL");
+		end
 
 		// TEST 5: Jump enable not set → no jump should happen even if condition is met
 		instruction = 16'b0;
@@ -123,9 +125,13 @@ begin
 		negative_flag = 0;
 		#10;
 		if (!load_enable)
+		begin
 			$display("TEST 5: JUMP DISABLED = PASS");
+		end
 		else
+		begin
 			$display("TEST 5: JUMP DISABLED = FAIL");
+		end
 		
 	$display("%t ns\tCUjump Simulation Finished", $time);
 	$stop;
