@@ -94,11 +94,11 @@ begin
 
     if(1'b1 == clock_out)
     begin
-        $display("TEST 1:1 CLOCK ON SUCCESS"); 
+        $display("TEST 1:2 CLOCK ON SUCCESS"); 
     end
     else
     begin
-        $display("TEST 1:1 CLOCK ON FAIL"); 
+        $display("TEST 1:2 CLOCK ON FAIL"); 
     end
     
     // reset clock driver block
@@ -134,11 +134,11 @@ begin
 
     if(1'b1 == clock_out)
     begin
-        $display("TEST 1:1 CLOCK ON SUCCESS"); 
+        $display("TEST 2:2 CLOCK ON SUCCESS"); 
     end
     else
     begin
-        $display("TEST 1:1 CLOCK ON FAIL"); 
+        $display("TEST 2:2 CLOCK ON FAIL"); 
     end
     
     
