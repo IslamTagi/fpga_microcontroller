@@ -107,7 +107,6 @@ initial begin
     // TEST 4 - Hold A and D
     inA = 16'hAAAA;
     computed_output_ALU = 16'hBBBB;
-    // loadA = 0; loadD = 0;
     #10;
     if (A_register == 16'h1234 && D_register == 16'h00FF) 
     begin
@@ -117,6 +116,19 @@ initial begin
     begin
         $display("TEST 4: HOLD VALUES FAIL");
     end 
+    
+    // TEST 5 - Reset AGAIN
+    reset = 1'b1;
+    #10;
+    if (A_register == 1'b0 && D_register == 1'b0)
+    begin
+        $display("TEST 5: RESET SUCCESS");
+    end
+    else
+    begin
+        $display("TEST 5: RESET FAIL");
+    end
+    reset = 1'b0;
     
     $display("%t ns\tRegisters Testbench Finished", $time);
     $stop;
