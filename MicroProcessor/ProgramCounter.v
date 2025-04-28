@@ -34,7 +34,7 @@ module ProgramCounter
     input                    	    clock,
     input                           reset,
     input 						    increment_enable,
-    input						    load_enable, 
+    input						    load_enable_PC, 
     input [ADDRESS_SIZE-1:0]        load_value,
     
     // memory mappings

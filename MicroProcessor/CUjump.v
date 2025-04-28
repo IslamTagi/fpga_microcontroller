@@ -26,7 +26,7 @@ module CUjump
     input [INSTRUCTION_WIDTH-1:0] 	instruction,
     input 							zero_flag,
     input 							negative_flag,
-    output 							load_enable
+    output 							load_enable_PC
 );
 
     // posnot0_flag from ALU (positive and not zero)
