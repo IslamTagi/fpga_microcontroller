@@ -13,8 +13,12 @@
  Chip Parameters 
  ------------
  IMAGE_SELECTOR: dictates what images would appear on the screen
-     - 1 -> 100 x 133 image
-     - 2 -> 50 x 66 image
+    - MICROCONTROLLER_SPRITE
+    - GPIO_ON_OFF_SPRITE
+    - POWER_3V_SPRITE
+    - POWER_5V_SPRITE
+    - GND_PIN_SPRITE
+    - DIGIT_SPRITE 
  X_BEGIN: sets beginning position of image in x
  Y_BEGIN: defined by top level and sets beginning position of image in y
  LCD_WIDTH: width of screen
@@ -73,7 +77,7 @@ module LT24SpriteDisplay
     input               clock,
     input               global_reset,
     input               reset_app,
-    input               image_state,
+    input [4:0]         image_state,
     input               pixel_ready,
     
     output reg          pixel_write,
@@ -82,44 +86,59 @@ module LT24SpriteDisplay
     input [ 8:0]  y_address
 );
 
-localparam WHITE        = 16'hFFFF;
-
 
 // image end location
-reg [`CLOG2(LCD_WIDTH)-1:0] x_end;
-reg [`CLOG2(LCD_HEIGHT)-1:0] y_end;
+wire [`CLOG2(LCD_WIDTH)-1:0] x_end;
+wire [`CLOG2(LCD_HEIGHT)-1:0] y_end;
 
 // registors containing image data
 reg [RGB_WIDTH-1:00] display_image;      
-reg [RGB_WIDTH-1:00] display_image_pair;
-reg [`CLOG2(LCD_WIDTH)-1:0] image_width = 100;
-reg [`CLOG2(LCD_HEIGHT)-1:0] image_height = 133;
+reg [`CLOG2(LCD_WIDTH)-1:0] image_width;
+reg [`CLOG2(LCD_HEIGHT)-1:0] image_height;
 
-// registors containing image data
-localparam IMAGE_1_W = 100;
-localparam IMAGE_1_H = 133;
-localparam IMAGE_2_W = 50;
-localparam IMAGE_2_H = 66;
+// localparams containing image width and height
+localparam MICROCONTROLLER_SPRITE_WIDTH = 141; // microcontroller image
+localparam MICROCONTROLLER_SPRITE_HEIGHT = 230;
+localparam PIN_SPRITE_WIDTH = 28; // gpio off/on image
+localparam PIN_SPRITE_HEIGHT = 28; // gpio off/on image
+localparam DIGIT_WIDTH  = 12;
+localparam DIGIT_HEIGHT = 18;
+localparam DIGIT_COUNT  = 11;
+ 
+localparam WHITE        = 16'hFFFF;
 
-reg [RGB_WIDTH-1:0] image_1[(IMAGE_1_W*IMAGE_1_H)-1:0];
-reg [RGB_WIDTH-1:0] image_2[(IMAGE_1_W*IMAGE_1_H)-1:0]; // greyscale of above image
-reg [RGB_WIDTH-1:0] image_3[(IMAGE_2_W*IMAGE_2_H)-1:0];
-reg [RGB_WIDTH-1:0] image_4[(IMAGE_2_W*IMAGE_2_H)-1:0];  // greyscale of above image
+// image selection
+localparam MICROCONTROLLER_SPRITE = 1;
+localparam GPIO_ON_OFF_SPRITE = 2;
+localparam POWER_3V_SPRITE = 3;
+localparam POWER_5V_SPRITE = 4;
+localparam GND_PIN_SPRITE = 5;
+localparam DIGIT_SPRITE = 6;
+
+// registors same size as corresponding image resolution
+reg [RGB_WIDTH-1:0] microcontroller_sprite[(MICROCONTROLLER_SPRITE_WIDTH*MICROCONTROLLER_SPRITE_HEIGHT)-1:0];
+reg [RGB_WIDTH-1:0] gpio_off_sprite[(PIN_SPRITE_WIDTH*PIN_SPRITE_HEIGHT)-1:0];
+reg [RGB_WIDTH-1:0] gpio_on_sprite[(PIN_SPRITE_WIDTH*PIN_SPRITE_HEIGHT)-1:0];
+reg [RGB_WIDTH-1:0] power_3v_sprite[(PIN_SPRITE_WIDTH*PIN_SPRITE_HEIGHT)-1:0];
+reg [RGB_WIDTH-1:0] power_5v_sprite[(PIN_SPRITE_WIDTH*PIN_SPRITE_HEIGHT)-1:0];
+reg [RGB_WIDTH-1:0] gnd_pin_sprite[(PIN_SPRITE_WIDTH*PIN_SPRITE_HEIGHT)-1:0];
+reg [RGB_WIDTH-1:0] digit_spritesheet[(DIGIT_WIDTH*DIGIT_HEIGHT*DIGIT_COUNT)-1:0];
 
 // read rgb565 image file from lcd_image_files folder
 initial
 begin
-    $readmemh("lcd_image_files/lcd_image_100_133.txt",image_1);
-    $readmemh("lcd_image_files/lcd_image_100_133_greyscale.txt",image_2);
-    $readmemh("lcd_image_files/lcd_image_50_66.txt",image_3);
-    $readmemh("lcd_image_files/lcd_image_50_66_greyscale.txt",image_4);
+    $readmemh("lcd_image_files/microcontroller.txt",microcontroller_sprite);
+    $readmemh("lcd_image_files/gpio_off.txt",gpio_off_sprite);
+    $readmemh("lcd_image_files/gpio_on.txt",gpio_on_sprite);
+    $readmemh("lcd_image_files/3v_power.txt",power_3v_sprite);
+    $readmemh("lcd_image_files/5v_power.txt",power_5v_sprite);
+    $readmemh("lcd_image_files/gnd_pin.txt",gnd_pin_sprite);
+    $readmemh("lcd_image_files/digits_spritesheet.txt",digit_spritesheet);
+
 end
 
-always @(*) begin
-    x_end = X_BEGIN + image_width;
-    y_end = Y_BEGIN + image_height;
-end
-
+assign x_end = X_BEGIN + image_width;
+assign y_end = Y_BEGIN + image_height;
 
 // pixel write
 always @ (posedge clock or posedge reset_app) 
@@ -139,40 +158,75 @@ always @ (posedge clock or posedge reset_app)
 begin
     if (reset_app)
     begin
-        pixel_data              <= 16'b0;
+        pixel_data              <= WHITE;
     end
     else if (1'b1 == pixel_ready)
     begin
         // decide what images will be displayed depending on value of image selector
         case (IMAGE_SELECTOR)
-            1:
+            MICROCONTROLLER_SPRITE:
             begin
-                image_width = IMAGE_1_W;
-                image_height = IMAGE_1_H;
-                display_image = image_1[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
-                display_image_pair = image_2[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
+                image_width = MICROCONTROLLER_SPRITE_WIDTH;
+                image_height = MICROCONTROLLER_SPRITE_HEIGHT;
+                display_image <= microcontroller_sprite[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
             end
-            2: 
+            
+            GPIO_ON_OFF_SPRITE: 
             begin
-                image_width = IMAGE_2_W;
-                image_height = IMAGE_2_H;
-                display_image = image_3[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
-                display_image_pair = image_4[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
+                image_width = PIN_SPRITE_WIDTH;
+                image_height = PIN_SPRITE_HEIGHT;
+                if (image_state == 1'b0)
+                begin
+                    display_image <= gpio_off_sprite[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
+                end
+                else
+                begin
+                    display_image <= gpio_on_sprite[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
+                end
             end
-            default: display_image = 1; // default displays image_1
+            
+            POWER_3V_SPRITE:
+            begin
+                image_width = PIN_SPRITE_WIDTH;
+                image_height = PIN_SPRITE_HEIGHT;
+                display_image <= power_3v_sprite[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
+            end
+            
+            POWER_5V_SPRITE:
+            begin
+                image_width = PIN_SPRITE_WIDTH;
+                image_height = PIN_SPRITE_HEIGHT;
+                display_image <= power_5v_sprite[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
+            end
+            
+            GND_PIN_SPRITE:
+            begin
+                image_width = PIN_SPRITE_WIDTH;
+                image_height = PIN_SPRITE_HEIGHT;
+                display_image <= gnd_pin_sprite[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
+            end
+            
+            DIGIT_SPRITE:
+            begin
+                image_width = DIGIT_WIDTH;
+                image_height = DIGIT_HEIGHT;
+                display_image <= digit_spritesheet[(image_state * DIGIT_WIDTH) +
+                                            image_width * DIGIT_COUNT * (y_address-Y_BEGIN) +
+                                            (x_address-X_BEGIN)];                 
+            end
+            
+            default: // default is gpio_off
+            begin
+                image_width = PIN_SPRITE_WIDTH;
+                image_height = PIN_SPRITE_HEIGHT;
+                display_image <= gpio_off_sprite[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
+            end
         endcase
         // image is displayed on lcd screen if it fits within required position range
-        if ((x_address >= X_BEGIN && x_address < x_end) && (y_address >= Y_BEGIN && y_address < y_end))
+        if ((x_address > X_BEGIN && x_address < x_end) && (y_address > Y_BEGIN && y_address < y_end))
         begin
-            // depending on image state input, display image 1 or image 2
-            if (image_state == 1'b0)
-            begin
-                pixel_data <= display_image;
-            end
-            else
-            begin
-                pixel_data <= display_image_pair;
-            end
+            // write the display image value to pixel data
+            pixel_data <= display_image;
         end
         else
         begin
