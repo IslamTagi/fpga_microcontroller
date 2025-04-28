@@ -106,8 +106,8 @@ localparam PIN_SPRITE_HEIGHT = 28; // gpio off/on image
 localparam DIGIT_WIDTH  = 12;
 localparam DIGIT_HEIGHT = 18;
 localparam DIGIT_COUNT  = 11;
-localparam BACKGROUND_SPRITE_WIDTH = 55; // same values for PWM & DAC
-localparam BACKGROUND_SPRITE_HEIGHT = 31;
+localparam BACKGROUND_SPRITE_WIDTH = 57; // same values for PWM & DAC
+localparam BACKGROUND_SPRITE_HEIGHT = 32;
 
 localparam WHITE        = 16'hFFFF;
 
