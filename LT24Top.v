@@ -450,7 +450,7 @@ percentage_symbol
 
 LT24SpriteDisplay
 #(
-    .IMAGE_SELECTOR  (       DAC_BACK_SPRITE),
+    .IMAGE_SELECTOR  (       PWM_BACK_SPRITE),
     .X_BEGIN         (      BACKGROUND_X_2),
     .Y_BEGIN         (      BACKGROUND_Y_1)
 ) 
