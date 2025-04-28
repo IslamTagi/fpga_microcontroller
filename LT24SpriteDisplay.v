@@ -224,6 +224,20 @@ begin
                                             (x_address-X_BEGIN)];                 
             end
             
+            PWM_BACK_SPRITE:
+            begin
+                image_width = BACKGROUND_SPRITE_WIDTH;
+                image_height = BACKGROUND_SPRITE_HEIGHT;
+                display_image <= pwm_back_sprite[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
+            end
+
+            DAC_BACK_SPRITE:
+            begin
+                image_width = BACKGROUND_SPRITE_WIDTH;
+                image_height = BACKGROUND_SPRITE_HEIGHT;
+                display_image <= dac_back_sprite[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
+            end
+            
             default: // default is gpio_off
             begin
                 image_width = PIN_SPRITE_WIDTH;
