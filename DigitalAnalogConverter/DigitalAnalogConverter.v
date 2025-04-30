@@ -30,9 +30,6 @@ module DigitalAnalogConverter
     output      [WIDTH-1:0]   current_level
 );
 
-
-wire  [WIDTH-1:0] internal_current_level;
-
 MemoryInterface
 #(
     .WORD_SIZE      (WIDTH),
