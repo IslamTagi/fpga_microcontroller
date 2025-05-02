@@ -35,8 +35,6 @@ module OneShotClock
 
 reg [WORD_SIZE-1:0] counter = {WORD_SIZE{1'b0}};
 
-//TODO (IT): Make testbench
-
 always @ (posedge clock_in)
 begin
     impulse_out <= 1'b0;

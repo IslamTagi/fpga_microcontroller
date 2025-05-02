@@ -8,9 +8,8 @@
  ------------
  Testbench for OneShotClock.
  Tests:
-    - clocking at 1/2 speed
-    - clocking at 1/8 speed
-    - clocking at 1/9 speed    
+    - clocking at 1/3 speed
+    - resetting
 */
 
 `timescale 1 ns/100 ps
@@ -70,8 +69,8 @@ begin
     clock_in = 1'b0;
     reset = 1'b0;
       
-    // TEST 1 - dividing by 2 
-    prescale_value = 2;
+    // TEST 1 - dividing by 3 
+    prescale_value = 3;
     one_shot_enable = 1'b1;
     if(1'b0 == impulse_out)
     begin
@@ -112,6 +111,7 @@ begin
     begin
         $display("TEST 1:3 ONE SHOT OFF FAIL");
     end
+    
     
     $stop;
 
