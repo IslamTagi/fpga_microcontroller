@@ -1,0 +1,132 @@
+/*
+ Peripheral Interface
+ ----------------------------
+ By: Islam Mohamed
+ Date: 02.05.2025
+ 
+ Description
+ ------------
+ Peripheral Interface, allowing for READ/WRITE operations to each peripheral in a memory mapped fashion
+
+ Chip Parameters 
+ ------------
+ WORD_SIZE: functions on positive clock edge
+ ADDRESS_SIZE: Size of memory generated (2^ADDRESS_SIZE words will be generated)
+ 
+ clock: functions on positive clock edge
+ reset: clears all buffers
+ write_enable: sets if write data should be written to address
+ write_data: data to write to register (if write_enable bit set)
+ address: register to access for read/write
+ read_data: data being returned from register
+*/
+
+module PeripheralInterface
+#(
+   parameter   WORD_SIZE = 8,
+   parameter   ADDRESS_SIZE = 3
+)
+(  
+    // sequential parameters
+    input                       clock,
+    input                       reset,
+    
+    // memory mappings
+    input [ADDRESS_SIZE-1:0]    address,
+    input                       write_enable,
+    input [WORD_SIZE-1:0]       write_data,
+    output reg [WORD_SIZE-1:0]  read_data
+);
+
+// define register array 
+reg [WORD_SIZE-1:0] memory_block [0:(1<<ADDRESS_SIZE)-1]; // shift to allow for 2^ADDRESS_SIZE register blocks
+integer i;
+
+always @ (posedge clock)
+begin
+    if (1'b1 == reset)
+    begin
+        for(i=0; i<= (1<<ADDRESS_SIZE)-1; i=i+1)
+        begin
+            memory_block[i] = {WORD_SIZE{1'b0}};
+        end
+        read_data = {WORD_SIZE{1'b0}};
+    end
+    else
+    begin
+        if (1'b1 == write_enable)
+        begin
+            memory_block[address] = write_data;
+        end
+        case (address)
+            (TIMER_BASE_ADDRESS+TIMER_CONTROL_REG_OFFSET):  read_data = timer_value;
+            default:                                        read_data = memory_block[address];
+        endcase
+        
+    end
+end
+
+/*---------- timer -----------*/
+localparam TIMER_BASE_ADDRESS       = 1;
+localparam TIMER_CONTROL_REG_OFFSET = 0;
+localparam TIMER_DIVIDER_REG_OFFSET = TIMER_CONTROL_REG_OFFSET + 1;
+localparam TIMER_IMPULSE_REG_OFFSET = TIMER_DIVIDER_REG_OFFSET + 1;
+localparam TIMER_LOAD_REG_OFFSET    = TIMER_IMPULSE_REG_OFFSET + 1;
+localparam TIMER_TIMER_REG_OFFSET   = TIMER_LOAD_REG_OFFSET + 1;
+localparam TIMER_REG_NUM            = TIMER_TIMER_REG_OFFSET; // last register
+
+
+// timer_control register
+localparam TIMER_ENABLE_SIZE    = 1;
+localparam TIMER_ENABLE_SHIFT   = 0;
+localparam TIMER_RELOAD_SIZE    = 1;
+localparam TIMER_RELOAD_SHIFT   = TIMER_ENABLE_SHIFT + TIMER_RELOAD_SIZE;
+localparam TIMER_MODE_SIZE      = 1;
+localparam TIMER_MODE_SHIFT     = TIMER_RELOAD_SHIFT + TIMER_MODE_SIZE;
+localparam TIMER_SOURCE_SIZE    = 1;
+localparam TIMER_SOURCE_SHIFT   = TIMER_MODE_SHIFT + TIMER_SOURCE_SIZE;
+localparam TIMER_CONTROL_SIZE   = TIMER_ENABLE_SIZE + TIMER_RELOAD_SIZE + TIMER_MODE_SIZE + TIMER_SOURCE_SIZE;
+
+// interface with peripheral
+// inputs
+wire                    timer_enable    = memory_block[TIMER_BASE_ADDRESS+TIMER_CONTROL_REG_OFFSET][TIMER_ENABLE_SHIFT];
+wire                    auto_reload     = memory_block[TIMER_BASE_ADDRESS+TIMER_CONTROL_REG_OFFSET][TIMER_RELOAD_SHIFT];
+wire                    mode_select     = memory_block[TIMER_BASE_ADDRESS+TIMER_CONTROL_REG_OFFSET][TIMER_MODE_SHIFT];
+wire                    source_select   = memory_block[TIMER_BASE_ADDRESS+TIMER_CONTROL_REG_OFFSET][TIMER_SOURCE_SHIFT];
+wire [WORD_SIZE-1:0]    divider_scalar  = memory_block[TIMER_BASE_ADDRESS+TIMER_DIVIDER_REG_OFFSET];
+wire [WORD_SIZE-1:0]    impulse_scalar  = memory_block[TIMER_BASE_ADDRESS+TIMER_IMPULSE_REG_OFFSET];
+wire [WORD_SIZE-1:0]    load_value      = memory_block[TIMER_BASE_ADDRESS+TIMER_LOAD_REG_OFFSET];
+
+// outputs
+wire [WORD_SIZE-1:0]    timer_value;
+wire                    zero_flag;
+wire                    clock_out;
+wire                    prescale_error;
+
+TimerPeripheral
+#(
+    .WORD_SIZE (WORD_SIZE)
+)
+timer_peripheral
+(
+    // sync logic
+    .clock  (clock),
+    .reset  (reset),
+
+    // register mapping
+    .timer_enable   (timer_enable),
+    .auto_reload    (auto_reload),
+    .mode_select    (mode_select),
+    .source_select  (source_select),
+    .divider_scalar (divider_scalar),
+    .impulse_scalar (impulse_scalar),
+    .load_value     (load_value),
+    .timer_value    (timer_value),
+
+    // Output signals
+    .zero_flag      (zero_flag),
+    .clock_out      (clock_out),
+    .prescale_error (prescale_error)
+);
+
+endmodule
