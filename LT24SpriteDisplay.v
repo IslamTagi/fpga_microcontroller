@@ -18,7 +18,9 @@
     - POWER_3V_SPRITE
     - POWER_5V_SPRITE
     - GND_PIN_SPRITE
-    - DIGIT_SPRITE 
+    - DIGIT_SPRITE
+    - PWM_BACK_SPRITE
+    - DAC_BACK_SPRITE
  X_BEGIN: sets beginning position of image in x
  Y_BEGIN: defined by top level and sets beginning position of image in y
  LCD_WIDTH: width of screen
@@ -97,14 +99,16 @@ reg [`CLOG2(LCD_WIDTH)-1:0] image_width;
 reg [`CLOG2(LCD_HEIGHT)-1:0] image_height;
 
 // localparams containing image width and height
-localparam MICROCONTROLLER_SPRITE_WIDTH = 141; // microcontroller image
-localparam MICROCONTROLLER_SPRITE_HEIGHT = 230;
+localparam MICROCONTROLLER_SPRITE_WIDTH = 106; // microcontroller image
+localparam MICROCONTROLLER_SPRITE_HEIGHT = 134;
 localparam PIN_SPRITE_WIDTH = 28; // gpio off/on image
 localparam PIN_SPRITE_HEIGHT = 28; // gpio off/on image
 localparam DIGIT_WIDTH  = 12;
 localparam DIGIT_HEIGHT = 18;
 localparam DIGIT_COUNT  = 11;
- 
+localparam PWM_DAC_BACKGROUND_SPRITE_WIDTH = 52; // same values for PWM & DAC
+localparam PWM_DAC_BACKGROUND_SPRITE_HEIGHT = 26;
+
 localparam WHITE        = 16'hFFFF;
 
 // image selection
@@ -114,6 +118,8 @@ localparam POWER_3V_SPRITE = 3;
 localparam POWER_5V_SPRITE = 4;
 localparam GND_PIN_SPRITE = 5;
 localparam DIGIT_SPRITE = 6;
+localparam PWM_BACK_SPRITE = 7;
+localparam DAC_BACK_SPRITE = 8;
 
 // registors same size as corresponding image resolution
 reg [RGB_WIDTH-1:0] microcontroller_sprite[(MICROCONTROLLER_SPRITE_WIDTH*MICROCONTROLLER_SPRITE_HEIGHT)-1:0];
@@ -123,6 +129,8 @@ reg [RGB_WIDTH-1:0] power_3v_sprite[(PIN_SPRITE_WIDTH*PIN_SPRITE_HEIGHT)-1:0];
 reg [RGB_WIDTH-1:0] power_5v_sprite[(PIN_SPRITE_WIDTH*PIN_SPRITE_HEIGHT)-1:0];
 reg [RGB_WIDTH-1:0] gnd_pin_sprite[(PIN_SPRITE_WIDTH*PIN_SPRITE_HEIGHT)-1:0];
 reg [RGB_WIDTH-1:0] digit_spritesheet[(DIGIT_WIDTH*DIGIT_HEIGHT*DIGIT_COUNT)-1:0];
+reg [RGB_WIDTH-1:0] pwm_back_sprite[(PWM_DAC_BACKGROUND_SPRITE_WIDTH*PWM_DAC_BACKGROUND_SPRITE_HEIGHT)-1:0];
+reg [RGB_WIDTH-1:0] dac_back_sprite[(PWM_DAC_BACKGROUND_SPRITE_WIDTH*PWM_DAC_BACKGROUND_SPRITE_HEIGHT)-1:0];
 
 // read rgb565 image file from lcd_image_files folder
 initial
@@ -134,7 +142,8 @@ begin
     $readmemh("lcd_image_files/5v_power.txt",power_5v_sprite);
     $readmemh("lcd_image_files/gnd_pin.txt",gnd_pin_sprite);
     $readmemh("lcd_image_files/digits_spritesheet.txt",digit_spritesheet);
-
+    $readmemh("lcd_image_files/pwm_back.txt",pwm_back_sprite);
+    $readmemh("lcd_image_files/dac_back.txt",dac_back_sprite);
 end
 
 assign x_end = X_BEGIN + image_width;
@@ -215,6 +224,20 @@ begin
                                             (x_address-X_BEGIN)];                 
             end
             
+            PWM_BACK_SPRITE:
+            begin
+                image_width = PWM_DAC_BACKGROUND_SPRITE_WIDTH;
+                image_height = PWM_DAC_BACKGROUND_SPRITE_HEIGHT;
+                display_image <= pwm_back_sprite[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
+            end
+
+            DAC_BACK_SPRITE:
+            begin
+                image_width = PWM_DAC_BACKGROUND_SPRITE_WIDTH;
+                image_height = PWM_DAC_BACKGROUND_SPRITE_HEIGHT;
+                display_image <= dac_back_sprite[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
+            end
+            
             default: // default is gpio_off
             begin
                 image_width = PIN_SPRITE_WIDTH;
@@ -223,7 +246,7 @@ begin
             end
         endcase
         // image is displayed on lcd screen if it fits within required position range
-        if ((x_address > X_BEGIN && x_address < x_end) && (y_address > Y_BEGIN && y_address < y_end))
+        if ((x_address > X_BEGIN && x_address <= x_end) && (y_address >= Y_BEGIN && y_address < y_end))
         begin
             // write the display image value to pixel data
             pixel_data <= display_image;

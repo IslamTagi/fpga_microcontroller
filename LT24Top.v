@@ -77,32 +77,34 @@ localparam X_COUNTER_REGISTER_WIDTH = 8;
 localparam Y_COUNTER_REGISTER_WIDTH = 9;
 
 // sprite positions and properties (x must be under 240, y must be under 320)
-localparam MICROCONTROLLER_X_1 = 50;
-localparam MICROCONTROLLER_Y_1 = 41; 
+localparam MICROCONTROLLER_X_1 = 71;
+localparam MICROCONTROLLER_Y_1 = 93; 
 
-localparam PINS_X_1 = 23;
-localparam PINS_X_2 = 190;
-localparam PINS_Y_1 = 30;
-localparam Y_OFFSET = 32;
-localparam PINS_Y_2 = PINS_Y_1 + Y_OFFSET * 1;
-localparam PINS_Y_3 = PINS_Y_1 + Y_OFFSET * 2;
-localparam PINS_Y_4 = PINS_Y_1 + Y_OFFSET * 3;
-localparam PINS_Y_5 = PINS_Y_1 + Y_OFFSET * 4;
-localparam PINS_Y_6 = PINS_Y_1 + Y_OFFSET * 5;
-localparam PINS_Y_7 = PINS_Y_1 + Y_OFFSET * 6;
-localparam PINS_Y_8 = PINS_Y_1 + Y_OFFSET * 7;
+localparam PINS_X_1 = 43;
+localparam PINS_X_2 = 177;
+localparam PINS_Y_1 = 82;
+localparam PIN_DIGIT_Y_OFFSET = 32;
+localparam PINS_Y_2 = PINS_Y_1 + PIN_DIGIT_Y_OFFSET * 1;
+localparam PINS_Y_3 = PINS_Y_1 + PIN_DIGIT_Y_OFFSET * 2;
+localparam PINS_Y_4 = PINS_Y_1 + PIN_DIGIT_Y_OFFSET * 3;
+localparam PINS_Y_5 = PINS_Y_1 + PIN_DIGIT_Y_OFFSET * 4;
 
-localparam DIGITS_X_2_COLUMN_1 = 190;
-localparam DIGITS_X_2_COLUMN_2 = 201;
-localparam DIGITS_X_2_COLUMN_3 = 213;
-localparam DIGITS_Y_1 = 35;
-localparam DIGITS_Y_2 = DIGITS_Y_1 + Y_OFFSET * 1;
-localparam DIGITS_Y_3 = DIGITS_Y_1 + Y_OFFSET * 2;
-localparam DIGITS_Y_4 = DIGITS_Y_1 + Y_OFFSET * 3;
-localparam DIGITS_Y_5 = DIGITS_Y_1 + Y_OFFSET * 4;
-localparam DIGITS_Y_6 = DIGITS_Y_1 + Y_OFFSET * 5;
-localparam DIGITS_Y_7 = DIGITS_Y_1 + Y_OFFSET * 6;
-localparam DIGITS_Y_8 = DIGITS_Y_1 + Y_OFFSET * 7;
+localparam DIGITS_X_2_COLUMN_1 = 177;
+localparam DIGITS_X_2_COLUMN_2 = 188;
+localparam DIGITS_X_2_COLUMN_3 = 200;
+localparam DIGITS_Y_1 = 87;
+localparam DIGITS_Y_2 = DIGITS_Y_1 + PIN_DIGIT_Y_OFFSET * 1;
+localparam DIGITS_Y_3 = DIGITS_Y_1 + PIN_DIGIT_Y_OFFSET * 2;
+localparam DIGITS_Y_4 = DIGITS_Y_1 + PIN_DIGIT_Y_OFFSET * 3;
+localparam DIGITS_Y_5 = DIGITS_Y_1 + PIN_DIGIT_Y_OFFSET * 4;
+
+localparam BACKGROUND_X_2 = 175;
+localparam BACKGROUND_Y_1 = 83;
+localparam BACKGROUND_Y_OFFSET = 32;
+localparam BACKGROUND_Y_2 = BACKGROUND_Y_1 + BACKGROUND_Y_OFFSET * 1;
+localparam BACKGROUND_Y_3 = BACKGROUND_Y_1 + BACKGROUND_Y_OFFSET * 2;
+localparam BACKGROUND_Y_4 = BACKGROUND_Y_1 + BACKGROUND_Y_OFFSET * 3;
+localparam BACKGROUND_Y_5 = BACKGROUND_Y_1 + BACKGROUND_Y_OFFSET * 4;
 
 // sprite names
 localparam MICROCONTROLLER_SPRITE = 1;
@@ -111,8 +113,11 @@ localparam POWER_3V_SPRITE = 3;
 localparam POWER_5V_SPRITE = 4;
 localparam GND_PIN_SPRITE = 5;
 localparam DIGIT_SPRITE = 6;
-localparam SPRITE_INSTANCE = 12; // update this based on the number of sprites
+localparam PWM_BACK_SPRITE = 7;
+localparam DAC_BACK_SPRITE = 8;
 localparam SYMBOL_PERCENT = 10;
+
+localparam SPRITE_INSTANCE = 10; // update this based on the number of sprites
 
 // size of sprite_pixel and update_pixel must match sprite instances
 wire [15:0] sprite_pixel [SPRITE_INSTANCE-1:0];
@@ -127,7 +132,7 @@ wire [7:0] x_count;
 wire [8:0] y_count;
 wire y_count_enable = pixel_ready && (x_count == (LCD_WIDTH-1));
 
-//TODO (KD): Increase this wire size based on if we use letters
+//  TODO (KD): Increase this wire size based on if we use letters
 wire [3:0] tens_digit = double_digit_value / 10;
 wire [3:0] ones_digit = double_digit_value % 10;
 
@@ -321,100 +326,19 @@ gpio_pin_sprite_1
 
 LT24SpriteDisplay
 #(
-    .IMAGE_SELECTOR  (      GPIO_ON_OFF_SPRITE),
-    .X_BEGIN         (      PINS_X_1),
-    .Y_BEGIN         (      PINS_Y_6)
-) 
-gpio_pin_sprite_2
-(
-    .clock(clock),
-    .global_reset(global_reset),
-    .reset_app (reset_app),
-    .image_state(~image_input[0]), // the negation of gpio pin sprite 1
-    .pixel_ready    (pixel_ready),
-    .pixel_write    (update_pixel[6]),
-    .pixel_data(sprite_pixel[6]),
-    .x_address  (x_count),
-    .y_address  (y_count)
-);
-
-LT24SpriteDisplay
-#(
-    .IMAGE_SELECTOR  (      GPIO_ON_OFF_SPRITE),
-    .X_BEGIN         (      PINS_X_1),
-    .Y_BEGIN         (      PINS_Y_7)
-) 
-gpio_pin_sprite_3
-(
-    .clock(clock),
-    .global_reset(global_reset),
-    .reset_app (reset_app),
-    .image_state(image_input[1]),
-    .pixel_ready    (pixel_ready),
-    .pixel_write    (update_pixel[7]),
-    .pixel_data(sprite_pixel[7]),
-    .x_address  (x_count),
-    .y_address  (y_count)
-
-);
-
-LT24SpriteDisplay
-#(
-    .IMAGE_SELECTOR  (      GPIO_ON_OFF_SPRITE),
-    .X_BEGIN         (      PINS_X_1),
-    .Y_BEGIN         (      PINS_Y_8)
-) 
-gpio_pin_sprite_4
-(
-    .clock(clock),
-    .global_reset(global_reset),
-    .reset_app (reset_app),
-    .image_state(~image_input[1]), // the negation of gpio pin sprite 3
-    .pixel_ready    (pixel_ready),
-    .pixel_write    (update_pixel[8]),
-    .pixel_data(sprite_pixel[8]),
-    .x_address  (x_count),
-    .y_address  (y_count)
-);
-
-/*
-
-LT24SpriteDisplay
-#(
-    .IMAGE_SELECTOR  (      GND_PIN_SPRITE),
-    .X_BEGIN         (      PINS_X_2),
-    .Y_BEGIN         (      PINS_Y_1)
-) 
-gnd_pin_sprite_3
-(
-    .clock(clock),
-    .global_reset(global_reset),
-    .reset_app (reset_app),
-    .image_state(            ),
-    .pixel_ready    (pixel_ready),
-    .pixel_write    (update_pixel[9]),
-    .pixel_data(sprite_pixel[9]),
-    .x_address  (x_count),
-    .y_address  (y_count)
-);
-
-*/
-
-LT24SpriteDisplay
-#(
     .IMAGE_SELECTOR  (      DIGIT_SPRITE),
     .X_BEGIN         (      DIGITS_X_2_COLUMN_1),
     .Y_BEGIN         (      DIGITS_Y_1)
 ) 
-tens_digit_sprite
+tens_digit_sprite_1
 (
     .clock(clock),
     .global_reset(global_reset),
     .reset_app (reset_app),
     .image_state(tens_digit),
     .pixel_ready    (pixel_ready),
-    .pixel_write    (update_pixel[9]),
-    .pixel_data(sprite_pixel[9]),
+    .pixel_write    (update_pixel[6]),
+    .pixel_data(sprite_pixel[6]),
     .x_address  (x_count),
     .y_address  (y_count)
 );
@@ -425,34 +349,53 @@ LT24SpriteDisplay
     .X_BEGIN         (      DIGITS_X_2_COLUMN_2),
     .Y_BEGIN         (      DIGITS_Y_1)
 ) 
-ones_digit_sprite
+ones_digit_sprite_1
 (
     .clock(clock),
     .global_reset(global_reset),
     .reset_app (reset_app),
     .image_state(ones_digit),
     .pixel_ready    (pixel_ready),
-    .pixel_write    (update_pixel[10]),
-    .pixel_data(sprite_pixel[10]),
+    .pixel_write    (update_pixel[7]),
+    .pixel_data(sprite_pixel[7]),
     .x_address  (x_count),
     .y_address  (y_count)
 );
 
 LT24SpriteDisplay
 #(
-    .IMAGE_SELECTOR  (       DIGIT_SPRITE),
+    .IMAGE_SELECTOR  (      DIGIT_SPRITE),
     .X_BEGIN         (      DIGITS_X_2_COLUMN_3),
     .Y_BEGIN         (      DIGITS_Y_1)
 ) 
-percentage_sprite
+percentage_symbol
 (
     .clock(clock),
     .global_reset(global_reset),
     .reset_app (reset_app),
     .image_state(SYMBOL_PERCENT),
     .pixel_ready    (pixel_ready),
-    .pixel_write    (update_pixel[11]),
-    .pixel_data(sprite_pixel[11]),
+    .pixel_write    (update_pixel[8]),
+    .pixel_data(sprite_pixel[8]),
+    .x_address  (x_count),
+    .y_address  (y_count)
+);
+
+LT24SpriteDisplay
+#(
+    .IMAGE_SELECTOR  (      DAC_BACK_SPRITE),
+    .X_BEGIN         (      BACKGROUND_X_2),
+    .Y_BEGIN         (      BACKGROUND_Y_1)
+) 
+dac_back_sprite
+(
+    .clock(clock),
+    .global_reset(global_reset),
+    .reset_app (reset_app),
+    .image_state(               ),
+    .pixel_ready    (pixel_ready),
+    .pixel_write    (update_pixel[9]),
+    .pixel_data(sprite_pixel[9]),
     .x_address  (x_count),
     .y_address  (y_count)
 );
@@ -467,9 +410,5 @@ assign pixel_data = sprite_pixel[0] &
                     sprite_pixel[6] &
                     sprite_pixel[7] & 
                     sprite_pixel[8] &
-                    sprite_pixel[9] &
-                    sprite_pixel[10]&
-                    sprite_pixel[11];
-//                    sprite_pixel[12];
-                    
+                    sprite_pixel[9];
 endmodule
