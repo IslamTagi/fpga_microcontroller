@@ -39,7 +39,7 @@
 
 set_global_assignment -name FAMILY "Cyclone V"
 set_global_assignment -name DEVICE 5CSEMA5F31C6
-set_global_assignment -name TOP_LEVEL_ENTITY PeripheralInterface
+set_global_assignment -name TOP_LEVEL_ENTITY DACPeripheral
 set_global_assignment -name ORIGINAL_QUARTUS_VERSION 22.1STD.2
 set_global_assignment -name PROJECT_CREATION_TIME_DATE "17:06:37  APRIL 18, 2025"
 set_global_assignment -name LAST_QUARTUS_VERSION "22.1std.2 Lite Edition"
@@ -70,6 +70,7 @@ set_global_assignment -name EDA_TEST_BENCH_NAME TimerClock_tb -section_id eda_si
 set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id TimerClock_tb
 set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME TimerClock_tb -section_id TimerClock_tb
 set_global_assignment -name EDA_TEST_BENCH_FILE ../test_benches/TimerClock_tb.v -section_id TimerClock_tb
+set_global_assignment -name VERILOG_FILE DACPeripheral.v
 set_global_assignment -name VERILOG_FILE PeripheralInterface.v
 set_global_assignment -name VERILOG_FILE ../test_benches/OneShotClock_tb.v
 set_global_assignment -name VERILOG_FILE TimerPeripheral.v
