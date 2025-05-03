@@ -27,7 +27,8 @@ module PeripheralInterface
 #(
    parameter   WORD_SIZE = 8,
    parameter   ADDRESS_SIZE = 4,
-   parameter   GPIO_SIZE = 4
+   parameter   GPIO_SIZE = 4,
+   parameter   SCREEN_DATA_SIZE = 16
 )
 (  
     // sequential parameters
@@ -43,7 +44,16 @@ module PeripheralInterface
     // PIN ASSIGNMENTS
     input  [GPIO_SIZE-1:0]      gpio_write,
     output [WORD_SIZE-1:0]      dac_value,
-    output                      timer_out
+    output                      timer_out,
+
+    // PIN ASSIGNMENTS - SCREEN
+    output                          lt24_wr_n,
+    output                          lt24_rd_n,
+    output                          lt24_cs_n,
+    output                          lt24_rs,
+    output                          lt24_reset_n,
+    output [SCREEN_DATA_SIZE-1:0]   lt24_data,
+    output                          lt24_lcd_on
     
 );
 
@@ -68,6 +78,7 @@ begin
             memory_block[address] = write_data;
         end
         case (address)
+            (GPIO_BASE_ADDRESS+GPIO_READ_REG_OFFSET):       read_data = gpio_read;
             (DAC_BASE_ADDRESS+DAC_READ_REG_OFFSET):         read_data = dac_read;
             (TIMER_BASE_ADDRESS+TIMER_TIMER_REG_OFFSET):    read_data = timer_value;
             default:                                        read_data = memory_block[address];
@@ -91,12 +102,12 @@ wire [WORD_SIZE-1:0]    gpio_read;
 
 GPIOPeripheral
 #(
-    .GPIO_SIZE (GPIO_SIZE),
+    .GPIO_SIZE (GPIO_SIZE)
 )
-dac_peripheral
+gpio_peripheral
 (
-    .write_value (gpio_write)
-    .read_value  (gpio_read)
+    .button_input (gpio_write),
+    .button_output  (gpio_read)
 );
 
 /*---------- dac -----------*/
@@ -179,5 +190,36 @@ timer_peripheral
     .clock_out      (timer_clock_out),
     .prescale_error (timer_prescale_error)
 );
+
+
+/*---------- screen -----------*/
+localparam DOUBLE_DIGIT_SIZE = 7;
+wire [(2*WORD_SIZE)-1:0] dac_percentage;
+assign dac_percentage = (dac_read * 100) / {WORD_SIZE{1'b1}};
+
+LT24Top
+#(
+    .GPIO_SIZE         (GPIO_SIZE),
+    .DOUBLE_DIGIT_SIZE (DOUBLE_DIGIT_SIZE)
+)
+screen_display
+(
+    .clock          (clock),
+    .global_reset   (reset),
+
+    // peripheral data
+    .gpio_input     (gpio_read),
+    .dac_percentage (dac_percentage),
+
+    // screen pins
+    .lt24_wr_n      (lt24_wr_n),
+    .lt24_rd_n      (lt24_rd_n),
+    .lt24_cs_n      (lt24_cs_n),
+    .lt24_rs        (lt24_rs),
+    .lt24_reset_n   (lt24_reset_n),
+    .lt24_data      (lt24_data),
+    .lt24_lcd_on    (lt24_lcd_on)
+);
+
 
 endmodule
