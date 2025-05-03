@@ -23,9 +23,9 @@ module DACPeripheral
     output     [WORD_SIZE-1:0] read_value
 );
 
-wire [WORD_SIZE-1:0] dac_value;
+wire [WORD_SIZE-1:0] dac_buffer;
 
-assign dac_value = write_value;
-assign read_value = dac_value;
+assign dac_buffer = write_value;
+assign read_value = dac_buffer;
 
 endmodule
