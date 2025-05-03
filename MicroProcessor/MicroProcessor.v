@@ -25,32 +25,15 @@ Outputs:
 module MicroProcessor
 #(
   
-    parameter WORD_SIZE         = 16,
-    parameter ADDRESS_SIZE      = 5,
-    
-    
-    
-    parameter JUMP_GREATER_THAN_SHIFT 	= 0,
-	parameter JUMP_EQUAL_SHIFT 			= 1,
-	parameter JUMP_LESS_THAN_SHIFT 		= 2,
-    parameter DEST_MEMORY_SHIFT         = 3, 
-    parameter DEST_D_SHIFT              = 4,  
-    parameter DEST_A_SHIFT              = 5,  
-    parameter C_BIT_NEG_OUT_SHIFT 		= 6,
-    parameter C_BIT_FUNCTION_SHIFT 		= 7,
-    parameter C_BIT_NEG_Y_SHIFT 		= 8,
-    parameter C_BIT_ZERO_Y_SHIFT 		= 9,
-    parameter C_BIT_NEG_X_SHIFT 		= 10,
-    parameter C_BIT_ZERO_X_SHIFT 		= 11,
-    parameter A_BIT_SHIFT               = 12,
-    parameter INSTR_TYPE_SHIFT 		    = 15
+    localparam WORD_SIZE         = 16,
+    localparam ADDRESS_SIZE      = 5
 )
 (
     input clock,
     input reset,
     
     //ram and rom interfaz
-    input [WORD_SIZE-1:0]   instruction,
+    input [WORD_SIZE-1:0]           instruction,
     input [WORD_SIZE-1:0]           read_data_RAM,
    
     
@@ -61,7 +44,21 @@ module MicroProcessor
     output                          pc_held
 );
 
-    
+    localparam JUMP_GREATER_THAN_SHIFT 	    = 0;
+	localparam JUMP_EQUAL_SHIFT 			= 1;
+	localparam JUMP_LESS_THAN_SHIFT 		= 2;
+    localparam DEST_MEMORY_SHIFT            = 3; 
+    localparam DEST_D_SHIFT                 = 4;  
+    localparam DEST_A_SHIFT                 = 5;  
+    localparam C_BIT_NEG_OUT_SHIFT 		    = 6;
+    localparam C_BIT_FUNCTION_SHIFT 		= 7;
+    localparam C_BIT_NEG_Y_SHIFT 		    = 8;
+    localparam C_BIT_ZERO_Y_SHIFT 		    = 9;
+    localparam C_BIT_NEG_X_SHIFT 		    = 10;
+    localparam C_BIT_ZERO_X_SHIFT 		    = 11;
+    localparam A_BIT_SHIFT                  = 12;
+    localparam INSTR_TYPE_SHIFT 		    = 15;
+
     //ALU controller bits
     wire [1:0] zero_input       = {instruction[C_BIT_ZERO_X_SHIFT], instruction[C_BIT_ZERO_Y_SHIFT]};
     wire [1:0] negate_input     = {instruction[C_BIT_NEG_X_SHIFT], instruction[C_BIT_NEG_Y_SHIFT]};
