@@ -70,6 +70,13 @@ set_global_assignment -name EDA_TEST_BENCH_NAME TimerClock_tb -section_id eda_si
 set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id TimerClock_tb
 set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME TimerClock_tb -section_id TimerClock_tb
 set_global_assignment -name EDA_TEST_BENCH_FILE ../test_benches/TimerClock_tb.v -section_id TimerClock_tb
+set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
+set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
+set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
+set_global_assignment -name VERILOG_FILE ../CounterNBit.v
+set_global_assignment -name VERILOG_FILE ../LT24Top.v
+set_global_assignment -name VERILOG_FILE ../LT24SpriteDisplay.v
+set_global_assignment -name VERILOG_FILE ../LT24Display.v
 set_global_assignment -name VERILOG_FILE DACPeripheral.v
 set_global_assignment -name VERILOG_FILE PeripheralInterface.v
 set_global_assignment -name VERILOG_FILE ../test_benches/OneShotClock_tb.v
@@ -79,7 +86,32 @@ set_global_assignment -name VERILOG_FILE TimerClock.v
 set_global_assignment -name VERILOG_FILE OneShotClock.v
 set_global_assignment -name VERILOG_FILE EvenClockDivider.v
 set_global_assignment -name VERILOG_FILE ../test_benches/EvenClockDivider_tb.v
-set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
-set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
-set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
+set_location_assignment PIN_K14 -to clock
+set_location_assignment PIN_AD19 -to lt24_data[15]
+set_location_assignment PIN_AJ17 -to lt24_data[0]
+set_location_assignment PIN_AJ19 -to lt24_data[1]
+set_location_assignment PIN_AK19 -to lt24_data[2]
+set_location_assignment PIN_AK18 -to lt24_data[3]
+set_location_assignment PIN_AE16 -to lt24_data[4]
+set_location_assignment PIN_AF16 -to lt24_data[5]
+set_location_assignment PIN_AG17 -to lt24_data[6]
+set_location_assignment PIN_AA18 -to lt24_data[7]
+set_location_assignment PIN_AA19 -to lt24_data[8]
+set_location_assignment PIN_AE17 -to lt24_data[9]
+set_location_assignment PIN_AC20 -to lt24_data[10]
+set_location_assignment PIN_AH19 -to lt24_data[11]
+set_location_assignment PIN_AJ20 -to lt24_data[12]
+set_location_assignment PIN_AH20 -to lt24_data[13]
+set_location_assignment PIN_AK21 -to lt24_data[14]
+set_location_assignment PIN_AD20 -to lt24_cs_n
+set_location_assignment PIN_AJ21 -to lt24_lcd_on
+set_location_assignment PIN_AH17 -to lt24_wr_n
+set_location_assignment PIN_AG16 -to lt24_rs
+set_location_assignment PIN_AG20 -to lt24_reset_n
+set_location_assignment PIN_AH18 -to lt24_rd_n
+set_location_assignment PIN_AE12 -to reset
+set_location_assignment PIN_AA14 -to gpio_write[0]
+set_location_assignment PIN_AA15 -to gpio_write[1]
+set_location_assignment PIN_W15 -to gpio_write[2]
+set_location_assignment PIN_Y16 -to gpio_write[3]
 set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top

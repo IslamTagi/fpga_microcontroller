@@ -30,7 +30,7 @@
  clock: functions on positive clock edge
  global_reset: resets the screen to default setting
  reset_app: resets user logic
- image_state: reads the input to determine what sprite image to display
+ image_value: reads the input to determine what sprite image to display
  pixel_ready: decides when pixel is ready to be written
  x_address: position in x axis
  y_address: position in y axis
@@ -79,7 +79,7 @@ module LT24SpriteDisplay
     input               clock,
     input               global_reset,
     input               reset_app,
-    input [4:0]         image_state,
+    input [4:0]         image_value,
     input               pixel_ready,
     
     output reg          pixel_write,
@@ -184,7 +184,7 @@ begin
             begin
                 image_width = PIN_SPRITE_WIDTH;
                 image_height = PIN_SPRITE_HEIGHT;
-                if (image_state == 1'b0)
+                if (image_value == 1'b0)
                 begin
                     display_image <= gpio_off_sprite[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
                 end
@@ -219,7 +219,7 @@ begin
             begin
                 image_width = DIGIT_WIDTH;
                 image_height = DIGIT_HEIGHT;
-                display_image <= digit_spritesheet[(image_state * DIGIT_WIDTH) +
+                display_image <= digit_spritesheet[(image_value * DIGIT_WIDTH) +
                                             image_width * DIGIT_COUNT * (y_address-Y_BEGIN) +
                                             (x_address-X_BEGIN)];                 
             end

@@ -13,15 +13,15 @@
  ------------
  clock: functions on positive clock edge
  global_reset: resets the screen to default setting
- image_input: changes the state of sprite that is displayed. some sprites do not require this
- double_digit_value: stores value to be displayed as a digit
+ gpio_input: changes the state of sprite that is displayed. some sprites do not require this
+ dac_percentage: stores value to be displayed as a digit
  
  lt24_wr_n: tells the screen to save new data
  lt24_rd_n: tells the screen to send back data
  lt24_cs_n: turns communication with the screen on or off
  lt24_rs: tells the screen if we're sending a command or actual image data
  lt24_reset_n: resets the screen
- lt24_data: the actual data (colors, commands etc.) being sent to the screen
+ lt24_data: the actual data (colours, commands etc.) being sent to the screen
  lt24_lcd_on: enable backlight
  */
  
@@ -51,13 +51,17 @@
     (x <= 8388608) ? 23 : \
     (x <= 16777216) ? 24 : \
     -1 //This one will trigger compiler error.
- 
- module LT24Top
- (
+
+module LT24Top
+#(
+    parameter GPIO_SIZE = 8,
+    parameter DOUBLE_DIGIT_SIZE = 5
+)
+(
     input clock,
     input global_reset,
-    input [3:0] image_input,
-    input [4:0] double_digit_value,
+    input [GPIO_SIZE:0] gpio_input,
+    input [DOUBLE_DIGIT_SIZE-1:0] dac_percentage,
     
     output             lt24_wr_n,
     output             lt24_rd_n,
@@ -66,7 +70,7 @@
     output             lt24_reset_n,
     output [     15:0] lt24_data,
     output             lt24_lcd_on
- );
+);
  
 
 // lcd display
@@ -133,8 +137,9 @@ wire [8:0] y_count;
 wire y_count_enable = pixel_ready && (x_count == (LCD_WIDTH-1));
 
 //  TODO (KD): Increase this wire size based on if we use letters
-wire [3:0] tens_digit = double_digit_value / 10;
-wire [3:0] ones_digit = double_digit_value % 10;
+localparam SINGLE_DIGIT_SIZE = 4;
+wire [SINGLE_DIGIT_SIZE-1:0] dac_tens = dac_percentage / 10;
+wire [SINGLE_DIGIT_SIZE-1:0] dac_ones = dac_percentage % 10;
 
 // instantiate display module
 LT24Display
@@ -181,223 +186,223 @@ lcd_display
 // begin x counter to be used in LT24SpriteDisplay
 CounterNBit
 #(
-    .WIDTH    (X_COUNTER_REGISTER_WIDTH),
-    .MAX_VALUE(LCD_WIDTH-1)
+    .WIDTH          (X_COUNTER_REGISTER_WIDTH),
+    .MAX_VALUE      (LCD_WIDTH-1)
 ) 
 x_counter 
 (
-    .clock     (clock     ),
-    .reset     (reset_app  ),
-    .enable    (pixel_ready),
-    .count_value(x_count    )
+    .clock          (clock     ),
+    .reset          (reset_app  ),
+    .enable         (pixel_ready),
+    .count_value    (x_count    )
 );
 
 // begin y counter to be used in LT24SpriteDisplay
 CounterNBit
 #(
-    .WIDTH    (Y_COUNTER_REGISTER_WIDTH),
-    .MAX_VALUE(LCD_HEIGHT-1)
+    .WIDTH          (Y_COUNTER_REGISTER_WIDTH),
+    .MAX_VALUE      (LCD_HEIGHT-1)
 ) 
 y_counter 
 (
-    .clock     (clock     ),
-    .reset     (reset_app  ),
-    .enable    (y_count_enable),
-    .count_value(y_count    )
+    .clock          (clock     ),
+    .reset          (reset_app  ),
+    .enable         (y_count_enable),
+    .count_value    (y_count    )
 );
 
 LT24SpriteDisplay
 #(
-    .IMAGE_SELECTOR  (      MICROCONTROLLER_SPRITE),
-    .X_BEGIN         (      MICROCONTROLLER_X_1),
-    .Y_BEGIN         (      MICROCONTROLLER_Y_1)
+    .IMAGE_SELECTOR  (MICROCONTROLLER_SPRITE),
+    .X_BEGIN         (MICROCONTROLLER_X_1),
+    .Y_BEGIN         (MICROCONTROLLER_Y_1)
 ) 
 microcontroller_sprite
 (
-    .clock(clock),
-    .global_reset(global_reset),
-    .reset_app (reset_app),
-    .image_state(               ), // empty as the image does not change
+    .clock          (clock),
+    .global_reset   (global_reset),
+    .reset_app      (reset_app),
+    .image_value    (), // empty as the image does not change
     .pixel_ready    (pixel_ready),
     .pixel_write    (update_pixel[0]),
     .pixel_data     (sprite_pixel[0]),
-    .x_address  (x_count),
-    .y_address  (y_count)
+    .x_address      (x_count),
+    .y_address      (y_count)
 );
 
  
 LT24SpriteDisplay
 #(
-    .IMAGE_SELECTOR  (      POWER_3V_SPRITE),
-    .X_BEGIN         (      PINS_X_1),
-    .Y_BEGIN         (      PINS_Y_1)
+    .IMAGE_SELECTOR  (POWER_3V_SPRITE),
+    .X_BEGIN         (PINS_X_1),
+    .Y_BEGIN         (PINS_Y_1)
 ) 
 power_3v_sprite
 (
-    .clock(clock),
-    .global_reset(global_reset),
-    .reset_app (reset_app),
-    .image_state(               ),
+    .clock          (clock),
+    .global_reset   (global_reset),
+    .reset_app      (reset_app),
+    .image_value    (),
     .pixel_ready    (pixel_ready),
     .pixel_write    (update_pixel[1]),
-    .pixel_data(sprite_pixel[1]),
-    .x_address  (x_count),
-    .y_address  (y_count)
+    .pixel_data     (sprite_pixel[1]),
+    .x_address      (x_count),
+    .y_address      (y_count)
 
 );
 
 LT24SpriteDisplay
 #(
-    .IMAGE_SELECTOR  (      POWER_5V_SPRITE),
-    .X_BEGIN         (      PINS_X_1),
-    .Y_BEGIN         (      PINS_Y_2)
+    .IMAGE_SELECTOR  (POWER_5V_SPRITE),
+    .X_BEGIN         (PINS_X_1),
+    .Y_BEGIN         (PINS_Y_2)
 ) 
 power_5v_sprite
 (
-    .clock(clock),
-    .global_reset(global_reset),
-    .reset_app (reset_app),
-    .image_state(                   ),
+    .clock          (clock),
+    .global_reset   (global_reset),
+    .reset_app      (reset_app),
+    .image_value    (),
     .pixel_ready    (pixel_ready),
     .pixel_write    (update_pixel[2]),
-    .pixel_data(sprite_pixel[2]),
-    .x_address  (x_count),
-    .y_address  (y_count)
+    .pixel_data     (sprite_pixel[2]),
+    .x_address      (x_count),
+    .y_address      (y_count)
 );
 
 LT24SpriteDisplay
 #(
-    .IMAGE_SELECTOR  (      GND_PIN_SPRITE),
-    .X_BEGIN         (      PINS_X_1),
-    .Y_BEGIN         (      PINS_Y_3)
+    .IMAGE_SELECTOR  (GND_PIN_SPRITE),
+    .X_BEGIN         (PINS_X_1),
+    .Y_BEGIN         (PINS_Y_3)
 ) 
 gnd_pin_sprite_1
 (
-    .clock(clock),
-    .global_reset(global_reset),
-    .reset_app (reset_app),
-    .image_state(                   ),
+    .clock          (clock),
+    .global_reset   (global_reset),
+    .reset_app      (reset_app),
+    .image_value    (),
     .pixel_ready    (pixel_ready),
     .pixel_write    (update_pixel[3]),
-    .pixel_data(sprite_pixel[3]),
-    .x_address  (x_count),
-    .y_address  (y_count)
+    .pixel_data     (sprite_pixel[3]),
+    .x_address      (x_count),
+    .y_address      (y_count)
 
 );
 
 LT24SpriteDisplay
 #(
-    .IMAGE_SELECTOR  (      GND_PIN_SPRITE),
-    .X_BEGIN         (      PINS_X_1),
-    .Y_BEGIN         (      PINS_Y_4)
+    .IMAGE_SELECTOR  (GND_PIN_SPRITE),
+    .X_BEGIN         (PINS_X_1),
+    .Y_BEGIN         (PINS_Y_4)
 ) 
 gnd_pin_sprite_2
 (
-    .clock(clock),
-    .global_reset(global_reset),
-    .reset_app (reset_app),
-    .image_state(                   ),
+    .clock          (clock),
+    .global_reset   (global_reset),
+    .reset_app      (reset_app),
+    .image_value    (),
     .pixel_ready    (pixel_ready),
     .pixel_write    (update_pixel[4]),
-    .pixel_data(sprite_pixel[4]),
-    .x_address  (x_count),
-    .y_address  (y_count)
+    .pixel_data     (sprite_pixel[4]),
+    .x_address      (x_count),
+    .y_address      (y_count)
 );
 
 LT24SpriteDisplay
 #(
-    .IMAGE_SELECTOR  (      GPIO_ON_OFF_SPRITE),
-    .X_BEGIN         (      PINS_X_1),
-    .Y_BEGIN         (      PINS_Y_5)
+    .IMAGE_SELECTOR  (GPIO_ON_OFF_SPRITE),
+    .X_BEGIN         (PINS_X_1),
+    .Y_BEGIN         (PINS_Y_5)
 ) 
 gpio_pin_sprite_1
 (
-    .clock(clock),
-    .global_reset(global_reset),
-    .reset_app (reset_app),
-    .image_state(image_input[0]),
+    .clock          (clock),
+    .global_reset   (global_reset),
+    .reset_app      (reset_app),
+    .image_value    (gpio_input[0]),
     .pixel_ready    (pixel_ready),
     .pixel_write    (update_pixel[5]),
-    .pixel_data(sprite_pixel[5]),
-    .x_address  (x_count),
-    .y_address  (y_count)
+    .pixel_data     (sprite_pixel[5]),
+    .x_address      (x_count),
+    .y_address      (y_count)
 
 );
 
 LT24SpriteDisplay
 #(
-    .IMAGE_SELECTOR  (      DIGIT_SPRITE),
-    .X_BEGIN         (      DIGITS_X_2_COLUMN_1),
-    .Y_BEGIN         (      DIGITS_Y_1)
+    .IMAGE_SELECTOR  (DIGIT_SPRITE),
+    .X_BEGIN         (DIGITS_X_2_COLUMN_1),
+    .Y_BEGIN         (DIGITS_Y_1)
 ) 
-tens_digit_sprite_1
+dac_tens_sprite
 (
-    .clock(clock),
-    .global_reset(global_reset),
-    .reset_app (reset_app),
-    .image_state(tens_digit),
+    .clock          (clock),
+    .global_reset   (global_reset),
+    .reset_app      (reset_app),
+    .image_value    (dac_tens),
     .pixel_ready    (pixel_ready),
     .pixel_write    (update_pixel[6]),
-    .pixel_data(sprite_pixel[6]),
-    .x_address  (x_count),
-    .y_address  (y_count)
+    .pixel_data     (sprite_pixel[6]),
+    .x_address      (x_count),
+    .y_address      (y_count)
 );
 
 LT24SpriteDisplay
 #(
-    .IMAGE_SELECTOR  (      DIGIT_SPRITE),
-    .X_BEGIN         (      DIGITS_X_2_COLUMN_2),
-    .Y_BEGIN         (      DIGITS_Y_1)
+    .IMAGE_SELECTOR  (DIGIT_SPRITE),
+    .X_BEGIN         (DIGITS_X_2_COLUMN_2),
+    .Y_BEGIN         (DIGITS_Y_1)
 ) 
-ones_digit_sprite_1
+dac_ones_sprite
 (
-    .clock(clock),
-    .global_reset(global_reset),
-    .reset_app (reset_app),
-    .image_state(ones_digit),
+    .clock          (clock),
+    .global_reset   (global_reset),
+    .reset_app      (reset_app),
+    .image_value    (dac_ones),
     .pixel_ready    (pixel_ready),
     .pixel_write    (update_pixel[7]),
-    .pixel_data(sprite_pixel[7]),
-    .x_address  (x_count),
-    .y_address  (y_count)
+    .pixel_data     (sprite_pixel[7]),
+    .x_address      (x_count),
+    .y_address      (y_count)
 );
 
 LT24SpriteDisplay
 #(
-    .IMAGE_SELECTOR  (      DIGIT_SPRITE),
-    .X_BEGIN         (      DIGITS_X_2_COLUMN_3),
-    .Y_BEGIN         (      DIGITS_Y_1)
+    .IMAGE_SELECTOR  (DIGIT_SPRITE),
+    .X_BEGIN         (DIGITS_X_2_COLUMN_3),
+    .Y_BEGIN         (DIGITS_Y_1)
 ) 
-percentage_symbol
+dac_percentage_sprite
 (
-    .clock(clock),
-    .global_reset(global_reset),
-    .reset_app (reset_app),
-    .image_state(SYMBOL_PERCENT),
+    .clock          (clock),
+    .global_reset   (global_reset),
+    .reset_app      (reset_app),
+    .image_value    (SYMBOL_PERCENT),
     .pixel_ready    (pixel_ready),
     .pixel_write    (update_pixel[8]),
-    .pixel_data(sprite_pixel[8]),
-    .x_address  (x_count),
-    .y_address  (y_count)
+    .pixel_data     (sprite_pixel[8]),
+    .x_address      (x_count),
+    .y_address      (y_count)
 );
 
 LT24SpriteDisplay
 #(
-    .IMAGE_SELECTOR  (      DAC_BACK_SPRITE),
-    .X_BEGIN         (      BACKGROUND_X_2),
-    .Y_BEGIN         (      BACKGROUND_Y_1)
+    .IMAGE_SELECTOR  (DAC_BACK_SPRITE),
+    .X_BEGIN         (BACKGROUND_X_2),
+    .Y_BEGIN         (BACKGROUND_Y_1)
 ) 
 dac_back_sprite
 (
-    .clock(clock),
-    .global_reset(global_reset),
-    .reset_app (reset_app),
-    .image_state(               ),
+    .clock          (clock),
+    .global_reset   (global_reset),
+    .reset_app      (reset_app),
+    .image_value    (),
     .pixel_ready    (pixel_ready),
     .pixel_write    (update_pixel[9]),
-    .pixel_data(sprite_pixel[9]),
-    .x_address  (x_count),
-    .y_address  (y_count)
+    .pixel_data     (sprite_pixel[9]),
+    .x_address      (x_count),
+    .y_address      (y_count)
 );
 
 assign pixel_write = &update_pixel;
