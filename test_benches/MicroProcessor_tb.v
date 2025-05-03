@@ -28,12 +28,6 @@ reg reset;
 reg  [INSTRUCTION_WIDTH-1:0] instruction;
 reg  [WORD_SIZE-1:0]         read_data_RAM;
 
-// alu control
-reg [1:0] zero_input;
-reg [1:0] negate_input;
-reg       function_switch;
-reg       negate_output;
-
 // Outputs
 wire [WORD_SIZE-2:0]    address_RAM;
 wire                    write_enable_RAM;
@@ -54,10 +48,6 @@ MicroProcessor_dut
     .reset(reset),
     .instruction(instruction),
     .read_data_RAM(read_data_RAM),
-    .zero_input(zero_input),
-    .negate_input(negate_input),
-    .function_switch(function_switch),
-    .negate_output(negate_output),
     .address_RAM(address_RAM),
     .write_enable_RAM(write_enable_RAM),
     .write_data_RAM(write_data_RAM),
@@ -65,7 +55,6 @@ MicroProcessor_dut
     .pc_held(pc_held)
 );
 
-// Clock generation
 always #5 clock = ~clock;
 
 
@@ -79,18 +68,19 @@ begin
     reset = 1'b1;
     instruction = 1'b0;
     read_data_RAM = 1'b0;
-    zero_input = 2'b00;
-    negate_input = 2'b00;
-    function_switch = 1'b1; // Use add
-    negate_output = 1'b0;
+    
 
     #10 
     reset = 1'b0;
-
-    // TEST 1: A-instruction @5 which is load 5 into A-register
-    instruction = 16'b0000000000000101; 
+    
+    // Test 1: A-instruction (load A = 5)
+    instruction = 16'b0000000000000101; // @5
     #10;
-
+    
+    // Test 2: C-instruction → D = A + 1 (ALU does D = A + 1)
+    // ALU control bits: zx=0, nx=0, zy=1, ny=0, f=1, no=0 → 011111 + control = 0xEC10
+    instruction = 16'b1110110111001000; // comp: A+1; dest: D
+    #10;
 		
 	$display("%t ns\tCUjump Simulation Finished", $time);
 	$stop;

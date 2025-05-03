@@ -25,36 +25,52 @@ Outputs:
 module MicroProcessor
 #(
     parameter INSTRUCTION_WIDTH = 16,
+    
     parameter WORD_SIZE         = 16,
     
-    parameter   ADDRESS_SIZE = 5,
+    parameter ADDRESS_SIZE      = 5,
+    
+    
     
     parameter JUMP_GREATER_THAN_SHIFT 	= 0,
 	parameter JUMP_EQUAL_SHIFT 			= 1,
 	parameter JUMP_LESS_THAN_SHIFT 		= 2,
-	parameter JUMP_ENABLE_SHIFT 		= 15
+    parameter DEST_MEMORY_SHIFT         = 3, 
+    parameter DEST_D_SHIFT              = 4,  
+    parameter DEST_A_SHIFT              = 5,  
+    parameter C_BIT_NEG_OUT_SHIFT 		= 6,
+    parameter C_BIT_FUNCTION_SHIFT 		= 7,
+    parameter C_BIT_NEG_Y_SHIFT 		= 8,
+    parameter C_BIT_ZERO_Y_SHIFT 		= 9,
+    parameter C_BIT_NEG_X_SHIFT 		= 10,
+    parameter C_BIT_ZERO_X_SHIFT 		= 11,
+    parameter A_BIT_SHIFT               = 12,
+    parameter INSTR_TYPE_SHIFT 		    = 15
 )
 (
-    input  clock,
+    input clock,
     input reset,
     
     //ram and rom interfaz
     input [INSTRUCTION_WIDTH-1:0]   instruction,
-    input  [WORD_SIZE-1:0]          read_data_RAM,
-
-    // alu control
-    input [1:0]                     zero_input,
-    input [1:0]                     negate_input,
-    input                           function_switch,
-    input                           negate_output,
+    input [WORD_SIZE-1:0]           read_data_RAM,
    
     
     output [WORD_SIZE-2:0]          address_RAM,
     output                          write_enable_RAM,
     output [WORD_SIZE-1:0]          write_data_RAM,
-    output [ADDRESS_SIZE-1:0]   address_ROM,
-    output reg                      pc_held
+    output [ADDRESS_SIZE-1:0]       address_ROM,
+    output                          pc_held
 );
+
+    
+    //ALU controller bits
+    wire [1:0] zero_input       = {instruction[C_BIT_ZERO_X_SHIFT], instruction[C_BIT_ZERO_Y_SHIFT]};
+    wire [1:0] negate_input     = {instruction[C_BIT_NEG_X_SHIFT], instruction[C_BIT_NEG_Y_SHIFT]};
+    wire       function_switch  = instruction[C_BIT_FUNCTION_SHIFT];
+    wire       negate_output    = instruction[C_BIT_NEG_OUT_SHIFT];
+
+    
     //cu decoder outs
     wire                 loadA;
     wire                 loadD;
@@ -76,11 +92,20 @@ module MicroProcessor
     wire [WORD_SIZE-1:0] computed_output_ALU;
     
     assign increment_enable = 1'b1;
+    assign address_RAM = A_register[ADDRESS_SIZE-1:0];
+    assign write_data_RAM = computed_output_ALU;
+
     
 CUdecoder 
 #(
     .INSTRUCTION_WIDTH  (INSTRUCTION_WIDTH),
-    .WORD_SIZE          (WORD_SIZE)
+    .WORD_SIZE          (WORD_SIZE),
+
+    .INSTR_TYPE_SHIFT   (INSTR_TYPE_SHIFT), 
+    .DEST_A_SHIFT       (DEST_A_SHIFT),  
+    .DEST_D_SHIFT       (DEST_D_SHIFT),  
+    .DEST_MEMORY_SHIFT  (DEST_MEMORY_SHIFT),  
+    .A_BIT_SHIFT        (A_BIT_SHIFT)
 ) 
 CUdecoder_CPU
 (
@@ -111,13 +136,15 @@ Registers_CPU
     .D_register             (D_register)
 );
 
+
+
 CUjump 
 #(
     .INSTRUCTION_WIDTH          (INSTRUCTION_WIDTH),
     .JUMP_GREATER_THAN_SHIFT    (JUMP_GREATER_THAN_SHIFT),
 	.JUMP_EQUAL_SHIFT 			(JUMP_EQUAL_SHIFT),
 	.JUMP_LESS_THAN_SHIFT 		(JUMP_LESS_THAN_SHIFT),
-	.JUMP_ENABLE_SHIFT          (JUMP_ENABLE_SHIFT)		
+	.JUMP_ENABLE_SHIFT          (INSTR_TYPE_SHIFT)		
 ) 
 CUjump_CPU 
 (
@@ -138,7 +165,8 @@ ProgramCounter_CPU
    .increment_enable    (increment_enable),
    .load_enable_PC      (load_enable_PC),
    .load_value    	    (A_register[ADDRESS_SIZE-1:0]), //only the lower bits if the Areg value is an A instruction
-   .address       	    (address_ROM)
+   .address       	    (address_ROM),
+   .pc_held             (pc_held)
 );
 
 ArithmeticLogicUnit 
@@ -158,6 +186,5 @@ ALU_inst
     .computed_output    (computed_output_ALU)
 );
     
-
 
 endmodule
