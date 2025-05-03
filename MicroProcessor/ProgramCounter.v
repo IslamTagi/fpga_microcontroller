@@ -34,7 +34,7 @@ module ProgramCounter
     input                    	    clock,
     input                           reset,
     input 						    increment_enable,
-    input						    load_enable, //address to jump to
+    input						    load_enable_PC, 
     input [ADDRESS_SIZE-1:0]        load_value,
     
     // memory mappings
@@ -52,7 +52,7 @@ begin
 		address <= 0;
 	end
 	
-	else if (1'b1 == load_enable)
+	else if (1'b1 == load_enable_PC)
 	begin
 		address <= load_value;
 	end

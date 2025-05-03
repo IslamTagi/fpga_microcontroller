@@ -8,7 +8,6 @@ Description
 ------------
 Testbench for ProgramCounter.
 Tests:
- Tests:
  - resetting the PC (reset = 1 → address = 0)
  - loading a specific address (load = 1 → address = load_value)
  - incrementing the address (increment = 1 → address++)
