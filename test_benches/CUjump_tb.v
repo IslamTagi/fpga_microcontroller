@@ -19,33 +19,40 @@ Tests:
 module CUjump_tb;
 
 // parameters
-localparam INSTRUCTION_WIDTH = 16;
-
+localparam INSTRUCTION_WIDTH        = 16;
+localparam JUMP_GREATER_THAN_SHIFT  = 0;
+localparam JUMP_EQUAL_SHIFT         = 1;
+localparam JUMP_LESS_THAN_SHIFT     = 2;
+localparam INSTR_TYPE_SHIFT         = 15;
 // inputs
 reg [INSTRUCTION_WIDTH-1:0] 	instruction;
-reg 									zero_flag;
-reg 									negative_flag;
+reg 						    zero_flag;
+reg 							negative_flag;
 
 // outputs
-wire load_enable;
+wire load_enable_PC;
 
 CUjump 
 #(
- .INSTRUCTION_WIDTH(INSTRUCTION_WIDTH)
+.INSTRUCTION_WIDTH          (INSTRUCTION_WIDTH),
+.JUMP_GREATER_THAN_SHIFT    (JUMP_GREATER_THAN_SHIFT),
+.JUMP_EQUAL_SHIFT 			(JUMP_EQUAL_SHIFT),
+.JUMP_LESS_THAN_SHIFT 		(JUMP_LESS_THAN_SHIFT),
+.JUMP_ENABLE_SHIFT          (INSTR_TYPE_SHIFT)	
 ) 
 CUjump_dut 
 (
  .instruction		(instruction),
  .zero_flag			(zero_flag),
- .negative_flag	(negative_flag),
- .load_enable		(load_enable)
+ .negative_flag	    (negative_flag),
+ .load_enable_PC	(load_enable_PC)
 );
 
 initial
 begin
 	$display("%d ns\tControl Unit Simulation Started",$time);  
 	$monitor("%d ns, instruction = %b, zero_flag = %b, neg_flag = %b, load_enable %b",
-	$time, instruction, zero_flag, negative_flag, load_enable);
+	$time, instruction, zero_flag, negative_flag, load_enable_PC);
 	
 	//initial values
 	instruction 	= 16'b0;
@@ -55,14 +62,14 @@ begin
 	#10;
 	
 	// TEST 1 - Jump Less Than when ALU result is negative
-	instruction[2] 	= 1'b1;  // jump_less_than_bit
-	instruction[15] 	= 1'b1; // jump enabled
-	negative_flag 		= 1'b1;
-	zero_flag 			= 1'b0;
+	instruction[JUMP_LESS_THAN_SHIFT] 	= 1'b1;  // jump_less_than_bit
+	instruction[INSTR_TYPE_SHIFT]       = 1'b1; // jump enabled
+	negative_flag 		                = 1'b1;
+	zero_flag 			                = 1'b0;
 	
 	#10;
 	
-	if (load_enable)
+	if (load_enable_PC)
 	begin
 		$display("TEST 1: JLT + NEGATIVE = SUCCESS");
 	end
@@ -80,7 +87,7 @@ begin
 	
 	#10;
 	
-	if (load_enable)
+	if (load_enable_PC)
 	begin
 		$display("TEST 2: JEQ + ZERO = PASS");
 	end
@@ -96,7 +103,7 @@ begin
 		zero_flag = 0;
 		negative_flag = 0;
 		#10;
-		if (load_enable)
+		if (load_enable_PC)
 			$display("TEST 3: JGT + POSITIVE = PASS");
 		else
 			$display("TEST 3: JGT + POSITIVE = FAIL");
@@ -108,7 +115,7 @@ begin
 		zero_flag = 0;
 		negative_flag = 0;
 		#10;
-		if (!load_enable)
+		if (!load_enable_PC)
 		begin
 			$display("TEST 4: JEQ but NOT ZERO = PASS");
 		end
@@ -124,7 +131,7 @@ begin
 		zero_flag = 0;
 		negative_flag = 0;
 		#10;
-		if (!load_enable)
+		if (!load_enable_PC)
 		begin
 			$display("TEST 5: JUMP DISABLED = PASS");
 		end
