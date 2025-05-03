@@ -52,7 +52,7 @@ module MicroProcessor
     output [WORD_SIZE-2:0]          address_RAM,
     output                          write_enable_RAM,
     output [WORD_SIZE-1:0]          write_data_RAM,
-    output reg [ADDRESS_SIZE-1:0]   address_ROM,
+    output [ADDRESS_SIZE-1:0]   address_ROM,
     output reg                      pc_held
 );
     //cu decoder outs
@@ -124,7 +124,7 @@ CUjump_CPU
     .instruction    (instruction),
     .zero_flag      (zero_flag),
     .negative_flag  (negative_flag),
-    .load_enable_PC    (load_enable_PC)
+    .load_enable_PC (load_enable_PC)
 );
 
 ProgramCounter 

@@ -52,7 +52,7 @@ begin
 		address <= 0;
 	end
 	
-	else if (1'b1 == load_enable)
+	else if (1'b1 == load_enable_PC)
 	begin
 		address <= load_value;
 	end
