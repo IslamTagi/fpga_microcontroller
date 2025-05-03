@@ -246,7 +246,7 @@ begin
             end
         endcase
         // image is displayed on lcd screen if it fits within required position range
-        if ((x_address > X_BEGIN && x_address < x_end) && (y_address > Y_BEGIN && y_address < y_end))
+        if ((x_address > X_BEGIN && x_address <= x_end) && (y_address >= Y_BEGIN && y_address < y_end))
         begin
             // write the display image value to pixel data
             pixel_data <= display_image;
