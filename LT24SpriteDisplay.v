@@ -113,7 +113,7 @@ localparam PWM_DAC_BACKGROUND_SPRITE_HEIGHT = 26;
 
 localparam WHITE        = 16'hFFFF;
 
-// image selection
+// sprite names for IMAGE_SELECTOR
 localparam MICROCONTROLLER_SPRITE = 1;
 localparam GPIO_ON_OFF_SPRITE = 2;
 localparam POWER_3V_SPRITE = 3;
@@ -251,7 +251,14 @@ begin
             begin
                 image_width = PIN_SPRITE_WIDTH;
                 image_height = PIN_SPRITE_HEIGHT;
-                display_image <= timer_on_sprite[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
+                if (image_value == 1'b0)
+                begin
+                    display_image <= pin_off_sprite[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
+                end
+                else
+                begin
+                    display_image <= timer_on_sprite[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
+                end
             end
             
             LED_ON_OFF_SPRITE: 
