@@ -67,7 +67,7 @@ begin
 end
 
 /*---------- timer -----------*/
-localparam TIMER_BASE_ADDRESS       = 1;
+localparam TIMER_BASE_ADDRESS       = 0;
 localparam TIMER_CONTROL_REG_OFFSET = 0;
 localparam TIMER_DIVIDER_REG_OFFSET = TIMER_CONTROL_REG_OFFSET + 1;
 localparam TIMER_IMPULSE_REG_OFFSET = TIMER_DIVIDER_REG_OFFSET + 1;
