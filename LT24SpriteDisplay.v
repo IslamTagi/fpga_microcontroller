@@ -99,8 +99,8 @@ reg [`CLOG2(LCD_WIDTH)-1:0] image_width;
 reg [`CLOG2(LCD_HEIGHT)-1:0] image_height;
 
 // localparams containing image width and height
-localparam MICROCONTROLLER_SPRITE_WIDTH = 106; // microcontroller image
-localparam MICROCONTROLLER_SPRITE_HEIGHT = 134;
+localparam MICROCONTROLLER_SPRITE_WIDTH = 93; // microcontroller image
+localparam MICROCONTROLLER_SPRITE_HEIGHT = 198;
 localparam PIN_SPRITE_WIDTH = 28; // gpio off/on image
 localparam PIN_SPRITE_HEIGHT = 28; // gpio off/on image
 localparam DIGIT_WIDTH  = 12;

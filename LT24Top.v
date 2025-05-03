@@ -81,29 +81,29 @@ localparam X_COUNTER_REGISTER_WIDTH = 8;
 localparam Y_COUNTER_REGISTER_WIDTH = 9;
 
 // sprite positions and properties (x must be under 240, y must be under 320)
-localparam MICROCONTROLLER_X_1 = 71;
-localparam MICROCONTROLLER_Y_1 = 93; 
+localparam MICROCONTROLLER_X_1 = 76;
+localparam MICROCONTROLLER_Y_1 = 60; 
 
-localparam PINS_X_1 = 43;
-localparam PINS_X_2 = 177;
-localparam PINS_Y_1 = 82;
+localparam PINS_X_1 = 48;
+localparam PINS_X_2 = 169;
+localparam PINS_Y_1 = 49;
 localparam PIN_DIGIT_Y_OFFSET = 32;
 localparam PINS_Y_2 = PINS_Y_1 + PIN_DIGIT_Y_OFFSET * 1;
 localparam PINS_Y_3 = PINS_Y_1 + PIN_DIGIT_Y_OFFSET * 2;
 localparam PINS_Y_4 = PINS_Y_1 + PIN_DIGIT_Y_OFFSET * 3;
 localparam PINS_Y_5 = PINS_Y_1 + PIN_DIGIT_Y_OFFSET * 4;
 
-localparam DIGITS_X_2_COLUMN_1 = 177;
-localparam DIGITS_X_2_COLUMN_2 = 188;
-localparam DIGITS_X_2_COLUMN_3 = 200;
-localparam DIGITS_Y_1 = 87;
+localparam DIGITS_X_2_COLUMN_1 = 170;
+localparam DIGITS_X_2_COLUMN_2 = 181;
+localparam DIGITS_X_2_COLUMN_3 = 193;
+localparam DIGITS_Y_1 = 54;
 localparam DIGITS_Y_2 = DIGITS_Y_1 + PIN_DIGIT_Y_OFFSET * 1;
 localparam DIGITS_Y_3 = DIGITS_Y_1 + PIN_DIGIT_Y_OFFSET * 2;
 localparam DIGITS_Y_4 = DIGITS_Y_1 + PIN_DIGIT_Y_OFFSET * 3;
 localparam DIGITS_Y_5 = DIGITS_Y_1 + PIN_DIGIT_Y_OFFSET * 4;
 
-localparam BACKGROUND_X_2 = 175;
-localparam BACKGROUND_Y_1 = 83;
+localparam BACKGROUND_X_2 = 168;
+localparam BACKGROUND_Y_1 = 50;
 localparam BACKGROUND_Y_OFFSET = 32;
 localparam BACKGROUND_Y_2 = BACKGROUND_Y_1 + BACKGROUND_Y_OFFSET * 1;
 localparam BACKGROUND_Y_3 = BACKGROUND_Y_1 + BACKGROUND_Y_OFFSET * 2;
