@@ -106,10 +106,8 @@ localparam PIN_SPRITE_HEIGHT = 28; // gpio off/on image
 localparam DIGIT_WIDTH  = 12;
 localparam DIGIT_HEIGHT = 18;
 localparam DIGIT_COUNT  = 11;
-localparam PWM_BACKGROUND_SPRITE_WIDTH = 57; // same values for PWM & DAC
-localparam PWM_BACKGROUND_SPRITE_HEIGHT = 32;
-localparam DAC_BACKGROUND_SPRITE_WIDTH = 56;
-localparam DAC_BACKGROUND_SPRITE_HEIGHT = 26;
+localparam PWM_DAC_BACKGROUND_SPRITE_WIDTH = 48; // same values for PWM & DAC
+localparam PWM_DAC_BACKGROUND_SPRITE_HEIGHT = 26;
 
 localparam WHITE        = 16'hFFFF;
 
@@ -131,8 +129,8 @@ reg [RGB_WIDTH-1:0] power_3v_sprite[(PIN_SPRITE_WIDTH*PIN_SPRITE_HEIGHT)-1:0];
 reg [RGB_WIDTH-1:0] power_5v_sprite[(PIN_SPRITE_WIDTH*PIN_SPRITE_HEIGHT)-1:0];
 reg [RGB_WIDTH-1:0] gnd_pin_sprite[(PIN_SPRITE_WIDTH*PIN_SPRITE_HEIGHT)-1:0];
 reg [RGB_WIDTH-1:0] digit_spritesheet[(DIGIT_WIDTH*DIGIT_HEIGHT*DIGIT_COUNT)-1:0];
-reg [RGB_WIDTH-1:0] pwm_back_sprite[(PWM_BACKGROUND_SPRITE_WIDTH*PWM_BACKGROUND_SPRITE_HEIGHT)-1:0];
-reg [RGB_WIDTH-1:0] dac_back_sprite[(DAC_BACKGROUND_SPRITE_WIDTH*DAC_BACKGROUND_SPRITE_HEIGHT)-1:0];
+reg [RGB_WIDTH-1:0] pwm_back_sprite[(PWM_DAC_BACKGROUND_SPRITE_WIDTH*PWM_DAC_BACKGROUND_SPRITE_HEIGHT)-1:0];
+reg [RGB_WIDTH-1:0] dac_back_sprite[(PWM_DAC_BACKGROUND_SPRITE_WIDTH*PWM_DAC_BACKGROUND_SPRITE_HEIGHT)-1:0];
 
 // read rgb565 image file from lcd_image_files folder
 initial
@@ -228,15 +226,15 @@ begin
             
             PWM_BACK_SPRITE:
             begin
-                image_width = PWM_BACKGROUND_SPRITE_WIDTH;
-                image_height = PWM_BACKGROUND_SPRITE_HEIGHT;
+                image_width = PWM_DAC_BACKGROUND_SPRITE_WIDTH;
+                image_height = PWM_DAC_BACKGROUND_SPRITE_HEIGHT;
                 display_image <= pwm_back_sprite[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
             end
 
             DAC_BACK_SPRITE:
             begin
-                image_width = DAC_BACKGROUND_SPRITE_WIDTH;
-                image_height = DAC_BACKGROUND_SPRITE_HEIGHT;
+                image_width = PWM_DAC_BACKGROUND_SPRITE_WIDTH;
+                image_height = PWM_DAC_BACKGROUND_SPRITE_HEIGHT;
                 display_image <= dac_back_sprite[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
             end
             
