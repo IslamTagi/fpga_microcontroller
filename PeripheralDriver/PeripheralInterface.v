@@ -59,7 +59,7 @@ begin
             memory_block[address] = write_data;
         end
         case (address)
-            (TIMER_BASE_ADDRESS+TIMER_CONTROL_REG_OFFSET):  read_data = timer_value;
+            (TIMER_BASE_ADDRESS+TIMER_TIMER_REG_OFFSET):  read_data = timer_value;
             default:                                        read_data = memory_block[address];
         endcase
         
