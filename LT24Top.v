@@ -92,6 +92,8 @@ localparam PINS_Y_2 = PINS_Y_1 + PIN_DIGIT_Y_OFFSET * 1;
 localparam PINS_Y_3 = PINS_Y_1 + PIN_DIGIT_Y_OFFSET * 2;
 localparam PINS_Y_4 = PINS_Y_1 + PIN_DIGIT_Y_OFFSET * 3;
 localparam PINS_Y_5 = PINS_Y_1 + PIN_DIGIT_Y_OFFSET * 4;
+localparam PINS_Y_6 = PINS_Y_1 + PIN_DIGIT_Y_OFFSET * 5;
+localparam PINS_Y_7 = PINS_Y_1 + PIN_DIGIT_Y_OFFSET * 6;
 
 localparam DIGITS_X_2_COLUMN_1 = 170;
 localparam DIGITS_X_2_COLUMN_2 = 181;
@@ -99,18 +101,14 @@ localparam DIGITS_X_2_COLUMN_3 = 193;
 localparam DIGITS_Y_1 = 54;
 localparam DIGITS_Y_2 = DIGITS_Y_1 + PIN_DIGIT_Y_OFFSET * 1;
 localparam DIGITS_Y_3 = DIGITS_Y_1 + PIN_DIGIT_Y_OFFSET * 2;
-localparam DIGITS_Y_4 = DIGITS_Y_1 + PIN_DIGIT_Y_OFFSET * 3;
-localparam DIGITS_Y_5 = DIGITS_Y_1 + PIN_DIGIT_Y_OFFSET * 4;
 
 localparam BACKGROUND_X_2 = 168;
 localparam BACKGROUND_Y_1 = 50;
 localparam BACKGROUND_Y_OFFSET = 32;
 localparam BACKGROUND_Y_2 = BACKGROUND_Y_1 + BACKGROUND_Y_OFFSET * 1;
 localparam BACKGROUND_Y_3 = BACKGROUND_Y_1 + BACKGROUND_Y_OFFSET * 2;
-localparam BACKGROUND_Y_4 = BACKGROUND_Y_1 + BACKGROUND_Y_OFFSET * 3;
-localparam BACKGROUND_Y_5 = BACKGROUND_Y_1 + BACKGROUND_Y_OFFSET * 4;
 
-// sprite names
+// sprite names for IMAGE_SELECTOR
 localparam MICROCONTROLLER_SPRITE = 1;
 localparam GPIO_ON_OFF_SPRITE = 2;
 localparam POWER_3V_SPRITE = 3;
@@ -119,9 +117,12 @@ localparam GND_PIN_SPRITE = 5;
 localparam DIGIT_SPRITE = 6;
 localparam PWM_BACK_SPRITE = 7;
 localparam DAC_BACK_SPRITE = 8;
+localparam TIMER_SPRITE = 9;
+localparam LED_ON_OFF_SPRITE = 10;
+
 localparam SYMBOL_PERCENT = 10;
 
-localparam SPRITE_INSTANCE = 10; // update this based on the number of sprites
+localparam SPRITE_INSTANCE = 16; // update this based on the number of sprites
 
 // size of sprite_pixel and update_pixel must match sprite instances
 wire [15:0] sprite_pixel [SPRITE_INSTANCE-1:0];
@@ -311,11 +312,11 @@ gnd_pin_sprite_2
 
 LT24SpriteDisplay
 #(
-    .IMAGE_SELECTOR  (GPIO_ON_OFF_SPRITE),
+    .IMAGE_SELECTOR  (LED_ON_OFF_SPRITE),
     .X_BEGIN         (PINS_X_1),
     .Y_BEGIN         (PINS_Y_5)
 ) 
-gpio_pin_sprite_1
+led_sprite_1
 (
     .clock          (clock),
     .global_reset   (global_reset),
@@ -326,21 +327,20 @@ gpio_pin_sprite_1
     .pixel_data     (sprite_pixel[5]),
     .x_address      (x_count),
     .y_address      (y_count)
-
 );
 
 LT24SpriteDisplay
 #(
-    .IMAGE_SELECTOR  (DIGIT_SPRITE),
-    .X_BEGIN         (DIGITS_X_2_COLUMN_1),
-    .Y_BEGIN         (DIGITS_Y_1)
+    .IMAGE_SELECTOR  (GPIO_ON_OFF_SPRITE),
+    .X_BEGIN         (PINS_X_1),
+    .Y_BEGIN         (PINS_Y_6)
 ) 
-dac_tens_sprite
+gpio_sprite_1
 (
     .clock          (clock),
     .global_reset   (global_reset),
     .reset_app      (reset_app),
-    .image_value    (dac_tens),
+    .image_value    (gpio_input[1]),
     .pixel_ready    (pixel_ready),
     .pixel_write    (update_pixel[6]),
     .pixel_data     (sprite_pixel[6]),
@@ -350,16 +350,16 @@ dac_tens_sprite
 
 LT24SpriteDisplay
 #(
-    .IMAGE_SELECTOR  (DIGIT_SPRITE),
-    .X_BEGIN         (DIGITS_X_2_COLUMN_2),
-    .Y_BEGIN         (DIGITS_Y_1)
+    .IMAGE_SELECTOR  (GPIO_ON_OFF_SPRITE),
+    .X_BEGIN         (PINS_X_1),
+    .Y_BEGIN         (PINS_Y_7)
 ) 
-dac_ones_sprite
+gpio_sprite_2
 (
     .clock          (clock),
     .global_reset   (global_reset),
     .reset_app      (reset_app),
-    .image_value    (dac_ones),
+    .image_value    (gpio_input[2]),
     .pixel_ready    (pixel_ready),
     .pixel_write    (update_pixel[7]),
     .pixel_data     (sprite_pixel[7]),
@@ -369,16 +369,16 @@ dac_ones_sprite
 
 LT24SpriteDisplay
 #(
-    .IMAGE_SELECTOR  (DIGIT_SPRITE),
-    .X_BEGIN         (DIGITS_X_2_COLUMN_3),
-    .Y_BEGIN         (DIGITS_Y_1)
+    .IMAGE_SELECTOR  (GPIO_ON_OFF_SPRITE),
+    .X_BEGIN         (PINS_X_2),
+    .Y_BEGIN         (PINS_Y_7)
 ) 
-dac_percentage_sprite
+gpio_sprite_3
 (
     .clock          (clock),
     .global_reset   (global_reset),
     .reset_app      (reset_app),
-    .image_value    (SYMBOL_PERCENT),
+    .image_value    (gpio_input[3]),
     .pixel_ready    (pixel_ready),
     .pixel_write    (update_pixel[8]),
     .pixel_data     (sprite_pixel[8]),
@@ -388,9 +388,125 @@ dac_percentage_sprite
 
 LT24SpriteDisplay
 #(
+    .IMAGE_SELECTOR  (GPIO_ON_OFF_SPRITE),
+    .X_BEGIN         (PINS_X_2),
+    .Y_BEGIN         (PINS_Y_6)
+) 
+gpio_sprite_4
+(
+    .clock          (clock),
+    .global_reset   (global_reset),
+    .reset_app      (reset_app),
+    .image_value    (gpio_input[4]),
+    .pixel_ready    (pixel_ready),
+    .pixel_write    (update_pixel[9]),
+    .pixel_data     (sprite_pixel[9]),
+    .x_address      (x_count),
+    .y_address      (y_count)
+);
+
+LT24SpriteDisplay
+#(
+    .IMAGE_SELECTOR  (LED_ON_OFF_SPRITE),
+    .X_BEGIN         (PINS_X_2),
+    .Y_BEGIN         (PINS_Y_5)
+) 
+led_sprite_2
+(
+    .clock          (clock),
+    .global_reset   (global_reset),
+    .reset_app      (reset_app),
+    .image_value    (gpio_input[5]),
+    .pixel_ready    (pixel_ready),
+    .pixel_write    (update_pixel[10]),
+    .pixel_data     (sprite_pixel[10]),
+    .x_address      (x_count),
+    .y_address      (y_count)
+);
+
+LT24SpriteDisplay
+#(
+    .IMAGE_SELECTOR  (TIMER_SPRITE),
+    .X_BEGIN         (PINS_X_2),
+    .Y_BEGIN         (PINS_Y_4)
+) 
+timer_sprite
+(
+    .clock          (clock),
+    .global_reset   (global_reset),
+    .reset_app      (reset_app),
+    .image_value    (gpio_input[6]),
+    .pixel_ready    (pixel_ready),
+    .pixel_write    (update_pixel[11]),
+    .pixel_data     (sprite_pixel[11]),
+    .x_address      (x_count),
+    .y_address      (y_count)
+);
+
+LT24SpriteDisplay
+#(
+    .IMAGE_SELECTOR  (DIGIT_SPRITE),
+    .X_BEGIN         (DIGITS_X_2_COLUMN_1),
+    .Y_BEGIN         (DIGITS_Y_3)
+) 
+dac_tens_sprite
+(
+    .clock          (clock),
+    .global_reset   (global_reset),
+    .reset_app      (reset_app),
+    .image_value    (dac_tens),
+    .pixel_ready    (pixel_ready),
+    .pixel_write    (update_pixel[12]),
+    .pixel_data     (sprite_pixel[12]),
+    .x_address      (x_count),
+    .y_address      (y_count)
+);
+
+LT24SpriteDisplay
+#(
+    .IMAGE_SELECTOR  (DIGIT_SPRITE),
+    .X_BEGIN         (DIGITS_X_2_COLUMN_2),
+    .Y_BEGIN         (DIGITS_Y_3)
+) 
+dac_ones_sprite
+(
+    .clock          (clock),
+    .global_reset   (global_reset),
+    .reset_app      (reset_app),
+    .image_value    (dac_ones),
+    .pixel_ready    (pixel_ready),
+    .pixel_write    (update_pixel[13]),
+    .pixel_data     (sprite_pixel[13]),
+    .x_address      (x_count),
+    .y_address      (y_count)
+);
+
+
+LT24SpriteDisplay
+#(
+    .IMAGE_SELECTOR  (DIGIT_SPRITE),
+    .X_BEGIN         (DIGITS_X_2_COLUMN_3),
+    .Y_BEGIN         (DIGITS_Y_3)
+) 
+dac_percentage_sprite
+(
+    .clock          (clock),
+    .global_reset   (global_reset),
+    .reset_app      (reset_app),
+    .image_value    (SYMBOL_PERCENT),
+    .pixel_ready    (pixel_ready),
+    .pixel_write    (update_pixel[14]),
+    .pixel_data     (sprite_pixel[14]),
+    .x_address      (x_count),
+    .y_address      (y_count)
+);
+
+
+LT24SpriteDisplay
+#(
     .IMAGE_SELECTOR  (DAC_BACK_SPRITE),
     .X_BEGIN         (BACKGROUND_X_2),
-    .Y_BEGIN         (BACKGROUND_Y_1)
+    .Y_BEGIN         (BACKGROUND_Y_3)
 ) 
 dac_back_sprite
 (
@@ -399,8 +515,8 @@ dac_back_sprite
     .reset_app      (reset_app),
     .image_value    (),
     .pixel_ready    (pixel_ready),
-    .pixel_write    (update_pixel[9]),
-    .pixel_data     (sprite_pixel[9]),
+    .pixel_write    (update_pixel[15]),
+    .pixel_data     (sprite_pixel[15]),
     .x_address      (x_count),
     .y_address      (y_count)
 );
@@ -415,5 +531,11 @@ assign pixel_data = sprite_pixel[0] &
                     sprite_pixel[6] &
                     sprite_pixel[7] & 
                     sprite_pixel[8] &
-                    sprite_pixel[9];
+                    sprite_pixel[9] &
+                    sprite_pixel[10] & 
+                    sprite_pixel[11] &
+                    sprite_pixel[12] & 
+                    sprite_pixel[13] &
+                    sprite_pixel[14] &
+                    sprite_pixel[15];
 endmodule
