@@ -192,10 +192,10 @@ timer_peripheral
 );
 
 
-
 /*---------- screen -----------*/
-localparam DOUBLE_DIGIT_SIZE = 5;
-wire dac_percentage = (dac_read * 100) / {WORD_SIZE{1'b1}};
+localparam DOUBLE_DIGIT_SIZE = 7;
+wire [(2*WORD_SIZE)-1:0] dac_percentage;
+assign dac_percentage = (dac_read * 100) / {WORD_SIZE{1'b1}};
 
 LT24Top
 #(

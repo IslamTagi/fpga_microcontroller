@@ -15,7 +15,7 @@
 
 # Quartus Prime Version 22.1std.2 Build 922 07/20/2023 SC Lite Edition
 # File: C:\Users\islam\Workspace\ELEC5566M-Mini-Project-Group-3\PeripheralDriver\PeripheralDriver.tcl
-# Generated on: Sat May  3 20:36:58 2025
+# Generated on: Sat May  3 21:17:38 2025
 
 package require ::quartus::project
 
@@ -47,3 +47,12 @@ set_location_assignment PIN_AA14 -to gpio_write[0]
 set_location_assignment PIN_AA15 -to gpio_write[1]
 set_location_assignment PIN_W15 -to gpio_write[2]
 set_location_assignment PIN_Y16 -to gpio_write[3]
+set_location_assignment PIN_AB12 -to write_data[0]
+set_location_assignment PIN_AC12 -to write_data[1]
+set_location_assignment PIN_AF9 -to write_data[2]
+set_location_assignment PIN_AF10 -to write_data[3]
+set_location_assignment PIN_AD11 -to write_data[4]
+set_location_assignment PIN_AD12 -to write_data[5]
+set_location_assignment PIN_AE11 -to write_data[6]
+set_location_assignment PIN_AC9 -to write_data[7]
+set_location_assignment PIN_AD10 -to write_enable

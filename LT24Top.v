@@ -55,7 +55,7 @@
 module LT24Top
 #(
     parameter GPIO_SIZE = 8,
-    parameter DOUBLE_DIGIT_SIZE = 5
+    parameter DOUBLE_DIGIT_SIZE = 7
 )
 (
     input clock,
