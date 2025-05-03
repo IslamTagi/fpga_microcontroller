@@ -21,6 +21,8 @@
     - DIGIT_SPRITE
     - PWM_BACK_SPRITE
     - DAC_BACK_SPRITE
+    - TIMER_SPRITE
+    - LED_ON_OFF_SPRITE
  X_BEGIN: sets beginning position of image in x
  Y_BEGIN: defined by top level and sets beginning position of image in y
  LCD_WIDTH: width of screen
@@ -120,10 +122,12 @@ localparam GND_PIN_SPRITE = 5;
 localparam DIGIT_SPRITE = 6;
 localparam PWM_BACK_SPRITE = 7;
 localparam DAC_BACK_SPRITE = 8;
+localparam TIMER_SPRITE = 9;
+localparam LED_ON_OFF_SPRITE = 10;
 
 // registors same size as corresponding image resolution
 reg [RGB_WIDTH-1:0] microcontroller_sprite[(MICROCONTROLLER_SPRITE_WIDTH*MICROCONTROLLER_SPRITE_HEIGHT)-1:0];
-reg [RGB_WIDTH-1:0] gpio_off_sprite[(PIN_SPRITE_WIDTH*PIN_SPRITE_HEIGHT)-1:0];
+reg [RGB_WIDTH-1:0] pin_off_sprite[(PIN_SPRITE_WIDTH*PIN_SPRITE_HEIGHT)-1:0];
 reg [RGB_WIDTH-1:0] gpio_on_sprite[(PIN_SPRITE_WIDTH*PIN_SPRITE_HEIGHT)-1:0];
 reg [RGB_WIDTH-1:0] power_3v_sprite[(PIN_SPRITE_WIDTH*PIN_SPRITE_HEIGHT)-1:0];
 reg [RGB_WIDTH-1:0] power_5v_sprite[(PIN_SPRITE_WIDTH*PIN_SPRITE_HEIGHT)-1:0];
@@ -131,19 +135,24 @@ reg [RGB_WIDTH-1:0] gnd_pin_sprite[(PIN_SPRITE_WIDTH*PIN_SPRITE_HEIGHT)-1:0];
 reg [RGB_WIDTH-1:0] digit_spritesheet[(DIGIT_WIDTH*DIGIT_HEIGHT*DIGIT_COUNT)-1:0];
 reg [RGB_WIDTH-1:0] pwm_back_sprite[(PWM_DAC_BACKGROUND_SPRITE_WIDTH*PWM_DAC_BACKGROUND_SPRITE_HEIGHT)-1:0];
 reg [RGB_WIDTH-1:0] dac_back_sprite[(PWM_DAC_BACKGROUND_SPRITE_WIDTH*PWM_DAC_BACKGROUND_SPRITE_HEIGHT)-1:0];
+reg [RGB_WIDTH-1:0] timer_on_sprite[(PIN_SPRITE_WIDTH*PIN_SPRITE_HEIGHT)-1:0];
+reg [RGB_WIDTH-1:0] led_off_sprite[(PIN_SPRITE_WIDTH*PIN_SPRITE_HEIGHT)-1:0];
+reg [RGB_WIDTH-1:0] led_on_sprite[(PIN_SPRITE_WIDTH*PIN_SPRITE_HEIGHT)-1:0];
 
 // read rgb565 image file from lcd_image_files folder
 initial
 begin
     $readmemh("lcd_image_files/microcontroller.txt",microcontroller_sprite);
-    $readmemh("lcd_image_files/gpio_off.txt",gpio_off_sprite);
+    $readmemh("lcd_image_files/pin_off.txt",pin_off_sprite);
     $readmemh("lcd_image_files/gpio_on.txt",gpio_on_sprite);
     $readmemh("lcd_image_files/3v_power.txt",power_3v_sprite);
     $readmemh("lcd_image_files/5v_power.txt",power_5v_sprite);
     $readmemh("lcd_image_files/gnd_pin.txt",gnd_pin_sprite);
     $readmemh("lcd_image_files/digits_spritesheet.txt",digit_spritesheet);
     $readmemh("lcd_image_files/pwm_back.txt",pwm_back_sprite);
-    $readmemh("lcd_image_files/dac_back.txt",dac_back_sprite);
+    $readmemh("lcd_image_files/timer_on.txt",timer_on_sprite);
+    $readmemh("lcd_image_files/led_off.txt",led_off_sprite);
+    $readmemh("lcd_image_files/led_on.txt",led_on_sprite);
 end
 
 assign x_end = X_BEGIN + image_width;
@@ -186,7 +195,7 @@ begin
                 image_height = PIN_SPRITE_HEIGHT;
                 if (image_value == 1'b0)
                 begin
-                    display_image <= gpio_off_sprite[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
+                    display_image <= pin_off_sprite[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
                 end
                 else
                 begin
@@ -238,11 +247,32 @@ begin
                 display_image <= dac_back_sprite[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
             end
             
-            default: // default is gpio_off
+            TIMER_SPRITE:
             begin
                 image_width = PIN_SPRITE_WIDTH;
                 image_height = PIN_SPRITE_HEIGHT;
-                display_image <= gpio_off_sprite[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
+                display_image <= timer_on_sprite[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
+            end
+            
+            LED_ON_OFF_SPRITE: 
+            begin
+                image_width = PIN_SPRITE_WIDTH;
+                image_height = PIN_SPRITE_HEIGHT;
+                if (image_value == 1'b0)
+                begin
+                    display_image <= led_off_sprite[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
+                end
+                else
+                begin
+                    display_image <= led_on_sprite[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
+                end
+            end
+            
+            default: // default is pin_off
+            begin
+                image_width = PIN_SPRITE_WIDTH;
+                image_height = PIN_SPRITE_HEIGHT;
+                display_image <= pin_off_sprite[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
             end
         endcase
         // image is displayed on lcd screen if it fits within required position range
