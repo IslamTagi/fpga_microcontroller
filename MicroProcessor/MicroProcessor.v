@@ -52,7 +52,7 @@ module MicroProcessor
     input reset,
     
     //ram and rom interfaz
-    input [INSTRUCTION_WIDTH-1:0]   instruction,
+    input [WORD_SIZE-1:0]   instruction,
     input [WORD_SIZE-1:0]           read_data_RAM,
    
     
@@ -98,7 +98,6 @@ module MicroProcessor
     
 CUdecoder 
 #(
-    .INSTRUCTION_WIDTH  (INSTRUCTION_WIDTH),
     .WORD_SIZE          (WORD_SIZE),
 
     .INSTR_TYPE_SHIFT   (INSTR_TYPE_SHIFT), 
@@ -140,7 +139,6 @@ Registers_CPU
 
 CUjump 
 #(
-    .INSTRUCTION_WIDTH          (INSTRUCTION_WIDTH),
     .JUMP_GREATER_THAN_SHIFT    (JUMP_GREATER_THAN_SHIFT),
 	.JUMP_EQUAL_SHIFT 			(JUMP_EQUAL_SHIFT),
 	.JUMP_LESS_THAN_SHIFT 		(JUMP_LESS_THAN_SHIFT),

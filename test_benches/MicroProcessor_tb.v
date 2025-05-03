@@ -17,7 +17,6 @@ Simulate a jump
 module MicroProcessor_tb;
 
  // parameters
-localparam INSTRUCTION_WIDTH = 16;
 localparam WORD_SIZE         = 16;
 localparam ADDRESS_SIZE      = 5;
 //inputs
@@ -25,7 +24,7 @@ reg clock;
 reg reset;
 
 //ram and rom interfaz
-reg  [INSTRUCTION_WIDTH-1:0] instruction;
+reg  [WORD_SIZE-1:0] instruction;
 reg  [WORD_SIZE-1:0]         read_data_RAM;
 
 // Outputs
@@ -38,7 +37,6 @@ wire                    pc_held;
 // Instantiate the CPU
 MicroProcessor 
 #(
-    .INSTRUCTION_WIDTH(INSTRUCTION_WIDTH),
     .WORD_SIZE(WORD_SIZE),
     .ADDRESS_SIZE(ADDRESS_SIZE)
 ) 
@@ -73,7 +71,7 @@ begin
     #10 
     reset = 1'b0;
     
-    // Test 1: A-instruction (load A = 5)
+    //Test 1: A-instruction (load A = 5)
     instruction = 16'b0000000000000101; // @5
     #10;
     

@@ -19,11 +19,10 @@ Verifies:
 module CUdecoder_tb;
 
 // parameters
-localparam INSTRUCTION_WIDTH    = 16;
 localparam WORD_SIZE            = 16;
 
 // inputs
-reg [INSTRUCTION_WIDTH-1:0] instruction;
+reg [WORD_SIZE-1:0] instruction;
 reg [WORD_SIZE-1:0]         computed_output_ALU;
 reg [WORD_SIZE-1:0]         read_data_RAM;
 reg [WORD_SIZE-1:0]         A_register;
@@ -37,7 +36,6 @@ wire [WORD_SIZE-1:0] out_to_ALU;
 
 // Instantiate DUT
 CUdecoder #(
-    .INSTRUCTION_WIDTH(INSTRUCTION_WIDTH),
     .WORD_SIZE(WORD_SIZE)
 ) CUdecoder_dut (
     .instruction(instruction),

@@ -19,13 +19,13 @@ Tests:
 module CUjump_tb;
 
 // parameters
-localparam INSTRUCTION_WIDTH        = 16;
+localparam WORD_SIZE        = 16;
 localparam JUMP_GREATER_THAN_SHIFT  = 0;
 localparam JUMP_EQUAL_SHIFT         = 1;
 localparam JUMP_LESS_THAN_SHIFT     = 2;
 localparam INSTR_TYPE_SHIFT         = 15;
 // inputs
-reg [INSTRUCTION_WIDTH-1:0] 	instruction;
+reg [WORD_SIZE-1:0] 	instruction;
 reg 						    zero_flag;
 reg 							negative_flag;
 
@@ -34,7 +34,7 @@ wire load_enable_PC;
 
 CUjump 
 #(
-.INSTRUCTION_WIDTH          (INSTRUCTION_WIDTH),
+.WORD_SIZE                  (WORD_SIZE),
 .JUMP_GREATER_THAN_SHIFT    (JUMP_GREATER_THAN_SHIFT),
 .JUMP_EQUAL_SHIFT 			(JUMP_EQUAL_SHIFT),
 .JUMP_LESS_THAN_SHIFT 		(JUMP_LESS_THAN_SHIFT),

@@ -29,7 +29,6 @@ Outputs:
 
 module CUdecoder
 #(
-    parameter INSTRUCTION_WIDTH = 16,
     parameter WORD_SIZE         = 16,
     
     // Instruction bit shift parameters
@@ -40,7 +39,7 @@ module CUdecoder
     parameter A_BIT_SHIFT       = 12 
 )
 (
-    input  [INSTRUCTION_WIDTH-1:0]  instruction,
+    input  [WORD_SIZE-1:0]  instruction,
     input  [WORD_SIZE-1:0]          computed_output_ALU,
     input  [WORD_SIZE-1:0]          read_data_RAM,
     input  [WORD_SIZE-1:0]          A_register,
