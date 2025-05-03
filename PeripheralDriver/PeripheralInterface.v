@@ -1,7 +1,7 @@
 /*
  Peripheral Interface
  ----------------------------
- By: Islam Mohamed
+ By: Islam Mohamed, Ryan Jamal
  Date: 02.05.2025
  
  Description
@@ -19,12 +19,15 @@
  write_data: data to write to register (if write_enable bit set)
  address: register to access for read/write
  read_data: data being returned from register
+ dac_value: value going to DAC hardware
+ timer_out: clock output from timer peripheral
 */
 
 module PeripheralInterface
 #(
    parameter   WORD_SIZE = 8,
-   parameter   ADDRESS_SIZE = 3
+   parameter   ADDRESS_SIZE = 4,
+   parameter   GPIO_SIZE = 4
 )
 (  
     // sequential parameters
@@ -35,7 +38,13 @@ module PeripheralInterface
     input [ADDRESS_SIZE-1:0]    address,
     input                       write_enable,
     input [WORD_SIZE-1:0]       write_data,
-    output reg [WORD_SIZE-1:0]  read_data
+    output reg [WORD_SIZE-1:0]  read_data,
+    
+    // PIN ASSIGNMENTS
+    input  [GPIO_SIZE-1:0]      gpio_write,
+    output [WORD_SIZE-1:0]      dac_value,
+    output                      timer_out
+    
 );
 
 // define register array 
@@ -59,22 +68,64 @@ begin
             memory_block[address] = write_data;
         end
         case (address)
-            (TIMER_BASE_ADDRESS+TIMER_TIMER_REG_OFFSET):  read_data = timer_value;
+            (DAC_BASE_ADDRESS+DAC_READ_REG_OFFSET):         read_data = dac_read;
+            (TIMER_BASE_ADDRESS+TIMER_TIMER_REG_OFFSET):    read_data = timer_value;
             default:                                        read_data = memory_block[address];
         endcase
         
     end
 end
 
+
+assign dac_value = dac_read;
+assign timer_out = timer_clock_out;
+
+
+/*---------- gpio -----------*/
+localparam GPIO_BASE_ADDRESS     = 0;
+localparam GPIO_WRITE_REG_OFFSET = 0;
+localparam GPIO_READ_REG_OFFSET  = GPIO_WRITE_REG_OFFSET + 1;
+localparam GPIO_REG_NUM          = GPIO_READ_REG_OFFSET; // last register
+
+wire [WORD_SIZE-1:0]    gpio_read;
+
+GPIOPeripheral
+#(
+    .GPIO_SIZE (GPIO_SIZE),
+)
+dac_peripheral
+(
+    .write_value (gpio_write)
+    .read_value  (gpio_read)
+);
+
+/*---------- dac -----------*/
+localparam DAC_BASE_ADDRESS     = (GPIO_BASE_ADDRESS + GPIO_REG_NUM) +1;
+localparam DAC_WRITE_REG_OFFSET = 0;
+localparam DAC_READ_REG_OFFSET  = DAC_WRITE_REG_OFFSET + 1;
+localparam DAC_REG_NUM          = DAC_READ_REG_OFFSET; // last register
+
+wire [WORD_SIZE-1:0]    dac_write  = memory_block[DAC_BASE_ADDRESS+DAC_WRITE_REG_OFFSET];
+wire [WORD_SIZE-1:0]    dac_read;
+
+DACPeripheral
+#(
+    .WORD_SIZE (WORD_SIZE)
+)
+dac_peripheral
+(
+    .write_value (dac_write),
+    .read_value  (dac_read)
+);
+
 /*---------- timer -----------*/
-localparam TIMER_BASE_ADDRESS       = 0;
+localparam TIMER_BASE_ADDRESS       = (DAC_BASE_ADDRESS + DAC_REG_NUM) +1; // start at next address
 localparam TIMER_CONTROL_REG_OFFSET = 0;
 localparam TIMER_DIVIDER_REG_OFFSET = TIMER_CONTROL_REG_OFFSET + 1;
 localparam TIMER_IMPULSE_REG_OFFSET = TIMER_DIVIDER_REG_OFFSET + 1;
 localparam TIMER_LOAD_REG_OFFSET    = TIMER_IMPULSE_REG_OFFSET + 1;
 localparam TIMER_TIMER_REG_OFFSET   = TIMER_LOAD_REG_OFFSET + 1;
 localparam TIMER_REG_NUM            = TIMER_TIMER_REG_OFFSET; // last register
-
 
 // timer_control register
 localparam TIMER_ENABLE_SIZE    = 1;
@@ -89,19 +140,19 @@ localparam TIMER_CONTROL_SIZE   = TIMER_ENABLE_SIZE + TIMER_RELOAD_SIZE + TIMER_
 
 // interface with peripheral
 // inputs
-wire                    timer_enable    = memory_block[TIMER_BASE_ADDRESS+TIMER_CONTROL_REG_OFFSET][TIMER_ENABLE_SHIFT];
-wire                    auto_reload     = memory_block[TIMER_BASE_ADDRESS+TIMER_CONTROL_REG_OFFSET][TIMER_RELOAD_SHIFT];
-wire                    mode_select     = memory_block[TIMER_BASE_ADDRESS+TIMER_CONTROL_REG_OFFSET][TIMER_MODE_SHIFT];
-wire                    source_select   = memory_block[TIMER_BASE_ADDRESS+TIMER_CONTROL_REG_OFFSET][TIMER_SOURCE_SHIFT];
-wire [WORD_SIZE-1:0]    divider_scalar  = memory_block[TIMER_BASE_ADDRESS+TIMER_DIVIDER_REG_OFFSET];
-wire [WORD_SIZE-1:0]    impulse_scalar  = memory_block[TIMER_BASE_ADDRESS+TIMER_IMPULSE_REG_OFFSET];
-wire [WORD_SIZE-1:0]    load_value      = memory_block[TIMER_BASE_ADDRESS+TIMER_LOAD_REG_OFFSET];
+wire                    timer_enable            = memory_block[TIMER_BASE_ADDRESS+TIMER_CONTROL_REG_OFFSET][TIMER_ENABLE_SHIFT];
+wire                    timer_auto_reload       = memory_block[TIMER_BASE_ADDRESS+TIMER_CONTROL_REG_OFFSET][TIMER_RELOAD_SHIFT];
+wire                    timer_mode_select       = memory_block[TIMER_BASE_ADDRESS+TIMER_CONTROL_REG_OFFSET][TIMER_MODE_SHIFT];
+wire                    timer_source_select     = memory_block[TIMER_BASE_ADDRESS+TIMER_CONTROL_REG_OFFSET][TIMER_SOURCE_SHIFT];
+wire [WORD_SIZE-1:0]    timer_divider_scalar    = memory_block[TIMER_BASE_ADDRESS+TIMER_DIVIDER_REG_OFFSET];
+wire [WORD_SIZE-1:0]    timer_impulse_scalar    = memory_block[TIMER_BASE_ADDRESS+TIMER_IMPULSE_REG_OFFSET];
+wire [WORD_SIZE-1:0]    timer_load_value        = memory_block[TIMER_BASE_ADDRESS+TIMER_LOAD_REG_OFFSET];
 
 // outputs
 wire [WORD_SIZE-1:0]    timer_value;
-wire                    zero_flag;
-wire                    clock_out;
-wire                    prescale_error;
+wire                    timer_zero_flag;
+wire                    timer_clock_out;
+wire                    timer_prescale_error;
 
 TimerPeripheral
 #(
@@ -115,18 +166,18 @@ timer_peripheral
 
     // register mapping
     .timer_enable   (timer_enable),
-    .auto_reload    (auto_reload),
-    .mode_select    (mode_select),
-    .source_select  (source_select),
-    .divider_scalar (divider_scalar),
-    .impulse_scalar (impulse_scalar),
-    .load_value     (load_value),
+    .auto_reload    (timer_auto_reload),
+    .mode_select    (timer_mode_select),
+    .source_select  (timer_source_select),
+    .divider_scalar (timer_divider_scalar),
+    .impulse_scalar (timer_impulse_scalar),
+    .load_value     (timer_load_value),
     .timer_value    (timer_value),
 
     // Output signals
-    .zero_flag      (zero_flag),
-    .clock_out      (clock_out),
-    .prescale_error (prescale_error)
+    .zero_flag      (timer_zero_flag),
+    .clock_out      (timer_clock_out),
+    .prescale_error (timer_prescale_error)
 );
 
 endmodule
