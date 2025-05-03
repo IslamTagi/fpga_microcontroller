@@ -1,5 +1,5 @@
 /*
- Digital-to-Analog COnverter Peripheral
+ Digital-to-Analog Converter Peripheral
  ---------------------------------------
  By: Ryan Jamal
  Date: 03.05.2025

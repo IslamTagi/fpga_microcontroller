@@ -19,12 +19,15 @@
  write_data: data to write to register (if write_enable bit set)
  address: register to access for read/write
  read_data: data being returned from register
+ dac_value: value going to DAC hardware
+ timer_out: clock output from timer peripheral
 */
 
 module PeripheralInterface
 #(
    parameter   WORD_SIZE = 8,
-   parameter   ADDRESS_SIZE = 3
+   parameter   ADDRESS_SIZE = 4,
+   parameter   GPIO_SIZE = 4
 )
 (  
     // sequential parameters
@@ -35,7 +38,13 @@ module PeripheralInterface
     input [ADDRESS_SIZE-1:0]    address,
     input                       write_enable,
     input [WORD_SIZE-1:0]       write_data,
-    output reg [WORD_SIZE-1:0]  read_data
+    output reg [WORD_SIZE-1:0]  read_data,
+    
+    // PIN ASSIGNMENTS
+    input  [GPIO_SIZE-1:0]      gpio_write,
+    output [WORD_SIZE-1:0]      dac_value,
+    output                      timer_out
+    
 );
 
 // define register array 
@@ -67,8 +76,31 @@ begin
     end
 end
 
+
+assign dac_value = dac_read;
+assign timer_out = timer_clock_out;
+
+
+/*---------- gpio -----------*/
+localparam GPIO_BASE_ADDRESS     = 0;
+localparam GPIO_WRITE_REG_OFFSET = 0;
+localparam GPIO_READ_REG_OFFSET  = GPIO_WRITE_REG_OFFSET + 1;
+localparam GPIO_REG_NUM          = GPIO_READ_REG_OFFSET; // last register
+
+wire [WORD_SIZE-1:0]    gpio_read;
+
+GPIOPeripheral
+#(
+    .GPIO_SIZE (GPIO_SIZE),
+)
+dac_peripheral
+(
+    .write_value (gpio_write)
+    .read_value  (gpio_read)
+);
+
 /*---------- dac -----------*/
-localparam DAC_BASE_ADDRESS     = 0;
+localparam DAC_BASE_ADDRESS     = (GPIO_BASE_ADDRESS + GPIO_REG_NUM) +1;
 localparam DAC_WRITE_REG_OFFSET = 0;
 localparam DAC_READ_REG_OFFSET  = DAC_WRITE_REG_OFFSET + 1;
 localparam DAC_REG_NUM          = DAC_READ_REG_OFFSET; // last register
