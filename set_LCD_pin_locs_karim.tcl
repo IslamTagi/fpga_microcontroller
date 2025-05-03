@@ -33,9 +33,15 @@ set_location_assignment PIN_AA16 -to clock
 set_location_assignment PIN_AE12 -to global_reset
 
 # Set pin location for image_state
-set_location_assignment PIN_AC12 -to image_input[0]
-set_location_assignment PIN_AB12 -to image_input[1]
-set_location_assignment PIN_AF9 -to image_input[2]
+set_location_assignment PIN_AE11 -to image_input[0]
+set_location_assignment PIN_AC9 -to image_input[1]
+
+# set pin location for double_digit_value 
+set_location_assignment PIN_AB12 -to double_digit_value[0]
+set_location_assignment PIN_AC12 -to double_digit_value[1]
+set_location_assignment PIN_AF9 -to double_digit_value[2]
+set_location_assignment PIN_AF10 -to double_digit_value[3]
+set_location_assignment PIN_AD11 -to double_digit_value[4]
 
 # Commit assignments
 export_assignments
