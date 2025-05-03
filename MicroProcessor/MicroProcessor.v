@@ -24,10 +24,8 @@ Outputs:
 
 module MicroProcessor
 #(
-    parameter INSTRUCTION_WIDTH = 16,
-    
+  
     parameter WORD_SIZE         = 16,
-    
     parameter ADDRESS_SIZE      = 5,
     
     
@@ -96,7 +94,7 @@ module MicroProcessor
     assign write_data_RAM = computed_output_ALU;
 
     
-CUdecoder 
+ControlUnitDecoder 
 #(
     .WORD_SIZE          (WORD_SIZE),
 
@@ -106,7 +104,7 @@ CUdecoder
     .DEST_MEMORY_SHIFT  (DEST_MEMORY_SHIFT),  
     .A_BIT_SHIFT        (A_BIT_SHIFT)
 ) 
-CUdecoder_CPU
+ControlUnitDecoder_CPU
 (
     .instruction            (instruction),
     .computed_output_ALU    (computed_output_ALU),
@@ -137,14 +135,14 @@ Registers_CPU
 
 
 
-CUjump 
+ControlUnitJump
 #(
     .JUMP_GREATER_THAN_SHIFT    (JUMP_GREATER_THAN_SHIFT),
 	.JUMP_EQUAL_SHIFT 			(JUMP_EQUAL_SHIFT),
 	.JUMP_LESS_THAN_SHIFT 		(JUMP_LESS_THAN_SHIFT),
 	.JUMP_ENABLE_SHIFT          (INSTR_TYPE_SHIFT)		
 ) 
-CUjump_CPU 
+ControlUnitJump_CPU 
 (
     .instruction    (instruction),
     .zero_flag      (zero_flag),

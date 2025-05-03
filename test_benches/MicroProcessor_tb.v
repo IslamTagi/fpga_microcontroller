@@ -25,7 +25,7 @@ reg reset;
 
 //ram and rom interfaz
 reg  [WORD_SIZE-1:0] instruction;
-reg  [WORD_SIZE-1:0]         read_data_RAM;
+reg  [WORD_SIZE-1:0] read_data_RAM;
 
 // Outputs
 wire [WORD_SIZE-2:0]    address_RAM;
@@ -78,6 +78,18 @@ begin
     // Test 2: C-instruction → D = A + 1 (ALU does D = A + 1)
     // ALU control bits: zx=0, nx=0, zy=1, ny=0, f=1, no=0 → 011111 + control = 0xEC10
     instruction = 16'b1110110111001000; // comp: A+1; dest: D
+    #10;
+    
+    // D = A + 1 → comp = A+1, dest = D
+    instruction = 16'b1110110111001000;
+    #10;
+
+    // D;JGT → jump if D > 0
+    instruction = 16'b1110001100000001;
+    #10;
+
+    // M = D → write D to RAM[A]
+    instruction = 16'b1110001100001000;
     #10;
 		
 	$display("%t ns\tCUjump Simulation Finished", $time);

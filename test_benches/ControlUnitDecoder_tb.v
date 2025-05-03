@@ -1,5 +1,5 @@
 /*
-CUdecoder Testbench
+ControlUnitDecoder Testbench
 ----------------------------
 By: Sergio Lopez Rubio
 Date: 27.04.2025
@@ -16,7 +16,7 @@ Verifies:
 
 `timescale 1 ns / 100 ps
 
-module CUdecoder_tb;
+module ControlUnitDecoder_tb;
 
 // parameters
 localparam WORD_SIZE            = 16;
@@ -35,9 +35,11 @@ wire [WORD_SIZE-1:0] inA;
 wire [WORD_SIZE-1:0] out_to_ALU;
 
 // Instantiate DUT
-CUdecoder #(
+ControlUnitDecoder 
+#(
     .WORD_SIZE(WORD_SIZE)
-) CUdecoder_dut (
+) ControlUnitDecoder_dut 
+(
     .instruction(instruction),
     .computed_output_ALU(computed_output_ALU),
     .read_data_RAM(read_data_RAM),

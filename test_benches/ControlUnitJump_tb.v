@@ -16,7 +16,7 @@ Tests:
 
 `timescale 1 ns/100 ps
 
-module CUjump_tb;
+module ControlUnitJump_tb;
 
 // parameters
 localparam WORD_SIZE        = 16;
@@ -32,7 +32,7 @@ reg 							negative_flag;
 // outputs
 wire load_enable_PC;
 
-CUjump 
+ControlUnitJump 
 #(
 .WORD_SIZE                  (WORD_SIZE),
 .JUMP_GREATER_THAN_SHIFT    (JUMP_GREATER_THAN_SHIFT),
@@ -40,7 +40,7 @@ CUjump
 .JUMP_LESS_THAN_SHIFT 		(JUMP_LESS_THAN_SHIFT),
 .JUMP_ENABLE_SHIFT          (INSTR_TYPE_SHIFT)	
 ) 
-CUjump_dut 
+ControlUnitJump_dut 
 (
  .instruction		(instruction),
  .zero_flag			(zero_flag),

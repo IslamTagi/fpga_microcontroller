@@ -13,7 +13,7 @@
 
 */
 
-module CUjump
+module ControlUnitJump
 #(
 	parameter WORD_SIZE 	    = 16,
 	parameter JUMP_GREATER_THAN_SHIFT 	= 0,

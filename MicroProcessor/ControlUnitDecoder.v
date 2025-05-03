@@ -1,5 +1,5 @@
 /*
-CUdecoder
+ControlUnitDecoder
 ----------------------------
 By: Sergio Lopez Rubio
 Date: 18.04.2025
@@ -27,7 +27,7 @@ Outputs:
  - out_to_ALU       : Input to ALU from MUX B (either A or inM)
 */
 
-module CUdecoder
+module ControlUnitDecoder
 #(
     parameter WORD_SIZE         = 16,
     
