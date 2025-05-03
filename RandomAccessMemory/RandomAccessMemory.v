@@ -59,7 +59,11 @@ module RandomAccessMemory
     parameter   WORD_SIZE                     = 8,
     parameter   INTERNAL_STATE_ADDRESS_SIZE   = 3,
     parameter   GENERAL_MEMORY_ADDRESS_SIZE   = 3,
-    parameter   PERIPHERALS_ADDRESS_SIZE      = 3
+    
+    // peripheral parameters
+    parameter   PERIPHERALS_ADDRESS_SIZE      = 4,
+    parameter   GPIO_SIZE                     = 4,
+    parameter   SCREEN_DATA_SIZE              = 16
 ) 
 (
     // sequential parameters
@@ -71,7 +75,22 @@ module RandomAccessMemory
     input                               write_enable,
     input [WORD_SIZE-1:0]               write_data,
     output reg [WORD_SIZE-1:0]          read_data,
-    output                              overflow_flag
+    output                              overflow_flag,
+
+    // PIN ASSIGNMENTS
+    input  [GPIO_SIZE-1:0]      gpio_write,
+    output [WORD_SIZE-1:0]      dac_value,
+    output                      timer_out,
+
+    // PIN ASSIGNMENTS - SCREEN
+    output                          lt24_wr_n,
+    output                          lt24_rd_n,
+    output                          lt24_cs_n,
+    output                          lt24_rs,
+    output                          lt24_reset_n,
+    output [SCREEN_DATA_SIZE-1:0]   lt24_data,
+    output                          lt24_lcd_on
+
 );
 
 //  local parameters: sizes of each memory partition
@@ -126,19 +145,38 @@ GeneralMemory
 
 
 //  instantiation of peripheral memory
-MemoryInterface
+PeripheralInterface
 #(
     .WORD_SIZE      (WORD_SIZE),
-    .ADDRESS_SIZE   (PERIPHERALS_ADDRESS_SIZE)
-) 
-PeripheralMemory
+    .ADDRESS_SIZE   (PERIPHERALS_ADDRESS_SIZE),
+    .GPIO_SIZE      (GPIO_SIZE),
+    .SCREEN_DATA_SIZE(SCREEN_DATA_SIZE)
+)
 (
-    .clock          (clock),
-    .reset          (reset),
+    // sequential parameters
+    .clock  (clock),
+    .reset  (reset),
+    
+    // memory mappings
     .address        (routed_address[PERIPHERALS_ADDRESS_SIZE-1:0]),
     .write_enable   (write_peripheral),
     .write_data     (write_data),
-    .read_data      (read_outputs[2])
+    .read_data      (read_outputs[2]),
+    
+    // PIN ASSIGNMENTS
+    .gpio_write (gpio_write),
+    .dac_value  (dac_value),
+    .timer_out  (timer_out),
+
+    // PIN ASSIGNMENTS - SCREEN
+    .lt24_wr_n      (lt24_wr_n),
+    .lt24_rd_n      (lt24_rd_n),
+    .lt24_cs_n      (lt24_cs_n),
+    .lt24_rs        (lt24_rs),
+    .lt24_reset_n   (lt24_reset_n),
+    .lt24_data      (lt24_data),
+    .lt24_lcd_on    (lt24_lcd_on)
+
 );
 
 integer i;
