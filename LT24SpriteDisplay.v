@@ -99,14 +99,14 @@ reg [`CLOG2(LCD_WIDTH)-1:0] image_width;
 reg [`CLOG2(LCD_HEIGHT)-1:0] image_height;
 
 // localparams containing image width and height
-localparam MICROCONTROLLER_SPRITE_WIDTH = 141; // microcontroller image
-localparam MICROCONTROLLER_SPRITE_HEIGHT = 230;
+localparam MICROCONTROLLER_SPRITE_WIDTH = 106; // microcontroller image
+localparam MICROCONTROLLER_SPRITE_HEIGHT = 134;
 localparam PIN_SPRITE_WIDTH = 28; // gpio off/on image
 localparam PIN_SPRITE_HEIGHT = 28; // gpio off/on image
 localparam DIGIT_WIDTH  = 12;
 localparam DIGIT_HEIGHT = 18;
 localparam DIGIT_COUNT  = 11;
-localparam PWM_DAC_BACKGROUND_SPRITE_WIDTH = 48; // same values for PWM & DAC
+localparam PWM_DAC_BACKGROUND_SPRITE_WIDTH = 52; // same values for PWM & DAC
 localparam PWM_DAC_BACKGROUND_SPRITE_HEIGHT = 26;
 
 localparam WHITE        = 16'hFFFF;
@@ -246,7 +246,7 @@ begin
             end
         endcase
         // image is displayed on lcd screen if it fits within required position range
-        if ((x_address > X_BEGIN && x_address < x_end) && (y_address > Y_BEGIN && y_address < y_end))
+        if ((x_address >= X_BEGIN && x_address < x_end) && (y_address > Y_BEGIN && y_address < y_end))
         begin
             // write the display image value to pixel data
             pixel_data <= display_image;
