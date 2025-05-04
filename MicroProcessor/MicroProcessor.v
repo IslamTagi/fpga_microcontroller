@@ -25,8 +25,9 @@ Outputs:
 module MicroProcessor
 #(
   
-    localparam WORD_SIZE         = 16,
-    localparam ADDRESS_SIZE      = 5
+    parameter WORD_SIZE         = 16,
+    parameter ROM_ADDRESS_SIZE  = 5,
+    parameter RAM_ADDRESS_SIZE   = 5
 )
 (
     input clock,
@@ -37,10 +38,10 @@ module MicroProcessor
     input [WORD_SIZE-1:0]           read_data_RAM,
    
     
-    output [WORD_SIZE-2:0]          address_RAM,
+    output [RAM_ADDRESS_SIZE-1:0]   address_RAM,
     output                          write_enable_RAM,
     output [WORD_SIZE-1:0]          write_data_RAM,
-    output [ADDRESS_SIZE-1:0]       address_ROM,
+    output [ROM_ADDRESS_SIZE-1:0]   address_ROM,
     output                          pc_held
 );
 
@@ -87,7 +88,7 @@ module MicroProcessor
     wire [WORD_SIZE-1:0] computed_output_ALU;
     
     assign increment_enable = 1'b1;
-    assign address_RAM = A_register[ADDRESS_SIZE-1:0];
+    assign address_RAM = A_register[RAM_ADDRESS_SIZE-1:0];
     assign write_data_RAM = computed_output_ALU;
 
     
@@ -149,7 +150,7 @@ ControlUnitJump_CPU
 
 ProgramCounter 
 #(
-   .ADDRESS_SIZE  (ADDRESS_SIZE)
+   .ADDRESS_SIZE  (ROM_ADDRESS_SIZE)
 )
 ProgramCounter_CPU
 (
@@ -157,7 +158,7 @@ ProgramCounter_CPU
    .reset         	    (reset),
    .increment_enable    (increment_enable),
    .load_enable_PC      (load_enable_PC),
-   .load_value    	    (A_register[ADDRESS_SIZE-1:0]), //only the lower bits if the Areg value is an A instruction
+   .load_value    	    (A_register[ROM_ADDRESS_SIZE-1:0]), //only the lower bits if the Areg value is an A instruction
    .address       	    (address_ROM),
    .pc_held             (pc_held)
 );

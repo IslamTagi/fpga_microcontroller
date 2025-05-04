@@ -1,7 +1,7 @@
 /*
-Hack Computer
+MicroController
 -----------------
-By: Ryan Jamal
+By: Sergio Lopez Rubio
 Date: 04.05.2025
 
 Description
@@ -47,7 +47,7 @@ TODO: Add all parameters here
  
 `define RAM_TOTAL_SIZE (`CLOG2(2**INTERNAL_STATE_ADDRESS_SIZE + 2**GENERAL_MEMORY_ADDRESS_SIZE + 2**PERIPHERALS_ADDRESS_SIZE))
 
-module HackComputer
+module MicroController
 #(
     // memory sizes
     parameter WORD_SIZE = 16,
@@ -61,11 +61,11 @@ module HackComputer
     parameter SCREEN_DATA_SIZE = 16
 )
 (
-    reg clock,
-    reg reset,
+    input clock,
+    input reset,
 
     // PIN ASSIGNMENTS
-    reg  [GPIO_SIZE-1:0]        gpio_write,
+    input  [GPIO_SIZE-1:0]      gpio_write,
     output [WORD_SIZE-1:0]      dac_value,
     output                      timer_out,
 
@@ -80,6 +80,22 @@ module HackComputer
 );
 
 
+// ========== RAM ==========
+wire    [`RAM_TOTAL_SIZE-1:0] address_RAM;
+wire                                    overflow_flag;
+wire    [WORD_SIZE-1:0]                 read_data_RAM;
+wire                                    write_enable_RAM;
+wire    [WORD_SIZE-1:0]                 write_data_RAM;
+
+// ======= CPU ==========
+wire    [WORD_SIZE-1:0]                 instruction;
+//wire    [WORD_SIZE-1:0]                 read_data_RAM;
+//wire    [WORD_SIZE-1:0]                 write_data_RAM;
+//wire                                    write_enable_RAM;
+wire    [ROM_ADDRESS_SIZE-1:0]          address_ROM;
+wire                                    pc_held;
+
+
 ReadOnlyMemory
 #(
     .WORD_SIZE(WORD_SIZE),
@@ -87,8 +103,8 @@ ReadOnlyMemory
 )
 ROM
 (
-    .clock          (clock)
-    .address        (addres_ROM),
+    .clock          (clock),
+    .address        (address_ROM),
     .read_data      (instruction)
 );
 
@@ -105,10 +121,10 @@ RAM
     .reset(reset),
     
     // general interface
-    .address(ram_address),
-    .write_enable(write_enable),
-    .write_data(write_data),
-    .read_data(read_data),
+    .address(address_RAM),
+    .write_enable(write_enable_RAM),
+    .write_data(write_data_RAM),
+    .read_data(read_data_RAM),
     .overflow_flag(overflow_flag),
     
     //peripheral pins
@@ -129,7 +145,8 @@ RAM
 MicroProcessor
 #(
     .WORD_SIZE(WORD_SIZE),
-    .ROM_ADDRESS_SIZE(ROM_ADDRESS_SIZE)
+    .ROM_ADDRESS_SIZE(ROM_ADDRESS_SIZE),
+    .RAM_ADDRESS_SIZE(`RAM_TOTAL_SIZE) 
 )
 CPU
 (
@@ -138,7 +155,7 @@ CPU
 
     // input from RAM & ROM
     .instruction(instruction),
-    .read_data_RAM(read_data),
+    .read_data_RAM(read_data_RAM),
 
     // outputs
     .address_RAM(address_RAM),
@@ -147,26 +164,5 @@ CPU
     .address_ROM(address_ROM),
     .pc_held(pc_held)
 );
-
-
-// ========== RAM ==========
-reg     [(`RAM_TOTAL_SIZE)-1:0]     ram_address;
-reg                                     write_enable;
-reg     [WORD_SIZE-1:0]                 write_data;
-wire    [WORD_SIZE-1:0]                 read_data;
-wire                                    overflow_flag;
-
-
-// ======= CPU ==========
-wire    [WORD_SIZE-1:0]                 instruction;
-wire    [WORD_SIZE-1:0]                 read_data_RAM;
- 
-wire    [WORD_SIZE-2:0]                 address_RAM;
-wire                                    write_enable_RAM;
-wire    [WORD_SIZE-1:0]                 write_data_RAM;
-wire    [ROM_ADDRESS_SIZE-1:0]          address_ROM;
-wire                                    pc_held;
-
-
 
 endmodule
