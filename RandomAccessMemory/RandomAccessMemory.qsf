@@ -69,10 +69,11 @@ set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_RO
 set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
 set_global_assignment -name EDA_TEST_BENCH_FILE ../test_benches/RandomAccessMemory_tb.v -section_id RandomAccessMemory_tb
 set_global_assignment -name EDA_TEST_BENCH_FILE ../test_benches/MemoryInterface_tb.v -section_id MemoryInterface_tb
-set_global_assignment -name VERILOG_FILE ../LT24Top.v
-set_global_assignment -name VERILOG_FILE ../LT24SpriteDisplay.v
-set_global_assignment -name VERILOG_FILE ../LT24Display.v
-set_global_assignment -name VERILOG_FILE ../CounterNBit.v
+set_global_assignment -name VERILOG_FILE ../LCDScreen/LT24Top.v
+set_global_assignment -name VERILOG_FILE ../LCDScreen/LT24SpriteDisplay.v
+set_global_assignment -name VERILOG_FILE ../LCDScreen/LT24Display.v
+set_global_assignment -name VERILOG_FILE ../LCDScreen/CounterNBit.v
+set_global_assignment -name VERILOG_FILE ReadOnlyMemory.v
 set_global_assignment -name VERILOG_FILE ../PeripheralDriver/TimerPeripheral.v
 set_global_assignment -name VERILOG_FILE ../PeripheralDriver/TimerController.v
 set_global_assignment -name VERILOG_FILE ../PeripheralDriver/TimerClock.v

@@ -9,9 +9,9 @@ Description:
 Testbench for Registers module.
 Tests:
 - Resetting A and D
-- Loading A with inA
+- Loading A with in_a
 - Loading D with ALUout
-- Ensuring hold when loadA/loadD are 0
+- Ensuring hold when load_a/load_d are 0
 */
 
 `timescale 1 ns / 100 ps
@@ -24,13 +24,13 @@ localparam WORD_SIZE = 16;
 // Inputs
 reg                         clock;
 reg                         reset;
-reg [WORD_SIZE-1:0]         inA;
-reg                         loadA;
-reg [WORD_SIZE-1:0]         computed_output_ALU;
-reg                         loadD;
+reg [WORD_SIZE-1:0]         in_a;
+reg                         load_a;
+reg [WORD_SIZE-1:0]         alu_output;
+reg                         load_d;
 
 // Outputs
-wire [WORD_SIZE-1:0] A_register;
+wire [WORD_SIZE-1:0] a_register;
 wire [WORD_SIZE-1:0] D_register;
 
 // Instantiate DUT
@@ -39,11 +39,11 @@ Registers #(
 ) Registers_dut (
     .clock(clock),
     .reset(reset),
-    .inA(inA),
-    .loadA(loadA),
-    .A_register(A_register),
-    .computed_output_ALU(computed_output_ALU),
-    .loadD(loadD),
+    .in_a(in_a),
+    .load_a(load_a),
+    .a_register(a_register),
+    .alu_output(alu_output),
+    .load_d(load_d),
     .D_register(D_register)
 );
 
@@ -52,21 +52,21 @@ always #5 clock = ~clock;
 
 initial begin
     $display("%t ns\tRegisters Testbench Started", $time);
-    $monitor("%t ns | clock=%b | reset=%b | loadA=%b | loadD=%b | inA=%d | computed_output_ALU=%d | A=%d | D=%d",
-        $time, clock, reset, loadA, loadD, inA, computed_output_ALU, A_register, D_register);
+    $monitor("%t ns | clock=%b | reset=%b | load_a=%b | load_d=%b | in_a=%d | alu_output=%d | A=%d | D=%d",
+        $time, clock, reset, load_a, load_d, in_a, alu_output, a_register, D_register);
 
     // Init
     clock = 1'b0;
     reset = 1'b1;
-    loadA = 1'b0;
-    loadD = 1'b0;
-    inA =   1'b0;
-    computed_output_ALU = 1'b0;
+    load_a = 1'b0;
+    load_d = 1'b0;
+    in_a =   1'b0;
+    alu_output = 1'b0;
     #10;
 
     // TEST 1 - Reset
     #10;
-    if (A_register == 1'b0 && D_register == 1'b0)
+    if (a_register == 1'b0 && D_register == 1'b0)
     begin
         $display("TEST 1: RESET SUCCESS");
     end
@@ -77,10 +77,10 @@ initial begin
     reset = 1'b0;
     
     // TEST 2 - Load A
-    inA = 16'hF00D;
-    loadA = 1'b1;
+    in_a = 16'hF00D;
+    load_a = 1'b1;
     #10;
-    if (A_register == 16'hF00D)
+    if (a_register == 16'hF00D)
     begin
         $display("TEST 2: LOAD A SUCCESS");
     end
@@ -88,13 +88,13 @@ initial begin
     begin
         $display("TEST 2: LOAD A FAIL");
     end
-    loadA = 1'b0;
+    load_a = 1'b0;
     
     // TEST 3 - Load D
-    computed_output_ALU = 16'hFE05;
-    loadD = 1'b1;
+    alu_output = 16'hFE05;
+    load_d = 1'b1;
     #10;
-    loadD = 1'b0;
+    load_d = 1'b0;
     if (D_register == 16'hFE05) 
     begin
         $display("TEST 3: LOAD D SUCCESS");
@@ -105,10 +105,10 @@ initial begin
     end
         
     // TEST 4 - Hold A and D
-    inA = 16'hAAAA;
-    computed_output_ALU = 16'hBBBB;
+    in_a = 16'hAAAA;
+    alu_output = 16'hBBBB;
     #10;
-    if (A_register == 16'h1234 && D_register == 16'h00FF) 
+    if (a_register == 16'h1234 && D_register == 16'h00FF) 
     begin
         $display("TEST 4: HOLD VALUES SUCCESS");
     end
@@ -120,7 +120,7 @@ initial begin
     // TEST 5 - Reset AGAIN
     reset = 1'b1;
     #10;
-    if (A_register == 1'b0 && D_register == 1'b0)
+    if (a_register == 1'b0 && D_register == 1'b0)
     begin
         $display("TEST 5: RESET SUCCESS");
     end

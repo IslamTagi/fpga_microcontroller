@@ -56,12 +56,10 @@ real HALF_CLOCK_PERIOD  = (1e9 / $itor(CLOCK_FREQ)) / 2.0;
 
 //  Parameters, inputs and outputs for the dut
 localparam   WORD_SIZE                     = 16;
-localparam   INTERNAL_STATE_ADDRESS_SIZE   = 5;
 localparam   GENERAL_MEMORY_ADDRESS_SIZE   = 4;
 localparam   PERIPHERALS_ADDRESS_SIZE      = 3;
-localparam   MAX_ADDRESS        =  2**INTERNAL_STATE_ADDRESS_SIZE +
-                                   2**GENERAL_MEMORY_ADDRESS_SIZE +
-                                   2**PERIPHERALS_ADDRESS_SIZE - 1;
+localparam   MAX_ADDRESS        =   2**GENERAL_MEMORY_ADDRESS_SIZE +
+                                    2**PERIPHERALS_ADDRESS_SIZE - 1;
 localparam   TOTAL_ADDRESS_SIZE = `CLOG2(MAX_ADDRESS);
 
 reg                             clock;
@@ -76,7 +74,6 @@ wire                            overflow_flag;
 RandomAccessMemory
 #(
     .WORD_SIZE                      (WORD_SIZE),
-    .INTERNAL_STATE_ADDRESS_SIZE    (INTERNAL_STATE_ADDRESS_SIZE),
     .GENERAL_MEMORY_ADDRESS_SIZE    (GENERAL_MEMORY_ADDRESS_SIZE),
     .PERIPHERALS_ADDRESS_SIZE       (PERIPHERALS_ADDRESS_SIZE)
 ) 

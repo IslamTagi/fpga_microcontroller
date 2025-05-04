@@ -30,7 +30,7 @@ reg 						    zero_flag;
 reg 							negative_flag;
 
 // outputs
-wire load_enable_PC;
+wire load_pc;
 
 ControlUnitJump 
 #(
@@ -45,14 +45,14 @@ ControlUnitJump_dut
  .instruction		(instruction),
  .zero_flag			(zero_flag),
  .negative_flag	    (negative_flag),
- .load_enable_PC	(load_enable_PC)
+ .load_pc	(load_pc)
 );
 
 initial
 begin
 	$display("%d ns\tControl Unit Simulation Started",$time);  
 	$monitor("%d ns, instruction = %b, zero_flag = %b, neg_flag = %b, load_enable %b",
-	$time, instruction, zero_flag, negative_flag, load_enable_PC);
+	$time, instruction, zero_flag, negative_flag, load_pc);
 	
 	//initial values
 	instruction 	= 16'b0;
@@ -69,7 +69,7 @@ begin
 	
 	#10;
 	
-	if (load_enable_PC)
+	if (load_pc)
 	begin
 		$display("TEST 1: JLT + NEGATIVE = SUCCESS");
 	end
@@ -87,7 +87,7 @@ begin
 	
 	#10;
 	
-	if (load_enable_PC)
+	if (load_pc)
 	begin
 		$display("TEST 2: JEQ + ZERO = PASS");
 	end
@@ -103,7 +103,7 @@ begin
 		zero_flag = 0;
 		negative_flag = 0;
 		#10;
-		if (load_enable_PC)
+		if (load_pc)
 			$display("TEST 3: JGT + POSITIVE = PASS");
 		else
 			$display("TEST 3: JGT + POSITIVE = FAIL");
@@ -115,7 +115,7 @@ begin
 		zero_flag = 0;
 		negative_flag = 0;
 		#10;
-		if (!load_enable_PC)
+		if (!load_pc)
 		begin
 			$display("TEST 4: JEQ but NOT ZERO = PASS");
 		end
@@ -131,7 +131,7 @@ begin
 		zero_flag = 0;
 		negative_flag = 0;
 		#10;
-		if (!load_enable_PC)
+		if (!load_pc)
 		begin
 			$display("TEST 5: JUMP DISABLED = PASS");
 		end
