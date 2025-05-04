@@ -28,17 +28,16 @@ reg  [WORD_SIZE-1:0] instruction;
 reg  [WORD_SIZE-1:0] read_data_RAM;
 
 // Outputs
-wire [WORD_SIZE-2:0]    address_RAM;
-wire                    write_enable_RAM;
-wire [WORD_SIZE-1:0]    write_data_RAM;
-wire [ADDRESS_SIZE-1:0] address_ROM;
+wire [WORD_SIZE-2:0]    address_ram;
+wire                    load_ram;
+wire [WORD_SIZE-1:0]    write_data_ram;
+wire [ADDRESS_SIZE-1:0] address_rom;
 wire                    pc_held;
 
 // Instantiate the CPU
 MicroProcessor 
 #(
-    .WORD_SIZE(WORD_SIZE),
-    .ADDRESS_SIZE(ADDRESS_SIZE)
+    .WORD_SIZE(WORD_SIZE)
 ) 
 MicroProcessor_dut 
 (
@@ -46,10 +45,10 @@ MicroProcessor_dut
     .reset(reset),
     .instruction(instruction),
     .read_data_RAM(read_data_RAM),
-    .address_RAM(address_RAM),
-    .write_enable_RAM(write_enable_RAM),
-    .write_data_RAM(write_data_RAM),
-    .address_ROM(address_ROM),
+    .address_ram(address_ram),
+    .load_ram(load_ram),
+    .write_data_ram(write_data_ram),
+    .address_rom(address_rom),
     .pc_held(pc_held)
 );
 
@@ -60,13 +59,12 @@ initial
 begin
     $display("MicroProcessor Sim Started");
     $monitor("%t | PC: %d | Inst: %b | A-RAM Addr: %d | writeM: %b | writeData: %d", 
-              $time, address_ROM, instruction, address_RAM, write_enable_RAM, write_data_RAM);
+              $time, address_rom, instruction, address_ram, load_ram, write_data_ram);
     //initial inputs          
     clock = 1'b0;
     reset = 1'b1;
     instruction = 1'b0;
     read_data_RAM = 1'b0;
-    
 
     #10 
     reset = 1'b0;

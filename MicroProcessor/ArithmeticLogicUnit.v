@@ -69,7 +69,7 @@ begin
     zeroed_outputs[X_INDEX] = x & {WORD_SIZE{~zero_input[X_INDEX]}};
     zeroed_outputs[Y_INDEX] = y & {WORD_SIZE{~zero_input[Y_INDEX]}};
     
-    // process negate_input --> 2's compliment negation
+    // process negate_input --> bitwise negation
     negated_outputs[X_INDEX] = negate_input[X_INDEX] ? ~zeroed_outputs[X_INDEX] : zeroed_outputs[X_INDEX];
     negated_outputs[Y_INDEX] = negate_input[Y_INDEX] ? ~zeroed_outputs[Y_INDEX] : zeroed_outputs[Y_INDEX];
     

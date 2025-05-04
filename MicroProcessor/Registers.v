@@ -24,25 +24,25 @@ module Registers
    input                            reset,
 
    // A-register 
-   input signed[WORD_SIZE-1:0]      inA,
-   input                            loadA,
+   input signed[WORD_SIZE-1:0]      in_a,
+   input                            load_a,
     
-   output reg [WORD_SIZE-1:0]       A_register,
+   output reg [WORD_SIZE-1:0]       a_register,
 
    // D-register
-   input signed [WORD_SIZE-1:0]     computed_output_ALU,
-   input                            loadD,
+   input signed [WORD_SIZE-1:0]     in_d,
+   input                            load_d,
     
-    output reg [WORD_SIZE-1:0]      D_register
+    output reg [WORD_SIZE-1:0]      d_register
 );
 
-always @(posedge clock) 
+always @(*) 
 begin
     // A-register 
-    A_register <= reset ? 0 : (loadA ? inA : A_register);
+    a_register <= reset ? 0 : (load_a ? in_a : a_register);
     
     // D-register 
-    D_register  <= reset ? 0 : (loadD ? computed_output_ALU : D_register);
+    d_register  <= reset ? 0 : (load_d ? in_d : d_register);
 end
 
 endmodule

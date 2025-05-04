@@ -11,7 +11,7 @@ Verifies:
 - A-instruction behavior (bit 15 = 0)
 - C-instruction behavior (bit 15 = 1)
 - Load A, Load D, Write M
-- MUX operation for inA and out_to_ALU
+- MUX operation for in_a and alu_y
 */
 
 `timescale 1 ns / 100 ps
@@ -23,16 +23,16 @@ localparam WORD_SIZE            = 16;
 
 // inputs
 reg [WORD_SIZE-1:0] instruction;
-reg [WORD_SIZE-1:0]         computed_output_ALU;
+reg [WORD_SIZE-1:0]         alu_output;
 reg [WORD_SIZE-1:0]         read_data_RAM;
-reg [WORD_SIZE-1:0]         A_register;
+reg [WORD_SIZE-1:0]         a_register;
 
 // Outputs
-wire write_enable_RAM;
-wire loadD;
-wire loadA;
-wire [WORD_SIZE-1:0] inA;
-wire [WORD_SIZE-1:0] out_to_ALU;
+wire load_ram;
+wire load_d;
+wire load_a;
+wire [WORD_SIZE-1:0] in_a;
+wire [WORD_SIZE-1:0] alu_y;
 
 // Instantiate DUT
 ControlUnitDecoder 
@@ -41,27 +41,27 @@ ControlUnitDecoder
 ) ControlUnitDecoder_dut 
 (
     .instruction(instruction),
-    .computed_output_ALU(computed_output_ALU),
+    .alu_output(alu_output),
     .read_data_RAM(read_data_RAM),
-    .A_register(A_register),
-    .write_enable_RAM(write_enable_RAM),
-    .loadD(loadD),
-    .loadA(loadA),
-    .inA(inA),
-    .out_to_ALU(out_to_ALU)
+    .a_register(a_register),
+    .load_ram(load_ram),
+    .load_d(load_d),
+    .load_a(load_a),
+    .in_a(in_a),
+    .alu_y(alu_y)
 );
 
 // Test sequence
 initial begin
     $display("%t ns\tCUdecoder Testbench Started", $time);
-    $monitor("%t ns | instr=%b | loadA=%b | loadD=%b | writeM=%b | inA=%h | out_to_ALU=%h",
-             $time, instruction, loadA, loadD, write_enable_RAM, inA, out_to_ALU);
+    $monitor("%t ns | instr=%b | load_a=%b | load_d=%b | writeM=%b | in_a=%h | alu_y=%h",
+             $time, instruction, load_a, load_d, load_ram, in_a, alu_y);
 
     // Initialize
     instruction = 16'b0;
-    computed_output_ALU = 16'hAAAA;
+    alu_output = 16'hAAAA;
     read_data_RAM = 16'hBBBB;
-    A_register = 16'hCCCC;
+    a_register = 16'hCCCC;
     #10;
 
 end
