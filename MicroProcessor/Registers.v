@@ -36,7 +36,7 @@ module Registers
     output reg [WORD_SIZE-1:0]      d_register
 );
 
-always @(*) 
+always @ (posedge clock) 
 begin
     // A-register 
     a_register <= reset ? 0 : (load_a ? in_a : a_register);

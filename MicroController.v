@@ -66,7 +66,7 @@ module MicroController
 
     // PIN ASSIGNMENTS
     input  [GPIO_SIZE-1:0]      gpio_write,
-    output [DAC_SIZE-1:0]      dac_value,
+    output [DAC_SIZE-1:0]       dac_value,
     output                      timer_out,
 
     // PIN ASSIGNMENTS - SCREEN
@@ -76,7 +76,9 @@ module MicroController
     output                          lt24_rs,
     output                          lt24_reset_n,
     output [SCREEN_DATA_SIZE-1:0]   lt24_data,
-    output                          lt24_lcd_on
+    output                          lt24_lcd_on,
+    
+    output [WORD_SIZE-1:0]          a_register
 );
 
 
@@ -128,7 +130,8 @@ cpu
     .load_ram           (load_ram),
     .write_data_ram     (write_data_ram),
     .address_rom        (address_rom),
-    .pc_held            (pc_held)
+    .pc_held            (pc_held),
+    .a_register         (a_register)
 );
 
 RandomAccessMemory

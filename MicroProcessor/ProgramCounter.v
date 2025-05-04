@@ -26,8 +26,8 @@ pc_held: flag showing if ROM is stalled at location due to PC error
 
 module ProgramCounter
 #(
-	parameter   ADDRESS_SIZE = 3
-	
+    parameter   ADDRESS_SIZE = 3
+    
 )
 (  
     // sequential parameters
@@ -38,35 +38,42 @@ module ProgramCounter
     input [ADDRESS_SIZE-1:0]        load_value,
     
     // memory mappings
-	 output reg [ADDRESS_SIZE-1:0]  address,
-	 output reg                     pc_held
+     output reg [ADDRESS_SIZE-1:0]  address,
+     output reg                     pc_held
 );
 
 
 always @ (posedge clock)
 begin
-	pc_held <= 1'b0;
-	
-	if (1'b1 == reset)
-	begin
-		address <= 0;
-	end
-	
-	else if (1'b1 == load_pc)
-	begin
-		address <= load_value;
-	end
-	
-	else if (1'b1 ==increment_enable)
-	begin
-		address <= address+1;
-	end
+    pc_held <= 1'b0;
+    
+    if (1'b1 == reset)
+    begin
+        address <= 0;
+    end
+    
+    else if (1'b1 == load_pc)
+    begin
+        address <= load_value;
+    end
+    
+    else if (1'b1 ==increment_enable)
+    begin
+        if({ADDRESS_SIZE{1'b1}} != address)
+        begin
+            address <= address+1;
+        end
+        else
+        begin
+            address <= address;
+        end
+    end
 
-	else
-	begin
-		address <= address;
-		pc_held <= 1'b1;
-	end
+    else
+    begin
+        address <= address;
+        pc_held <= 1'b1;
+    end
 end
 
 endmodule

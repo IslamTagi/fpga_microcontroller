@@ -39,12 +39,7 @@ integer i;
 
 initial
 begin
-    // $readmemh("programs/blinky.txt",memory_block);
-
-    memory_block[0] = { {(WORD_SIZE-16){1'b0}}, 16'h0080 };
-    memory_block[1] = { {(WORD_SIZE-16){1'b0}}, 16'hEC10 };
-    memory_block[2] = { {(WORD_SIZE-16){1'b0}}, 16'h000A };
-    memory_block[3] = { {(WORD_SIZE-16){1'b0}}, 16'hE308 };
+    $readmemh("programs/blinky.txt",memory_block);
 end
 
 always @ (posedge clock)
