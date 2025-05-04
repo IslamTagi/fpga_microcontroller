@@ -53,7 +53,7 @@ module MicroController
     parameter WORD_SIZE = 16,
     parameter GENERAL_MEMORY_ADDRESS_SIZE = 3,
     parameter PERIPHERALS_ADDRESS_SIZE = 4,
-    parameter ROM_ADDRESS_SIZE = 5,
+    parameter ROM_ADDRESS_SIZE = 2,
 
     // peripheral sizes
     parameter GPIO_SIZE = 4,
@@ -89,7 +89,7 @@ wire    [WORD_SIZE-1:0]             write_data_ram;
 
 // ======= CPU ==========
 wire    [WORD_SIZE-1:0]             instruction_word;
-//wire    [WORD_SIZE-1:0]                 read_data_RAM;
+//wire    [WORD_SIZE-1:0]                 read_data_ram;
 //wire    [WORD_SIZE-1:0]                 write_data_ram;
 //wire                                    load_ram;
 wire    [ROM_ADDRESS_SIZE-1:0]      address_rom;
@@ -98,8 +98,8 @@ wire                                pc_held;
 
 ReadOnlyMemory
 #(
-    .WORD_SIZE(WORD_SIZE),
-    .ADDRESS_SIZE(ROM_ADDRESS_SIZE)
+    .WORD_SIZE      (WORD_SIZE),
+    .ADDRESS_SIZE   (ROM_ADDRESS_SIZE)
 )
 rom
 (
@@ -108,13 +108,13 @@ rom
     .read_data      (instruction_word)
 );
 
-MicroProcessor
+ControlProcessingUnit
 #(
     .WORD_SIZE          (WORD_SIZE),
     .ROM_ADDRESS_SIZE   (ROM_ADDRESS_SIZE),
     .RAM_ADDRESS_SIZE   (`RAM_TOTAL_SIZE) 
 )
-microprocessor
+cpu
 (
     .clock              (clock),
     .reset              (reset),
@@ -146,7 +146,7 @@ ram
     .address        (address_ram),
     .write_enable   (load_ram),
     .write_data     (write_data_ram),
-    .read_data      (read_data_RAM),
+    .read_data      (read_data_ram),
     .overflow_flag  (overflow_flag),
     
     //peripheral pins
