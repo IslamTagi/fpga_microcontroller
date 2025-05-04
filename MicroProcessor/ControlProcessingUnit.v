@@ -1,5 +1,5 @@
 /*
-CPU MicroProcessor
+Control Processing Unit
 ----------------------------
 By: Sergio Lopez Rubio
 Date: 27.04.2025
@@ -12,7 +12,7 @@ Inputs:
 - clock         : System clock
 - reset         : System reset
 - instruction   : Current instruction from ROM
-- read_data_RAM : Data read from RAM
+- read_data_ram : Data read from RAM
 
 Outputs:
 --------
@@ -22,7 +22,7 @@ Outputs:
 - address_rom       : Address from the PC to ROM (next instruction address)
  - */
 
-module MicroProcessor
+module ControlProcessingUnit
 #(
   
     parameter WORD_SIZE         = 16,
@@ -42,7 +42,12 @@ module MicroProcessor
     output                          load_ram,
     output [WORD_SIZE-1:0]          write_data_ram,
     output [ROM_ADDRESS_SIZE-1:0]   address_rom,
-    output                          pc_held
+    output                          pc_held,
+
+    output [WORD_SIZE-1:0]          a_register,
+    output [WORD_SIZE-1:0]          d_register,
+    output [WORD_SIZE-1:0]          ram_register
+
 );
 
     localparam JUMP_GREATER_THAN_SHIFT      = 0;
@@ -73,8 +78,7 @@ module MicroProcessor
     wire [WORD_SIZE-1:0] alu_y;
     
     //registers outputs
-    wire [WORD_SIZE-1:0] a_register;
-    wire [WORD_SIZE-1:0] d_register;
+    assign ram_register = read_data_ram[address_ram];
     
     //cu jump outputs and inputs
     wire load_pc;
@@ -85,7 +89,7 @@ module MicroProcessor
     wire negative_flag;
     wire [WORD_SIZE-1:0] alu_output;
     
-    assign address_ram = a_register[RAM_ADDRESS_SIZE-1:0];
+    assign address_ram = a_register;
     assign write_data_ram = alu_output;
  
 ControlUnitDecoder 

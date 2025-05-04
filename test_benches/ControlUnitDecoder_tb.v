@@ -24,7 +24,7 @@ localparam WORD_SIZE            = 16;
 // inputs
 reg [WORD_SIZE-1:0] instruction;
 reg [WORD_SIZE-1:0]         alu_output;
-reg [WORD_SIZE-1:0]         read_data_RAM;
+reg [WORD_SIZE-1:0]         read_data_ram;
 reg [WORD_SIZE-1:0]         a_register;
 
 // Outputs
@@ -42,7 +42,7 @@ ControlUnitDecoder
 (
     .instruction(instruction),
     .alu_output(alu_output),
-    .read_data_RAM(read_data_RAM),
+    .read_data_ram(read_data_ram),
     .a_register(a_register),
     .load_ram(load_ram),
     .load_d(load_d),
@@ -60,7 +60,7 @@ initial begin
     // Initialize
     instruction = 16'b0;
     alu_output = 16'hAAAA;
-    read_data_RAM = 16'hBBBB;
+    read_data_ram = 16'hBBBB;
     a_register = 16'hCCCC;
     #10;
 

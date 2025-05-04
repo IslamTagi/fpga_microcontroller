@@ -39,7 +39,7 @@
 
 set_global_assignment -name FAMILY "Cyclone V"
 set_global_assignment -name DEVICE 5CSEMA5F31C6
-set_global_assignment -name TOP_LEVEL_ENTITY MicroProcessor
+set_global_assignment -name TOP_LEVEL_ENTITY ControlProcessingUnit
 set_global_assignment -name ORIGINAL_QUARTUS_VERSION 22.1STD.2
 set_global_assignment -name PROJECT_CREATION_TIME_DATE "00:34:31  APRIL 18, 2025"
 set_global_assignment -name LAST_QUARTUS_VERSION "22.1std.2 Lite Edition"
@@ -84,7 +84,7 @@ set_global_assignment -name VERILOG_FILE ProgramCounter.v
 set_global_assignment -name VERILOG_FILE ArithmeticLogicUnit.v
 set_global_assignment -name VERILOG_FILE Registers.v
 set_global_assignment -name VERILOG_FILE ../test_benches/Registers_tb.v
-set_global_assignment -name VERILOG_FILE MicroProcessor.v
+set_global_assignment -name VERILOG_FILE ControlProcessingUnit.v
 set_global_assignment -name VERILOG_FILE ../test_benches/MicroProcessor_tb.v
 set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
 set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
