@@ -117,12 +117,13 @@ localparam GND_PIN_SPRITE = 5;
 localparam DIGIT_SPRITE = 6;
 localparam PWM_BACK_SPRITE = 7;
 localparam DAC_BACK_SPRITE = 8;
-localparam TIMER_SPRITE = 9;
-localparam LED_ON_OFF_SPRITE = 10;
+localparam ADC_BACK_SPRITE = 9;
+localparam TIMER_SPRITE = 10;
+localparam LED_ON_OFF_SPRITE = 11;
 
 localparam SYMBOL_PERCENT = 10;
 
-localparam SPRITE_INSTANCE = 16; // update this based on the number of sprites
+localparam SPRITE_INSTANCE = 18; // update this based on the number of sprites
 
 // size of sprite_pixel and update_pixel must match sprite instances
 wire [15:0] sprite_pixel [SPRITE_INSTANCE-1:0];
@@ -137,10 +138,12 @@ wire [7:0] x_count;
 wire [8:0] y_count;
 wire y_count_enable = pixel_ready && (x_count == (LCD_WIDTH-1));
 
-//  TODO (KD): Increase this wire size based on if we use letters
 localparam SINGLE_DIGIT_SIZE = 4;
 wire [SINGLE_DIGIT_SIZE-1:0] dac_tens = dac_percentage / 10;
 wire [SINGLE_DIGIT_SIZE-1:0] dac_ones = dac_percentage % 10;
+/*
+// Create wires for pwm_tens, pwm_ones and adc_tens, adc_ones here
+*/
 
 // instantiate display module
 LT24Display
@@ -521,6 +524,201 @@ dac_back_sprite
     .y_address      (y_count)
 );
 
+LT24SpriteDisplay
+#(
+    .IMAGE_SELECTOR  (PWM_BACK_SPRITE),
+    .X_BEGIN         (BACKGROUND_X_2),
+    .Y_BEGIN         (BACKGROUND_Y_2)
+) 
+pwm_back_sprite
+(
+    .clock          (clock),
+    .global_reset   (global_reset),
+    .reset_app      (reset_app),
+    .image_value    (),
+    .pixel_ready    (pixel_ready),
+    .pixel_write    (update_pixel[16]),
+    .pixel_data     (sprite_pixel[16]),
+    .x_address      (x_count),
+    .y_address      (y_count)
+);
+
+LT24SpriteDisplay
+#(
+    .IMAGE_SELECTOR  (ADC_BACK_SPRITE),
+    .X_BEGIN         (BACKGROUND_X_2),
+    .Y_BEGIN         (BACKGROUND_Y_1)
+) 
+adc_back_sprite
+(
+    .clock          (clock),
+    .global_reset   (global_reset),
+    .reset_app      (reset_app),
+    .image_value    (),
+    .pixel_ready    (pixel_ready),
+    .pixel_write    (update_pixel[17]),
+    .pixel_data     (sprite_pixel[17]),
+    .x_address      (x_count),
+    .y_address      (y_count)
+);
+
+/*
+LT24SpriteDisplay
+#(
+    .IMAGE_SELECTOR  (DIGIT_SPRITE),
+    .X_BEGIN         (DIGITS_X_2_COLUMN_1),
+    .Y_BEGIN         (DIGITS_Y_2)
+) 
+pwm_tens_sprite                                 
+(
+    .clock          (clock),
+    .global_reset   (global_reset),
+    .reset_app      (reset_app),
+    .image_value    (pwm_tens),                         // CREATE THIS WIRE
+    .pixel_ready    (pixel_ready),
+    .pixel_write    (update_pixel[16]),
+    .pixel_data     (sprite_pixel[16]),
+    .x_address      (x_count),
+    .y_address      (y_count)
+);
+
+LT24SpriteDisplay
+#(
+    .IMAGE_SELECTOR  (DIGIT_SPRITE),
+    .X_BEGIN         (DIGITS_X_2_COLUMN_2),
+    .Y_BEGIN         (DIGITS_Y_2)
+) 
+pwm_ones_sprite
+(
+    .clock          (clock),
+    .global_reset   (global_reset),
+    .reset_app      (reset_app),
+    .image_value    (pwm_ones),                         // CREATE THIS WIRE
+    .pixel_ready    (pixel_ready),
+    .pixel_write    (update_pixel[17]),
+    .pixel_data     (sprite_pixel[17]),
+    .x_address      (x_count),
+    .y_address      (y_count)
+);
+
+
+LT24SpriteDisplay
+#(
+    .IMAGE_SELECTOR  (DIGIT_SPRITE),
+    .X_BEGIN         (DIGITS_X_2_COLUMN_3),
+    .Y_BEGIN         (DIGITS_Y_2)
+) 
+pwm_percentage_sprite
+(
+    .clock          (clock),
+    .global_reset   (global_reset),
+    .reset_app      (reset_app),
+    .image_value    (SYMBOL_PERCENT),
+    .pixel_ready    (pixel_ready),
+    .pixel_write    (update_pixel[18]),
+    .pixel_data     (sprite_pixel[18]),
+    .x_address      (x_count),
+    .y_address      (y_count)
+);
+
+
+LT24SpriteDisplay
+#(
+    .IMAGE_SELECTOR  (PWM_BACK_SPRITE),
+    .X_BEGIN         (BACKGROUND_X_2),
+    .Y_BEGIN         (BACKGROUND_Y_2)
+) 
+pwm_back_sprite
+(
+    .clock          (clock),
+    .global_reset   (global_reset),
+    .reset_app      (reset_app),
+    .image_value    (),
+    .pixel_ready    (pixel_ready),
+    .pixel_write    (update_pixel[19]),
+    .pixel_data     (sprite_pixel[19]),
+    .x_address      (x_count),
+    .y_address      (y_count)
+);
+
+LT24SpriteDisplay
+#(
+    .IMAGE_SELECTOR  (DIGIT_SPRITE),
+    .X_BEGIN         (DIGITS_X_2_COLUMN_1),
+    .Y_BEGIN         (DIGITS_Y_1)
+) 
+adc_tens_sprite
+(
+    .clock          (clock),
+    .global_reset   (global_reset),
+    .reset_app      (reset_app),
+    .image_value    (adc_tens),                           // CREATE THIS WIRE
+    .pixel_ready    (pixel_ready),
+    .pixel_write    (update_pixel[20]),
+    .pixel_data     (sprite_pixel[20]),
+    .x_address      (x_count),
+    .y_address      (y_count)
+);
+
+LT24SpriteDisplay
+#(
+    .IMAGE_SELECTOR  (DIGIT_SPRITE),
+    .X_BEGIN         (DIGITS_X_2_COLUMN_2),
+    .Y_BEGIN         (DIGITS_Y_1)
+) 
+adc_ones_sprite
+(
+    .clock          (clock),
+    .global_reset   (global_reset),
+    .reset_app      (reset_app),
+    .image_value    (adc_ones),                          // CREATE THIS WIRE
+    .pixel_ready    (pixel_ready),
+    .pixel_write    (update_pixel[21]),
+    .pixel_data     (sprite_pixel[21]),
+    .x_address      (x_count),
+    .y_address      (y_count)
+);
+
+LT24SpriteDisplay
+#(
+    .IMAGE_SELECTOR  (DIGIT_SPRITE),
+    .X_BEGIN         (DIGITS_X_2_COLUMN_3),
+    .Y_BEGIN         (DIGITS_Y_1)
+) 
+adc_percentage_sprite
+(
+    .clock          (clock),
+    .global_reset   (global_reset),
+    .reset_app      (reset_app),
+    .image_value    (SYMBOL_PERCENT),
+    .pixel_ready    (pixel_ready),
+    .pixel_write    (update_pixel[22]),
+    .pixel_data     (sprite_pixel[22]),
+    .x_address      (x_count),
+    .y_address      (y_count)
+);
+
+LT24SpriteDisplay
+#(
+    .IMAGE_SELECTOR  (ADC_BACK_SPRITE),
+    .X_BEGIN         (BACKGROUND_X_2),
+    .Y_BEGIN         (BACKGROUND_Y_1)
+) 
+adc_back_sprite
+(
+    .clock          (clock),
+    .global_reset   (global_reset),
+    .reset_app      (reset_app),
+    .image_value    (),
+    .pixel_ready    (pixel_ready),
+    .pixel_write    (update_pixel[23]),
+    .pixel_data     (sprite_pixel[23]),
+    .x_address      (x_count),
+    .y_address      (y_count)
+);
+
+*/
+
 assign pixel_write = &update_pixel;
 assign pixel_data = sprite_pixel[0] &
                     sprite_pixel[1] &
@@ -537,5 +735,7 @@ assign pixel_data = sprite_pixel[0] &
                     sprite_pixel[12] & 
                     sprite_pixel[13] &
                     sprite_pixel[14] &
-                    sprite_pixel[15];
+                    sprite_pixel[15] &
+                    sprite_pixel[16] &
+                    sprite_pixel[17];
 endmodule
