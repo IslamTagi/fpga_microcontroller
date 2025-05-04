@@ -150,6 +150,7 @@ begin
     $readmemh("lcd_image_files/gnd_pin.txt",gnd_pin_sprite);
     $readmemh("lcd_image_files/digits_spritesheet.txt",digit_spritesheet);
     $readmemh("lcd_image_files/pwm_back.txt",pwm_back_sprite);
+    $readmemh("lcd_image_files/dac_back.txt",dac_back_sprite);
     $readmemh("lcd_image_files/timer_on.txt",timer_on_sprite);
     $readmemh("lcd_image_files/led_off.txt",led_off_sprite);
     $readmemh("lcd_image_files/led_on.txt",led_on_sprite);
