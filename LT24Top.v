@@ -340,7 +340,7 @@ gpio_sprite_1
     .clock          (clock),
     .global_reset   (global_reset),
     .reset_app      (reset_app),
-    .image_value    (gpio_input[1]),
+    .image_value    (~gpio_input[1]), // inverted becuase KEY_BUTTONs go LOW when pressed
     .pixel_ready    (pixel_ready),
     .pixel_write    (update_pixel[6]),
     .pixel_data     (sprite_pixel[6]),
@@ -359,7 +359,7 @@ gpio_sprite_2
     .clock          (clock),
     .global_reset   (global_reset),
     .reset_app      (reset_app),
-    .image_value    (gpio_input[2]),
+    .image_value    (~gpio_input[2]), // inverted becuase KEY_BUTTONs go LOW when pressed
     .pixel_ready    (pixel_ready),
     .pixel_write    (update_pixel[7]),
     .pixel_data     (sprite_pixel[7]),
@@ -378,7 +378,7 @@ gpio_sprite_3
     .clock          (clock),
     .global_reset   (global_reset),
     .reset_app      (reset_app),
-    .image_value    (gpio_input[3]),
+    .image_value    (~gpio_input[3]), // inverted becuase KEY_BUTTONs go LOW when pressed
     .pixel_ready    (pixel_ready),
     .pixel_write    (update_pixel[8]),
     .pixel_data     (sprite_pixel[8]),
@@ -397,7 +397,7 @@ gpio_sprite_4
     .clock          (clock),
     .global_reset   (global_reset),
     .reset_app      (reset_app),
-    .image_value    (gpio_input[4]),
+    .image_value    (~gpio_input[4]), // inverted becuase KEY_BUTTONs go LOW when pressed
     .pixel_ready    (pixel_ready),
     .pixel_write    (update_pixel[9]),
     .pixel_data     (sprite_pixel[9]),
