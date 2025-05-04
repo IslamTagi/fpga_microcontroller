@@ -62,6 +62,8 @@ module LT24Top
     input global_reset,
     input [GPIO_SIZE:0] gpio_input,
     input [DOUBLE_DIGIT_SIZE-1:0] dac_percentage,
+    input [DOUBLE_DIGIT_SIZE-1:0] pwm_percentage,
+    input [DOUBLE_DIGIT_SIZE-1:0] adc_percentage,
     
     output             lt24_wr_n,
     output             lt24_rd_n,
@@ -123,7 +125,7 @@ localparam LED_ON_OFF_SPRITE = 11;
 
 localparam SYMBOL_PERCENT = 10;
 
-localparam SPRITE_INSTANCE = 18; // update this based on the number of sprites
+localparam SPRITE_INSTANCE = 24; // update this based on the number of sprites
 
 // size of sprite_pixel and update_pixel must match sprite instances
 wire [15:0] sprite_pixel [SPRITE_INSTANCE-1:0];
@@ -141,6 +143,10 @@ wire y_count_enable = pixel_ready && (x_count == (LCD_WIDTH-1));
 localparam SINGLE_DIGIT_SIZE = 4;
 wire [SINGLE_DIGIT_SIZE-1:0] dac_tens = dac_percentage / 10;
 wire [SINGLE_DIGIT_SIZE-1:0] dac_ones = dac_percentage % 10;
+wire [SINGLE_DIGIT_SIZE-1:0] pwm_tens = pwm_percentage / 10;
+wire [SINGLE_DIGIT_SIZE-1:0] pwm_ones = pwm_percentage % 10;
+wire [SINGLE_DIGIT_SIZE-1:0] adc_tens = adc_percentage / 10;
+wire [SINGLE_DIGIT_SIZE-1:0] adc_ones = adc_percentage % 10;
 /*
 // Create wires for pwm_tens, pwm_ones and adc_tens, adc_ones here
 */
@@ -526,45 +532,6 @@ dac_back_sprite
 
 LT24SpriteDisplay
 #(
-    .IMAGE_SELECTOR  (PWM_BACK_SPRITE),
-    .X_BEGIN         (BACKGROUND_X_2),
-    .Y_BEGIN         (BACKGROUND_Y_2)
-) 
-pwm_back_sprite
-(
-    .clock          (clock),
-    .global_reset   (global_reset),
-    .reset_app      (reset_app),
-    .image_value    (),
-    .pixel_ready    (pixel_ready),
-    .pixel_write    (update_pixel[16]),
-    .pixel_data     (sprite_pixel[16]),
-    .x_address      (x_count),
-    .y_address      (y_count)
-);
-
-LT24SpriteDisplay
-#(
-    .IMAGE_SELECTOR  (ADC_BACK_SPRITE),
-    .X_BEGIN         (BACKGROUND_X_2),
-    .Y_BEGIN         (BACKGROUND_Y_1)
-) 
-adc_back_sprite
-(
-    .clock          (clock),
-    .global_reset   (global_reset),
-    .reset_app      (reset_app),
-    .image_value    (),
-    .pixel_ready    (pixel_ready),
-    .pixel_write    (update_pixel[17]),
-    .pixel_data     (sprite_pixel[17]),
-    .x_address      (x_count),
-    .y_address      (y_count)
-);
-
-/*
-LT24SpriteDisplay
-#(
     .IMAGE_SELECTOR  (DIGIT_SPRITE),
     .X_BEGIN         (DIGITS_X_2_COLUMN_1),
     .Y_BEGIN         (DIGITS_Y_2)
@@ -574,7 +541,7 @@ pwm_tens_sprite
     .clock          (clock),
     .global_reset   (global_reset),
     .reset_app      (reset_app),
-    .image_value    (pwm_tens),                         // CREATE THIS WIRE
+    .image_value    (pwm_tens),
     .pixel_ready    (pixel_ready),
     .pixel_write    (update_pixel[16]),
     .pixel_data     (sprite_pixel[16]),
@@ -593,7 +560,7 @@ pwm_ones_sprite
     .clock          (clock),
     .global_reset   (global_reset),
     .reset_app      (reset_app),
-    .image_value    (pwm_ones),                         // CREATE THIS WIRE
+    .image_value    (pwm_ones),
     .pixel_ready    (pixel_ready),
     .pixel_write    (update_pixel[17]),
     .pixel_data     (sprite_pixel[17]),
@@ -652,7 +619,7 @@ adc_tens_sprite
     .clock          (clock),
     .global_reset   (global_reset),
     .reset_app      (reset_app),
-    .image_value    (adc_tens),                           // CREATE THIS WIRE
+    .image_value    (adc_tens),
     .pixel_ready    (pixel_ready),
     .pixel_write    (update_pixel[20]),
     .pixel_data     (sprite_pixel[20]),
@@ -671,7 +638,7 @@ adc_ones_sprite
     .clock          (clock),
     .global_reset   (global_reset),
     .reset_app      (reset_app),
-    .image_value    (adc_ones),                          // CREATE THIS WIRE
+    .image_value    (adc_ones),
     .pixel_ready    (pixel_ready),
     .pixel_write    (update_pixel[21]),
     .pixel_data     (sprite_pixel[21]),
@@ -717,8 +684,6 @@ adc_back_sprite
     .y_address      (y_count)
 );
 
-*/
-
 assign pixel_write = &update_pixel;
 assign pixel_data = sprite_pixel[0] &
                     sprite_pixel[1] &
@@ -737,5 +702,11 @@ assign pixel_data = sprite_pixel[0] &
                     sprite_pixel[14] &
                     sprite_pixel[15] &
                     sprite_pixel[16] &
-                    sprite_pixel[17];
+                    sprite_pixel[17] &
+                    sprite_pixel[18] &
+                    sprite_pixel[19] &
+                    sprite_pixel[20] &
+                    sprite_pixel[21] &
+                    sprite_pixel[22] &
+                    sprite_pixel[23];
 endmodule
