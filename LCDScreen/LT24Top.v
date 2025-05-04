@@ -11,10 +11,15 @@
  
  Chip Parameters 
  ------------
+ GPIO_SIZE: number of input pins
+ DOUBLE_DIGIT_SIZE: width necessary to display number (0-99% for this case)
+ 
  clock: functions on positive clock edge
  global_reset: resets the screen to default setting
  gpio_input: changes the state of sprite that is displayed. some sprites do not require this
- dac_percentage: stores value to be displayed as a digit
+ dac_percentage: stores value to be displayed as a digit for DAC
+ pwm_percentage: stores value to be displayed as a digit for PWM
+ adc_percentage: stores value to be displayed as a digit for ADC
  
  lt24_wr_n: tells the screen to save new data
  lt24_rd_n: tells the screen to send back data
@@ -73,7 +78,6 @@ module LT24Top
     output [     15:0] lt24_data,
     output             lt24_lcd_on
 );
- 
 
 // lcd display
 localparam LCD_WIDTH    = 240;
@@ -147,9 +151,6 @@ wire [SINGLE_DIGIT_SIZE-1:0] pwm_tens = pwm_percentage / 10;
 wire [SINGLE_DIGIT_SIZE-1:0] pwm_ones = pwm_percentage % 10;
 wire [SINGLE_DIGIT_SIZE-1:0] adc_tens = adc_percentage / 10;
 wire [SINGLE_DIGIT_SIZE-1:0] adc_ones = adc_percentage % 10;
-/*
-// Create wires for pwm_tens, pwm_ones and adc_tens, adc_ones here
-*/
 
 // instantiate display module
 LT24Display
@@ -536,7 +537,7 @@ LT24SpriteDisplay
     .X_BEGIN         (DIGITS_X_2_COLUMN_1),
     .Y_BEGIN         (DIGITS_Y_2)
 ) 
-pwm_tens_sprite                                 
+pwm_tens_sprite
 (
     .clock          (clock),
     .global_reset   (global_reset),
