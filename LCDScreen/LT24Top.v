@@ -12,11 +12,14 @@
  Chip Parameters 
  ------------
  GPIO_SIZE: number of input pins
+ LED_SIZE: number of led pins
  DOUBLE_DIGIT_SIZE: width necessary to display number (0-99% for this case)
  
  clock: functions on positive clock edge
  global_reset: resets the screen to default setting
  gpio_input: changes the state of sprite that is displayed. some sprites do not require this
+ led_input: changes the state of sprite that is displayed. some sprites do not require this
+ timer_clock: changes the state of sprite that is displayed. some sprites do not require this
  dac_percentage: stores value to be displayed as a digit for DAC
  pwm_percentage: stores value to be displayed as a digit for PWM
  adc_percentage: stores value to be displayed as a digit for ADC
@@ -59,13 +62,16 @@
 
 module LT24Top
 #(
-    parameter GPIO_SIZE = 8,
+    parameter GPIO_SIZE = 4,
+    parameter LED_SIZE = 2,
     parameter DOUBLE_DIGIT_SIZE = 7
 )
 (
     input clock,
     input global_reset,
     input [GPIO_SIZE:0] gpio_input,
+    input [LED_SIZE:0]  led_input,
+    input timer_clock,
     input [DOUBLE_DIGIT_SIZE-1:0] dac_percentage,
     input [DOUBLE_DIGIT_SIZE-1:0] pwm_percentage,
     input [DOUBLE_DIGIT_SIZE-1:0] adc_percentage,
@@ -331,7 +337,7 @@ led_sprite_1
     .clock          (clock),
     .global_reset   (global_reset),
     .reset_app      (reset_app),
-    .image_value    (gpio_input[0]),
+    .image_value    (led_input[0]),
     .pixel_ready    (pixel_ready),
     .pixel_write    (update_pixel[5]),
     .pixel_data     (sprite_pixel[5]),
@@ -350,7 +356,7 @@ gpio_sprite_1
     .clock          (clock),
     .global_reset   (global_reset),
     .reset_app      (reset_app),
-    .image_value    (~gpio_input[1]), // inverted becuase KEY_BUTTONs go LOW when pressed
+    .image_value    (~gpio_input[3]), // inverted becuase KEY_BUTTONs go LOW when pressed
     .pixel_ready    (pixel_ready),
     .pixel_write    (update_pixel[6]),
     .pixel_data     (sprite_pixel[6]),
@@ -388,7 +394,7 @@ gpio_sprite_3
     .clock          (clock),
     .global_reset   (global_reset),
     .reset_app      (reset_app),
-    .image_value    (~gpio_input[3]), // inverted becuase KEY_BUTTONs go LOW when pressed
+    .image_value    (~gpio_input[1]), // inverted becuase KEY_BUTTONs go LOW when pressed
     .pixel_ready    (pixel_ready),
     .pixel_write    (update_pixel[8]),
     .pixel_data     (sprite_pixel[8]),
@@ -407,7 +413,7 @@ gpio_sprite_4
     .clock          (clock),
     .global_reset   (global_reset),
     .reset_app      (reset_app),
-    .image_value    (~gpio_input[4]), // inverted becuase KEY_BUTTONs go LOW when pressed
+    .image_value    (~gpio_input[0]), // inverted becuase KEY_BUTTONs go LOW when pressed
     .pixel_ready    (pixel_ready),
     .pixel_write    (update_pixel[9]),
     .pixel_data     (sprite_pixel[9]),
@@ -426,7 +432,7 @@ led_sprite_2
     .clock          (clock),
     .global_reset   (global_reset),
     .reset_app      (reset_app),
-    .image_value    (gpio_input[5]),
+    .image_value    (led_input[1]),
     .pixel_ready    (pixel_ready),
     .pixel_write    (update_pixel[10]),
     .pixel_data     (sprite_pixel[10]),
@@ -445,7 +451,7 @@ timer_sprite
     .clock          (clock),
     .global_reset   (global_reset),
     .reset_app      (reset_app),
-    .image_value    (gpio_input[6]),
+    .image_value    (timer_clock),
     .pixel_ready    (pixel_ready),
     .pixel_write    (update_pixel[11]),
     .pixel_data     (sprite_pixel[11]),
