@@ -33,10 +33,13 @@ set_location_assignment PIN_AA16 -to clock
 set_location_assignment PIN_AE12 -to global_reset
 
 # Set pin location for gpio_input
-set_location_assignment PIN_AA14    -to gpio_input[0]
-set_location_assignment PIN_AA15    -to gpio_input[1]
+set_location_assignment PIN_AD12    -to gpio_input[0]
+set_location_assignment PIN_Y16     -to gpio_input[1]
 set_location_assignment PIN_W15     -to gpio_input[2]
-set_location_assignment PIN_Y16     -to gpio_input[3]
+set_location_assignment PIN_AA15    -to gpio_input[3]
+set_location_assignment PIN_AA14    -to gpio_input[4]
+set_location_assignment PIN_AE11    -to gpio_input[5]
+set_location_assignment PIN_AC9     -to gpio_input[6]
 
 # set pin location for dac_percentage 
 set_location_assignment PIN_AB12    -to dac_percentage[0]
