@@ -28,6 +28,7 @@ module PeripheralInterface
    parameter   WORD_SIZE = 8,
    parameter   ADDRESS_SIZE = 4,
    parameter   GPIO_SIZE = 4,
+   parameter   DAC_SIZE = 8,
    parameter   SCREEN_DATA_SIZE = 16
 )
 (  
@@ -43,7 +44,7 @@ module PeripheralInterface
     
     // PIN ASSIGNMENTS
     input  [GPIO_SIZE-1:0]      gpio_write,
-    output [WORD_SIZE-1:0]      dac_value,
+    output [DAC_SIZE-1:0]       dac_value,
     output                      timer_out,
 
     // PIN ASSIGNMENTS - SCREEN
@@ -60,37 +61,6 @@ module PeripheralInterface
 // define register array 
 reg [WORD_SIZE-1:0] memory_block [0:(1<<ADDRESS_SIZE)-1]; // shift to allow for 2^ADDRESS_SIZE register blocks
 integer i;
-
-always @ (posedge clock)
-begin
-    if (1'b1 == reset)
-    begin
-        for(i=0; i<= (1<<ADDRESS_SIZE)-1; i=i+1)
-        begin
-            memory_block[i] = {WORD_SIZE{1'b0}};
-        end
-        read_data = {WORD_SIZE{1'b0}};
-    end
-    else
-    begin
-        if (1'b1 == write_enable)
-        begin
-            memory_block[address] = write_data;
-        end
-        case (address)
-            (GPIO_BASE_ADDRESS+GPIO_READ_REG_OFFSET):       read_data = gpio_read;
-            (DAC_BASE_ADDRESS+DAC_READ_REG_OFFSET):         read_data = dac_read;
-            (TIMER_BASE_ADDRESS+TIMER_TIMER_REG_OFFSET):    read_data = timer_value;
-            default:                                        read_data = memory_block[address];
-        endcase
-        
-    end
-end
-
-
-assign dac_value = dac_read;
-assign timer_out = timer_clock_out;
-
 
 /*---------- gpio -----------*/
 localparam GPIO_BASE_ADDRESS     = 0;
@@ -116,12 +86,12 @@ localparam DAC_WRITE_REG_OFFSET = 0;
 localparam DAC_READ_REG_OFFSET  = DAC_WRITE_REG_OFFSET + 1;
 localparam DAC_REG_NUM          = DAC_READ_REG_OFFSET; // last register
 
-wire [WORD_SIZE-1:0]    dac_write  = memory_block[DAC_BASE_ADDRESS+DAC_WRITE_REG_OFFSET];
-wire [WORD_SIZE-1:0]    dac_read;
+wire [DAC_SIZE-1:0]    dac_write  = memory_block[DAC_BASE_ADDRESS+DAC_WRITE_REG_OFFSET];
+wire [DAC_SIZE-1:0]    dac_read;
 
 DACPeripheral
 #(
-    .WORD_SIZE (WORD_SIZE)
+    .WORD_SIZE (DAC_SIZE)
 )
 dac_peripheral
 (
@@ -195,7 +165,7 @@ timer_peripheral
 /*---------- screen -----------*/
 localparam DOUBLE_DIGIT_SIZE = 7;
 wire [(2*WORD_SIZE)-1:0] dac_percentage;
-assign dac_percentage = (dac_read * 100) / {WORD_SIZE{1'b1}};
+assign dac_percentage = (dac_read * 100) / {DAC_SIZE{1'b1}};
 
 LT24Top
 #(
@@ -220,6 +190,40 @@ screen_display
     .lt24_data      (lt24_data),
     .lt24_lcd_on    (lt24_lcd_on)
 );
+
+
+always @ (posedge clock)
+begin
+    if (1'b1 == reset)
+    begin
+        for(i=0; i<= (1<<ADDRESS_SIZE)-1; i=i+1)
+        begin
+            memory_block[i] = {WORD_SIZE{1'b0}};
+        end
+        read_data = {WORD_SIZE{1'b0}};
+    end
+    else
+    begin
+        if (1'b1 == write_enable)
+        begin
+            memory_block[address] = write_data;
+        end
+        case (address)
+            (GPIO_BASE_ADDRESS+GPIO_READ_REG_OFFSET):       read_data = gpio_read;
+            (DAC_BASE_ADDRESS+DAC_READ_REG_OFFSET):         read_data = dac_read;
+            (TIMER_BASE_ADDRESS+TIMER_TIMER_REG_OFFSET):    read_data = timer_value;
+            default:                                        read_data = memory_block[address];
+        endcase
+        
+    end
+end
+
+
+assign dac_value = dac_read;
+assign timer_out = timer_clock_out;
+
+
+
 
 
 endmodule

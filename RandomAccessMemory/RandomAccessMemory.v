@@ -52,17 +52,17 @@
     (x <= 16777216) ? 24 : \
     -1
  
-`define TOTAL_ADDRESS_SIZE (`CLOG2(2**INTERNAL_STATE_ADDRESS_SIZE + 2**GENERAL_MEMORY_ADDRESS_SIZE + 2**PERIPHERALS_ADDRESS_SIZE))
+`define TOTAL_ADDRESS_SIZE (`CLOG2(2**GENERAL_MEMORY_ADDRESS_SIZE + 2**PERIPHERALS_ADDRESS_SIZE))
     
 module RandomAccessMemory
 #(
     parameter   WORD_SIZE                     = 8,
-    parameter   INTERNAL_STATE_ADDRESS_SIZE   = 3,
     parameter   GENERAL_MEMORY_ADDRESS_SIZE   = 3,
     
     // peripheral parameters
     parameter   PERIPHERALS_ADDRESS_SIZE      = 4,
     parameter   GPIO_SIZE                     = 4,
+    parameter   DAC_SIZE                      = 8,
     parameter   SCREEN_DATA_SIZE              = 16
 ) 
 (
@@ -79,7 +79,7 @@ module RandomAccessMemory
 
     // PIN ASSIGNMENTS
     input  [GPIO_SIZE-1:0]      gpio_write,
-    output [WORD_SIZE-1:0]      dac_value,
+    output [DAC_SIZE-1:0]       dac_value,
     output                      timer_out,
 
     // PIN ASSIGNMENTS - SCREEN
@@ -94,37 +94,16 @@ module RandomAccessMemory
 );
 
 //  local parameters: sizes of each memory partition
-localparam PARTITION_1_SIZE         = 2**INTERNAL_STATE_ADDRESS_SIZE;
-localparam PARTITION_2_SIZE         = 2**GENERAL_MEMORY_ADDRESS_SIZE;
-localparam PARTITION_3_SIZE         = 2**PERIPHERALS_ADDRESS_SIZE;
-localparam FULL_MEMORY_SIZE         = PARTITION_1_SIZE + PARTITION_2_SIZE + PARTITION_3_SIZE;                                             
+localparam PARTITION_1_SIZE         = 2**GENERAL_MEMORY_ADDRESS_SIZE;
+localparam PARTITION_2_SIZE         = 2**PERIPHERALS_ADDRESS_SIZE;
+localparam FULL_MEMORY_SIZE         = PARTITION_1_SIZE + PARTITION_2_SIZE;                                             
 
 //  registers and wires for internal routing
 reg  [(`TOTAL_ADDRESS_SIZE)-1:0]   routed_address;
-wire [WORD_SIZE-1:0]            read_outputs [2:0];
-wire write_internal   = (address < PARTITION_1_SIZE) && write_enable;
-wire write_general    = (address >= PARTITION_1_SIZE) && 
+wire [WORD_SIZE-1:0]            read_outputs [1:0];
+wire write_general   = (address < PARTITION_1_SIZE) && write_enable;
+wire write_peripheral    = (address >= PARTITION_1_SIZE) && 
                         (address < (PARTITION_1_SIZE + PARTITION_2_SIZE)) && write_enable;
-wire write_peripheral = (address >= (PARTITION_1_SIZE + PARTITION_2_SIZE)) &&
-                        (address < FULL_MEMORY_SIZE) && write_enable;
-
-
-//  instantiation of internal state memory
-MemoryInterface
-#(
-    .WORD_SIZE      (WORD_SIZE),
-    .ADDRESS_SIZE   (INTERNAL_STATE_ADDRESS_SIZE)
-) 
-InternalStateMemory
-(
-    .clock          (clock),
-    .reset          (reset),
-    .address        (routed_address[INTERNAL_STATE_ADDRESS_SIZE-1:0]),
-    .write_enable   (write_internal),
-    .write_data     (write_data),
-    .read_data      (read_outputs[0])
-);
-
 
 //  instantiation of general memory
 MemoryInterface
@@ -139,7 +118,7 @@ GeneralMemory
     .address        (routed_address[GENERAL_MEMORY_ADDRESS_SIZE-1:0]),
     .write_enable   (write_general),
     .write_data     (write_data),
-    .read_data      (read_outputs[1])
+    .read_data      (read_outputs[0])
 );
 
 
@@ -147,11 +126,13 @@ GeneralMemory
 //  instantiation of peripheral memory
 PeripheralInterface
 #(
-    .WORD_SIZE      (WORD_SIZE),
-    .ADDRESS_SIZE   (PERIPHERALS_ADDRESS_SIZE),
-    .GPIO_SIZE      (GPIO_SIZE),
-    .SCREEN_DATA_SIZE(SCREEN_DATA_SIZE)
+    .WORD_SIZE          (WORD_SIZE),
+    .ADDRESS_SIZE       (PERIPHERALS_ADDRESS_SIZE),
+    .GPIO_SIZE          (GPIO_SIZE),
+    .DAC_SIZE           (DAC_SIZE),
+    .SCREEN_DATA_SIZE   (SCREEN_DATA_SIZE)
 )
+peripheral_interface
 (
     // sequential parameters
     .clock  (clock),
@@ -161,7 +142,7 @@ PeripheralInterface
     .address        (routed_address[PERIPHERALS_ADDRESS_SIZE-1:0]),
     .write_enable   (write_peripheral),
     .write_data     (write_data),
-    .read_data      (read_outputs[2]),
+    .read_data      (read_outputs[1]),
     
     // PIN ASSIGNMENTS
     .gpio_write (gpio_write),
@@ -203,12 +184,6 @@ begin
         routed_address     = address - PARTITION_1_SIZE;
         read_data = read_outputs[1];
     end 
-    
-    else if (address >= (PARTITION_1_SIZE + PARTITION_2_SIZE) && (address < FULL_MEMORY_SIZE)) 
-    begin
-        routed_address     = address - (PARTITION_1_SIZE + PARTITION_2_SIZE);
-        read_data = read_outputs[2];
-    end
     
     else
     begin
