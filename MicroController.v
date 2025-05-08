@@ -53,7 +53,7 @@ module MicroController
     parameter WORD_SIZE = 16,
     parameter GENERAL_MEMORY_ADDRESS_SIZE = 3,
     parameter PERIPHERALS_ADDRESS_SIZE = 4,
-    parameter ROM_ADDRESS_SIZE = 2,
+    parameter ROM_ADDRESS_SIZE = 5,
 
     // peripheral sizes
     parameter GPIO_SIZE = 4,
@@ -77,8 +77,7 @@ module MicroController
     output                          lt24_reset_n,
     output [SCREEN_DATA_SIZE-1:0]   lt24_data,
     output                          lt24_lcd_on,
-    
-    output [WORD_SIZE-1:0]          a_register
+    output [ROM_ADDRESS_SIZE-1:0]   pc_count
 );
 
 
@@ -97,6 +96,7 @@ wire    [WORD_SIZE-1:0]             instruction_word;
 wire    [ROM_ADDRESS_SIZE-1:0]      address_rom;
 wire                                pc_held;
 
+assign pc_count = address_rom;
 
 ReadOnlyMemory
 #(
@@ -130,8 +130,7 @@ cpu
     .load_ram           (load_ram),
     .write_data_ram     (write_data_ram),
     .address_rom        (address_rom),
-    .pc_held            (pc_held),
-    .a_register         (a_register)
+    .pc_held            (pc_held)
 );
 
 RandomAccessMemory

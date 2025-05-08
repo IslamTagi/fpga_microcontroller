@@ -44,9 +44,9 @@ module ControlProcessingUnit
     output [ROM_ADDRESS_SIZE-1:0]   address_rom,
     output                          pc_held,
 
-    output [WORD_SIZE-1:0]          a_register,
-    output [WORD_SIZE-1:0]          d_register,
-    output [WORD_SIZE-1:0]          ram_register
+    output [WORD_SIZE-1:0]          a_register_out,
+    output [WORD_SIZE-1:0]          d_register_out,
+    output [WORD_SIZE-1:0]          ram_register_out
 
 );
 
@@ -78,7 +78,11 @@ module ControlProcessingUnit
     wire [WORD_SIZE-1:0] alu_y;
     
     //registers outputs
-    assign ram_register = read_data_ram[address_ram];
+    wire [WORD_SIZE-1:0] a_register;
+    wire [WORD_SIZE-1:0] d_register;
+    assign ram_register_out = read_data_ram[address_ram];
+    assign a_register_out = a_register;
+    assign d_register_out = d_register;
     
     //cu jump outputs and inputs
     wire load_pc;
