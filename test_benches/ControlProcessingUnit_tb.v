@@ -14,7 +14,7 @@ Simulate a jump
 
 `timescale 1 ns/100 ps
 
-module MicroProcessor_tb;
+module ControlProcessingUnit_tb;
 
  // parameters
 localparam WORD_SIZE         = 16;
@@ -42,7 +42,7 @@ ControlProcessingUnit
 #(
     .WORD_SIZE(WORD_SIZE)
 ) 
-MicroProcessor_dut 
+ControlProcessingUnit_dut 
 (
     .clock          (clock),
     .reset          (reset),
