@@ -45,7 +45,7 @@ module PeripheralInterface
     
     // PIN ASSIGNMENTS
     input  [GPIO_SIZE-1:0]      gpio_write,
-    output  [LED_SIZE-1:0]       led_value,
+    output [LED_SIZE-1:0]       led_value,
     output [DAC_SIZE-1:0]       dac_value,
     output                      timer_out,
 
@@ -191,6 +191,7 @@ assign dac_percentage = (dac_read * 100) / {DAC_SIZE{1'b1}};
 LT24Top
 #(
     .GPIO_SIZE         (GPIO_SIZE),
+    .LED_SIZE          (LED_SIZE),
     .DOUBLE_DIGIT_SIZE (DOUBLE_DIGIT_SIZE)
 )
 screen_display

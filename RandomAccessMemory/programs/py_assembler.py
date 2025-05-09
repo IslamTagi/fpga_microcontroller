@@ -1,6 +1,9 @@
 import sys
 import re
 
+# Set the ROM size (number of lines to fill with 0000 if needed)
+ROM_SIZE = 32  # Change this to match your ROM capacity
+
 # Lookup tables
 dest_table = {
     '':    '000',
@@ -101,6 +104,10 @@ if __name__ == "__main__":
     parsed = parse(lines)
     cleaned, symbols = first_pass(parsed)
     output = assemble(cleaned, symbols)
+
+    # Pad to ROM_SIZE with zeros if needed
+    while len(output) < ROM_SIZE:
+        output.append("0000")
 
     outfile = sys.argv[1].replace('.asm', '.txt')
     with open(outfile, 'w') as f:

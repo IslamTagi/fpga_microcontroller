@@ -1,26 +1,24 @@
+@LED_WRITE_REG
+M=1
 @3
 D=A
 @DAC_WRITE_REG
-M=D // dac = 3
+M=D
 // (LOOP)
-// @DAC_READ_REG
-// D=M
-// @3
-// D=D+A
 // @DAC_WRITE_REG
-// M=D // increment by 1
-// @26
+// D=M+1
+// @DAC_WRITE_REG
+// M=D
+// @64
 // D=D-A
 // @LOOP
-// D;JLE
-
-
-// (LOOP)
-// @DAC_WRITE_REG
-// M=M+1
-// @26
+// D;JLT
+// @3
 // D=A
-// @DAC_READ_REG
-// D=D-M
-// @LOOP
-// D;JGT
+// @DAC_WRITE_REG
+// M=D
+// (STALL)
+// @STALL
+// 0;JMP
+
+

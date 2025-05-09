@@ -80,7 +80,7 @@ module RandomAccessMemory
 
     // PIN ASSIGNMENTS
     input  [GPIO_SIZE-1:0]      gpio_write,
-    output  [LED_SIZE-1:0]       led_value,
+    output [LED_SIZE-1:0]       led_value,
     output [DAC_SIZE-1:0]       dac_value,
     output                      timer_out,
 
@@ -129,6 +129,7 @@ PeripheralInterface
     .WORD_SIZE          (WORD_SIZE),
     .ADDRESS_SIZE       (PERIPHERALS_ADDRESS_SIZE),
     .GPIO_SIZE          (GPIO_SIZE),
+    .LED_SIZE           (LED_SIZE),
     .DAC_SIZE           (DAC_SIZE),
     .SCREEN_DATA_SIZE   (SCREEN_DATA_SIZE)
 )
