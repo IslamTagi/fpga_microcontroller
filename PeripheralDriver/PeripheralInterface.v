@@ -28,6 +28,7 @@ module PeripheralInterface
    parameter   WORD_SIZE = 8,
    parameter   ADDRESS_SIZE = 4,
    parameter   GPIO_SIZE = 4,
+   parameter   LED_SIZE = 4,
    parameter   DAC_SIZE = 8,
    parameter   SCREEN_DATA_SIZE = 16
 )
@@ -44,6 +45,7 @@ module PeripheralInterface
     
     // PIN ASSIGNMENTS
     input  [GPIO_SIZE-1:0]      gpio_write,
+    output  [LED_SIZE-1:0]       led_value,
     output [DAC_SIZE-1:0]       dac_value,
     output                      timer_out,
 
@@ -76,12 +78,31 @@ GPIOPeripheral
 )
 gpio_peripheral
 (
-    .button_input (gpio_write),
-    .button_output  (gpio_read)
+    .gpio_input (gpio_write),
+    .gpio_output  (gpio_read)
+);
+
+/*---------- led -----------*/
+localparam LED_BASE_ADDRESS     = (GPIO_BASE_ADDRESS + GPIO_REG_NUM) +1;
+localparam LED_WRITE_REG_OFFSET = 0;
+localparam LED_READ_REG_OFFSET  = LED_WRITE_REG_OFFSET + 1;
+localparam LED_REG_NUM          = LED_READ_REG_OFFSET; // last register
+
+wire [LED_SIZE-1:0]    led_write  = memory_block[LED_BASE_ADDRESS+LED_WRITE_REG_OFFSET];
+wire [LED_SIZE-1:0]    led_read;
+
+GPIOPeripheral
+#(
+    .GPIO_SIZE (GPIO_SIZE)
+)
+led_peripheral
+(
+    .gpio_input (led_write),
+    .gpio_output  (led_read)
 );
 
 /*---------- dac -----------*/
-localparam DAC_BASE_ADDRESS     = (GPIO_BASE_ADDRESS + GPIO_REG_NUM) +1;
+localparam DAC_BASE_ADDRESS     = (LED_BASE_ADDRESS + LED_REG_NUM) +1;
 localparam DAC_WRITE_REG_OFFSET = 0;
 localparam DAC_READ_REG_OFFSET  = DAC_WRITE_REG_OFFSET + 1;
 localparam DAC_REG_NUM          = DAC_READ_REG_OFFSET; // last register
@@ -179,6 +200,7 @@ screen_display
 
     // peripheral data
     .gpio_input     (gpio_read),
+    .led_input      (led_read),
     .dac_percentage (dac_percentage),
 
     // screen pins
@@ -210,6 +232,7 @@ begin
         end
         case (address)
             (GPIO_BASE_ADDRESS+GPIO_READ_REG_OFFSET):       read_data = gpio_read;
+            (LED_BASE_ADDRESS+LED_READ_REG_OFFSET):         read_data = led_read;
             (DAC_BASE_ADDRESS+DAC_READ_REG_OFFSET):         read_data = dac_read;
             (TIMER_BASE_ADDRESS+TIMER_TIMER_REG_OFFSET):    read_data = timer_value;
             default:                                        read_data = memory_block[address];
@@ -219,6 +242,7 @@ begin
 end
 
 
+assign led_value = led_read;
 assign dac_value = dac_read;
 assign timer_out = timer_clock_out;
 

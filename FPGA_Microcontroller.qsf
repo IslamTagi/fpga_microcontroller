@@ -64,7 +64,7 @@ set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME MemoryInterface_tb -secti
 set_global_assignment -name EDA_TEST_BENCH_NAME ArithmeticLogicUnit_tb -section_id eda_simulation
 set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id ArithmeticLogicUnit_tb
 set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME ArithmeticLogicUnit_tb -section_id ArithmeticLogicUnit_tb
-set_location_assignment PIN_AB12 -to clock
+set_location_assignment PIN_K14 -to clock
 set_location_assignment PIN_AJ17 -to lt24_data[0]
 set_location_assignment PIN_AJ19 -to lt24_data[1]
 set_location_assignment PIN_AK19 -to lt24_data[2]
@@ -128,10 +128,11 @@ set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
 set_location_assignment PIN_W20 -to d_register[7]
 set_location_assignment PIN_Y19 -to d_register[6]
 set_location_assignment PIN_W19 -to d_register[5]
-set_location_assignment PIN_W21 -to d_register[8]
 set_location_assignment PIN_V18 -to pc_count[3]
 set_location_assignment PIN_W17 -to pc_count[4]
 set_location_assignment PIN_V16 -to pc_count[0]
 set_location_assignment PIN_W16 -to pc_count[1]
 set_location_assignment PIN_V17 -to pc_count[2]
+set_location_assignment PIN_W21 -to led_value[0]
+set_location_assignment PIN_Y21 -to led_value[1]
 set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top

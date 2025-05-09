@@ -35,7 +35,9 @@ jump_table = {
 peripheral_base = 8
 # Predefined symbols
 predefined = {
-    'DAC_WRITE_REG': peripheral_base+2, 'DAC_READ_REG': peripheral_base+3
+    'GPIO_WRITE_REG': peripheral_base+0, 'GPIO_READ_REG': peripheral_base+1,
+    'LED_WRITE_REG': peripheral_base+2, 'LED_READ_REG': peripheral_base+3,
+    'DAC_WRITE_REG': peripheral_base+4, 'DAC_READ_REG': peripheral_base+5,
 }
 for i in range(16):
     predefined[f'R{i}'] = i

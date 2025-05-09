@@ -57,6 +57,7 @@ module MicroController
 
     // peripheral sizes
     parameter GPIO_SIZE = 4,
+    parameter LED_SIZE  = 2,
     parameter DAC_SIZE= 8,
     parameter SCREEN_DATA_SIZE = 16
 )
@@ -66,6 +67,7 @@ module MicroController
 
     // PIN ASSIGNMENTS
     input  [GPIO_SIZE-1:0]      gpio_write,
+    output [LED_SIZE-1:0]       led_value,
     output [DAC_SIZE-1:0]       dac_value,
     output                      timer_out,
 
@@ -153,6 +155,7 @@ ram
     
     //peripheral pins
     .gpio_write     (gpio_write),
+    .led_value      (led_value),
     .dac_value      (dac_value),
     .timer_out      (timer_out),
 

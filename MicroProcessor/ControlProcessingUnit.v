@@ -178,6 +178,6 @@ ALU_inst
     .negative_flag      (negative_flag),
     .computed_output    (alu_output)
 );
-    
+
 
 endmodule
