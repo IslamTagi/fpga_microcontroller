@@ -68,7 +68,7 @@ assign zeroed_outputs[Y_INDEX] = y & {WORD_SIZE{~zero_input[Y_INDEX]}};
 assign negated_outputs[X_INDEX] = negate_input[X_INDEX] ? ~zeroed_outputs[X_INDEX] : zeroed_outputs[X_INDEX];
 assign negated_outputs[Y_INDEX] = negate_input[Y_INDEX] ? ~zeroed_outputs[Y_INDEX] : zeroed_outputs[Y_INDEX];
 
-assign function_output =  ADD_2S_COMPLIMENT ? negated_outputs[X_INDEX] + negated_outputs[Y_INDEX] : negated_outputs[X_INDEX] & negated_outputs[Y_INDEX];
+assign function_output =  function_switch ? negated_outputs[X_INDEX] + negated_outputs[Y_INDEX] : negated_outputs[X_INDEX] & negated_outputs[Y_INDEX];
 assign temp_output = negate_output ? ~function_output : function_output;
 
 assign zero_flag = (0 == temp_output) ? 1'b1 : 1'b0;
