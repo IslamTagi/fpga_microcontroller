@@ -80,7 +80,7 @@ module ControlProcessingUnit
     //registers outputs
     wire [WORD_SIZE-1:0] a_register;
     wire [WORD_SIZE-1:0] d_register;
-    assign ram_register_out = read_data_ram[address_ram];
+    assign ram_register_out = read_data_ram;
     assign a_register_out = a_register;
     assign d_register_out = d_register;
     
