@@ -35,7 +35,6 @@ module ReadOnlyMemory
 
 // define register array 
 reg [WORD_SIZE-1:0] memory_block [0:(1<<ADDRESS_SIZE)-1]; // shift to allow for 2^ADDRESS_SIZE register blocks
-integer i;
 
 initial
 begin

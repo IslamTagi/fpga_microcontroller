@@ -38,11 +38,24 @@ module Registers
 
 always @ (posedge clock) 
 begin
-    // A-register 
-    a_register <= reset ? 0 : (load_a ? in_a : a_register);
-    
-    // D-register 
-    d_register  <= reset ? 0 : (load_d ? in_d : d_register);
+    // A-register
+    if (1'b1 == reset)
+    begin
+        a_register = {WORD_SIZE{1'b0}};
+        d_register = {WORD_SIZE{1'b0}};
+    end
+    else
+    begin
+        if(1'b1 == load_a)
+        begin
+            a_register <= in_a;
+        end
+        
+        if(1'b1 == load_d)
+        begin
+            d_register <= in_d;
+        end
+    end
 end
 
 endmodule
