@@ -112,7 +112,6 @@ ReadOnlyMemory
 )
 rom
 (
-    .clock          (clock),
     .address        (address_rom),
     .read_data      (instruction_word)
 );

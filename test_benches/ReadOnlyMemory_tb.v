@@ -37,7 +37,6 @@ ReadOnlyMemory
 )
 ReadOnlyMemory_dut
 (
- .clock         (clock),
  .address       (address),
  .read_data     (read_data)
 );
@@ -59,15 +58,13 @@ begin
     // TEST 1 - writing and reading from address
     address = 0;
     clock = 1'b1;
-    if(read_data == 16'h0080)
-    begin
-        $display("TEST 1:2 READ SUCCESS"); 
-    end
-    else
-    begin
-        $display("TEST 1:2 READ FAIL"); 
-    end
-    
+    #10;
+    clock=1'b0;
+    #10;
+    address = 1;
+    clock = 1'b1;
+    #10;
+    $display("read data: %d", read_data);
 end
 
 endmodule

@@ -75,7 +75,7 @@ module RandomAccessMemory
     input [(`TOTAL_ADDRESS_SIZE)-1:0]   address,
     input                               write_enable,
     input [WORD_SIZE-1:0]               write_data,
-    output reg [WORD_SIZE-1:0]          read_data,
+    output [WORD_SIZE-1:0]              read_data,
     output                              overflow_flag,
 
     // PIN ASSIGNMENTS
@@ -101,7 +101,7 @@ localparam PARTITION_2_SIZE         = 2**PERIPHERALS_ADDRESS_SIZE;
 localparam FULL_MEMORY_SIZE         = PARTITION_1_SIZE + PARTITION_2_SIZE;                                             
 
 //  registers and wires for internal routing
-reg  [(`TOTAL_ADDRESS_SIZE)-1:0]   routed_address;
+wire  [(`TOTAL_ADDRESS_SIZE)-1:0]   routed_address;
 wire [WORD_SIZE-1:0]            read_outputs [1:0];
 wire write_general   = (address < PARTITION_1_SIZE) && write_enable;
 wire write_peripheral    = (address >= PARTITION_1_SIZE) && 
@@ -113,7 +113,7 @@ MemoryInterface
     .WORD_SIZE      (WORD_SIZE),
     .ADDRESS_SIZE   (GENERAL_MEMORY_ADDRESS_SIZE)
 ) 
-GeneralMemory
+general_memory
 (
     .clock          (clock),
     .reset          (reset),
@@ -166,33 +166,15 @@ integer i;
 
 //  adjusts address for each partition
 //  e.g., if partition 2 starts at address = 8, routed_address gets set to (address - 8)
-always @ *
-begin
+assign read_data = reset ? read_outputs[0] :
+                        (address < PARTITION_1_SIZE) ? read_outputs[0] :
+                        (address < (PARTITION_1_SIZE + PARTITION_2_SIZE)) ? read_outputs[1] :
+                        {WORD_SIZE{1'b1}};
 
-    if (1'b1 == reset) 
-    begin
-        routed_address     = {(`TOTAL_ADDRESS_SIZE){1'b0}};
-        read_data = read_outputs[0];
-    end 
-    
-    else if (address >= 0 && address < PARTITION_1_SIZE) 
-    begin
-        routed_address     = address;
-        read_data = read_outputs[0];
-    end 
-    
-    else if ((address >= PARTITION_1_SIZE) && (address < (PARTITION_1_SIZE + PARTITION_2_SIZE))) 
-    begin
-        routed_address     = address - PARTITION_1_SIZE;
-        read_data = read_outputs[1];
-    end 
-    
-    else
-    begin
-        routed_address = {(`TOTAL_ADDRESS_SIZE){1'bx}};
-        read_data = {WORD_SIZE{1'b1}};
-    end
-end
+assign routed_address = reset ? {(`TOTAL_ADDRESS_SIZE){1'b0}} :
+                        (address < PARTITION_1_SIZE) ? address :
+                        (address < (PARTITION_1_SIZE + PARTITION_2_SIZE)) ? (address - PARTITION_1_SIZE) :
+                        {(`TOTAL_ADDRESS_SIZE){1'bx}};
 
 //  overflow flag set high if address is larger than RAM
 assign overflow_flag = address > (FULL_MEMORY_SIZE-1) ? 1'b1: 1'b0;

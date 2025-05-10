@@ -1,24 +1,18 @@
+@2
+D=A
 @LED_WRITE_REG
-M=1
-@3
+M=D
+@0
 D=A
 @DAC_WRITE_REG
 M=D
-// (LOOP)
-// @DAC_WRITE_REG
-// D=M+1
-// @DAC_WRITE_REG
-// M=D
-// @64
-// D=D-A
-// @LOOP
-// D;JLT
-// @3
-// D=A
-// @DAC_WRITE_REG
-// M=D
-// (STALL)
-// @STALL
-// 0;JMP
-
-
+(LOOP)
+@DAC_WRITE_REG
+M=M+1
+D=M
+@64
+D=A-D
+@LOOP
+D;JGT
+@LED_WRITE_REG
+M=M+1
