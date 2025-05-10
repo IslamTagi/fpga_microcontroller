@@ -14,7 +14,7 @@ Simulate a jump
 
 `timescale 1 ns/100 ps
 
-module MicroProcessor_tb;
+module ControlProcessingUnit_tb;
 
  // parameters
 localparam WORD_SIZE         = 16;
@@ -42,7 +42,7 @@ ControlProcessingUnit
 #(
     .WORD_SIZE(WORD_SIZE)
 ) 
-MicroProcessor_dut 
+ControlProcessingUnit_dut 
 (
     .clock          (clock),
     .reset          (reset),
@@ -53,9 +53,9 @@ MicroProcessor_dut
     .write_data_ram (write_data_ram),
     .address_rom    (address_rom),
     .pc_held        (pc_held),
-    .a_register     (a_register),
-    .d_register     (d_register),
-    .ram_register   (ram_register)
+    .a_register_out     (a_register),
+    .d_register_out     (d_register),
+    .ram_register_out   (ram_register)
 
 );
 
@@ -74,28 +74,63 @@ begin
     instruction = 1'b0;
     read_data_ram = 1'b0;
 
-    #10 
+    #10;
     reset = 1'b0;
-    
-    //Test 1: A-instruction -> @5
-    instruction = 16'h0080;   
+    instruction = 16'h0002;
+    $display("@2");
     #10;
-    
-    // Test 2: C-instruction -> D = A
-    instruction = 16'hEC10;
+    instruction = 16'hec10;
+    $display("D=A");
     #10;
-    
-    // Test 3: A-instruction -> @10
-    instruction = 16'h000A;
+    instruction = 16'h000a;
+    $display("@LED_WRITE_REG");
+    #10;
+    instruction = 16'he308;
+    $display("M=D");
+    #10;
+    instruction = 16'h0003;
+    $display("@3");
+    #10;
+    instruction = 16'hec10;
+    $display("D=A");
+    #10;
+    instruction = 16'h000c;
+    $display("@DAC_WRITE_REG");
+    #10;
+    instruction = 16'he308;
+    $display("M=D");
+    #10;
+    instruction = 16'h000c;
+    $display("(LOOP)");
+    $display("@DAC_WRITE_REG");
+    #10;
+    instruction = 16'hfdc8;
+    $display("M=M+1");
+    #10;
+    instruction = 16'hfc10;
+    $display("D=M");
+    #10;
+    instruction = 16'h000a;
+    $display("@10");
+    #10;
+    instruction = 16'he1d0;
+    $display("D=A-D");
+    #10;
+    instruction = 16'h0008;
+    $display("@LOOP");
+    #10;
+    instruction = 16'he301;
+    $display("D;JGT");
+    #10;
+    instruction = 16'h000a;
+    $display("@LED_WRITE_REG");
+    #10;
+    instruction = 16'hfdc8;
+    $display("M=M+1");
     #10;
 
-    // Test 4: C-instruction -> M = D
-    //instruction = 16'hE608;
-    instruction = 16'hE308;
-    #10;
-		
-	$display("%t ns\tCUjump Simulation Finished", $time);
-	$stop;
-	end
+    $display("%t ns\tCUjump Simulation Finished", $time);
+    $stop;
+    end
 
 endmodule

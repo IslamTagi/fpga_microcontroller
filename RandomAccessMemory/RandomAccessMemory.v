@@ -62,6 +62,7 @@ module RandomAccessMemory
     // peripheral parameters
     parameter   PERIPHERALS_ADDRESS_SIZE      = 4,
     parameter   GPIO_SIZE                     = 4,
+    parameter   LED_SIZE                      = 4,
     parameter   DAC_SIZE                      = 8,
     parameter   SCREEN_DATA_SIZE              = 16
 ) 
@@ -74,11 +75,12 @@ module RandomAccessMemory
     input [(`TOTAL_ADDRESS_SIZE)-1:0]   address,
     input                               write_enable,
     input [WORD_SIZE-1:0]               write_data,
-    output reg [WORD_SIZE-1:0]          read_data,
+    output [WORD_SIZE-1:0]              read_data,
     output                              overflow_flag,
 
     // PIN ASSIGNMENTS
     input  [GPIO_SIZE-1:0]      gpio_write,
+    output [LED_SIZE-1:0]       led_value,
     output [DAC_SIZE-1:0]       dac_value,
     output                      timer_out,
 
@@ -99,7 +101,7 @@ localparam PARTITION_2_SIZE         = 2**PERIPHERALS_ADDRESS_SIZE;
 localparam FULL_MEMORY_SIZE         = PARTITION_1_SIZE + PARTITION_2_SIZE;                                             
 
 //  registers and wires for internal routing
-reg  [(`TOTAL_ADDRESS_SIZE)-1:0]   routed_address;
+wire  [(`TOTAL_ADDRESS_SIZE)-1:0]   routed_address;
 wire [WORD_SIZE-1:0]            read_outputs [1:0];
 wire write_general   = (address < PARTITION_1_SIZE) && write_enable;
 wire write_peripheral    = (address >= PARTITION_1_SIZE) && 
@@ -111,7 +113,7 @@ MemoryInterface
     .WORD_SIZE      (WORD_SIZE),
     .ADDRESS_SIZE   (GENERAL_MEMORY_ADDRESS_SIZE)
 ) 
-GeneralMemory
+general_memory
 (
     .clock          (clock),
     .reset          (reset),
@@ -121,14 +123,13 @@ GeneralMemory
     .read_data      (read_outputs[0])
 );
 
-
-
 //  instantiation of peripheral memory
 PeripheralInterface
 #(
     .WORD_SIZE          (WORD_SIZE),
     .ADDRESS_SIZE       (PERIPHERALS_ADDRESS_SIZE),
     .GPIO_SIZE          (GPIO_SIZE),
+    .LED_SIZE           (LED_SIZE),
     .DAC_SIZE           (DAC_SIZE),
     .SCREEN_DATA_SIZE   (SCREEN_DATA_SIZE)
 )
@@ -146,6 +147,7 @@ peripheral_interface
     
     // PIN ASSIGNMENTS
     .gpio_write (gpio_write),
+    .led_value  (led_value),
     .dac_value  (dac_value),
     .timer_out  (timer_out),
 
@@ -164,33 +166,15 @@ integer i;
 
 //  adjusts address for each partition
 //  e.g., if partition 2 starts at address = 8, routed_address gets set to (address - 8)
-always @ *
-begin
+assign read_data = reset ? read_outputs[0] :
+                        (address < PARTITION_1_SIZE) ? read_outputs[0] :
+                        (address < (PARTITION_1_SIZE + PARTITION_2_SIZE)) ? read_outputs[1] :
+                        {WORD_SIZE{1'b1}};
 
-    if (1'b1 == reset) 
-    begin
-        routed_address     = {(`TOTAL_ADDRESS_SIZE){1'b0}};
-        read_data = read_outputs[0];
-    end 
-    
-    else if (address >= 0 && address < PARTITION_1_SIZE) 
-    begin
-        routed_address     = address;
-        read_data = read_outputs[0];
-    end 
-    
-    else if ((address >= PARTITION_1_SIZE) && (address < (PARTITION_1_SIZE + PARTITION_2_SIZE))) 
-    begin
-        routed_address     = address - PARTITION_1_SIZE;
-        read_data = read_outputs[1];
-    end 
-    
-    else
-    begin
-        routed_address = {(`TOTAL_ADDRESS_SIZE){1'bx}};
-        read_data = {WORD_SIZE{1'b1}};
-    end
-end
+assign routed_address = reset ? {(`TOTAL_ADDRESS_SIZE){1'b0}} :
+                        (address < PARTITION_1_SIZE) ? address :
+                        (address < (PARTITION_1_SIZE + PARTITION_2_SIZE)) ? (address - PARTITION_1_SIZE) :
+                        {(`TOTAL_ADDRESS_SIZE){1'bx}};
 
 //  overflow flag set high if address is larger than RAM
 assign overflow_flag = address > (FULL_MEMORY_SIZE-1) ? 1'b1: 1'b0;

@@ -34,6 +34,7 @@ reg [ADDRESS_SIZE-1:0] load_value;
 
 // outputs
 wire [ADDRESS_SIZE-1:0] address;
+wire pc_held;
 
 ProgramCounter 
 #(
@@ -44,9 +45,10 @@ ProgramCounter_dut
    .clock         	(clock),
    .reset         	(reset),
    .increment_enable (increment_enable),
-   .load_enable      (load_enable),
+   .load_pc          (load_enable),
    .load_value    	(load_value),
-   .address       	(address)
+   .address       	(address),
+   .pc_held          (pc_held)
 );
 
 // Clock generation

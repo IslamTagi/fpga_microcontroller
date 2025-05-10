@@ -28,6 +28,7 @@ module PeripheralInterface
    parameter   WORD_SIZE = 8,
    parameter   ADDRESS_SIZE = 4,
    parameter   GPIO_SIZE = 4,
+   parameter   LED_SIZE = 4,
    parameter   DAC_SIZE = 8,
    parameter   SCREEN_DATA_SIZE = 16
 )
@@ -40,10 +41,11 @@ module PeripheralInterface
     input [ADDRESS_SIZE-1:0]    address,
     input                       write_enable,
     input [WORD_SIZE-1:0]       write_data,
-    output reg [WORD_SIZE-1:0]  read_data,
+    output [WORD_SIZE-1:0]      read_data,
     
     // PIN ASSIGNMENTS
     input  [GPIO_SIZE-1:0]      gpio_write,
+    output [LED_SIZE-1:0]       led_value,
     output [DAC_SIZE-1:0]       dac_value,
     output                      timer_out,
 
@@ -60,7 +62,6 @@ module PeripheralInterface
 
 // define register array 
 reg [WORD_SIZE-1:0] memory_block [0:(1<<ADDRESS_SIZE)-1]; // shift to allow for 2^ADDRESS_SIZE register blocks
-integer i;
 
 /*---------- gpio -----------*/
 localparam GPIO_BASE_ADDRESS     = 0;
@@ -76,12 +77,31 @@ GPIOPeripheral
 )
 gpio_peripheral
 (
-    .button_input (gpio_write),
-    .button_output  (gpio_read)
+    .gpio_input (gpio_write),
+    .gpio_output  (gpio_read)
+);
+
+/*---------- led -----------*/
+localparam LED_BASE_ADDRESS     = (GPIO_BASE_ADDRESS + GPIO_REG_NUM) +1;
+localparam LED_WRITE_REG_OFFSET = 0;
+localparam LED_READ_REG_OFFSET  = LED_WRITE_REG_OFFSET + 1;
+localparam LED_REG_NUM          = LED_READ_REG_OFFSET; // last register
+
+wire [LED_SIZE-1:0]    led_write  = memory_block[LED_BASE_ADDRESS+LED_WRITE_REG_OFFSET];
+wire [LED_SIZE-1:0]    led_read;
+
+GPIOPeripheral
+#(
+    .GPIO_SIZE (GPIO_SIZE)
+)
+led_peripheral
+(
+    .gpio_input (led_write),
+    .gpio_output  (led_read)
 );
 
 /*---------- dac -----------*/
-localparam DAC_BASE_ADDRESS     = (GPIO_BASE_ADDRESS + GPIO_REG_NUM) +1;
+localparam DAC_BASE_ADDRESS     = (LED_BASE_ADDRESS + LED_REG_NUM) +1;
 localparam DAC_WRITE_REG_OFFSET = 0;
 localparam DAC_READ_REG_OFFSET  = DAC_WRITE_REG_OFFSET + 1;
 localparam DAC_REG_NUM          = DAC_READ_REG_OFFSET; // last register
@@ -170,6 +190,7 @@ assign dac_percentage = (dac_read * 100) / {DAC_SIZE{1'b1}};
 LT24Top
 #(
     .GPIO_SIZE         (GPIO_SIZE),
+    .LED_SIZE          (LED_SIZE),
     .DOUBLE_DIGIT_SIZE (DOUBLE_DIGIT_SIZE)
 )
 screen_display
@@ -179,6 +200,7 @@ screen_display
 
     // peripheral data
     .gpio_input     (gpio_read),
+    .led_input      (led_read),
     .dac_percentage (dac_percentage),
 
     // screen pins
@@ -191,6 +213,7 @@ screen_display
     .lt24_lcd_on    (lt24_lcd_on)
 );
 
+integer i;
 
 always @ (posedge clock)
 begin
@@ -200,7 +223,6 @@ begin
         begin
             memory_block[i] = {WORD_SIZE{1'b0}};
         end
-        read_data = {WORD_SIZE{1'b0}};
     end
     else
     begin
@@ -208,22 +230,19 @@ begin
         begin
             memory_block[address] = write_data;
         end
-        case (address)
-            (GPIO_BASE_ADDRESS+GPIO_READ_REG_OFFSET):       read_data = gpio_read;
-            (DAC_BASE_ADDRESS+DAC_READ_REG_OFFSET):         read_data = dac_read;
-            (TIMER_BASE_ADDRESS+TIMER_TIMER_REG_OFFSET):    read_data = timer_value;
-            default:                                        read_data = memory_block[address];
-        endcase
-        
     end
 end
 
 
+assign led_value = led_read;
 assign dac_value = dac_read;
 assign timer_out = timer_clock_out;
 
-
-
-
+assign read_data = reset ? {WORD_SIZE{1'b0}} :
+                        ((GPIO_BASE_ADDRESS+GPIO_READ_REG_OFFSET) == address) ? gpio_read :
+                        ((LED_BASE_ADDRESS+LED_READ_REG_OFFSET) == address) ? led_read :
+                        ((DAC_BASE_ADDRESS+DAC_READ_REG_OFFSET) == address) ? dac_read :
+                        ((TIMER_BASE_ADDRESS+TIMER_TIMER_REG_OFFSET) == address) ? timer_value :
+                        memory_block[address];
 
 endmodule

@@ -41,11 +41,11 @@ module ArithmeticLogicUnit
     input                               negate_output,
     
     //flags
-    output reg                          zero_flag,
-    output reg                          negative_flag,
+    output                              zero_flag,
+    output                              negative_flag,
     
     //ouputs
-    output reg signed [WORD_SIZE-1:0]   computed_output
+    output signed [WORD_SIZE-1:0]       computed_output
 );
 
 localparam X_INDEX = 0;
@@ -56,39 +56,23 @@ localparam BITWISE_AND          = 1'b0;
 localparam ADD_2S_COMPLIMENT    = 1'b1;
 
 // carry intermediate x and y values
-reg signed [WORD_SIZE-1:0] zeroed_outputs [1:0];   // post zero_input
-reg signed [WORD_SIZE-1:0] negated_outputs [1:0];  // post negate_input
-reg signed [WORD_SIZE-1:0] function_output;        // post function_switch
-reg signed [WORD_SIZE-1:0] temp_output;            // for processing output flags
+wire signed [WORD_SIZE-1:0] zeroed_outputs [1:0];   // post zero_input
+wire signed [WORD_SIZE-1:0] negated_outputs [1:0];  // post negate_input
+wire signed [WORD_SIZE-1:0] function_output;        // post function_switch
+wire signed [WORD_SIZE-1:0] temp_output;            // for processing output flags
 
 
-always @ (*) 
-begin
-    
-    // process zero_input --> sets all values to zero if zero_input set, otherwise maintains value
-    zeroed_outputs[X_INDEX] = x & {WORD_SIZE{~zero_input[X_INDEX]}};
-    zeroed_outputs[Y_INDEX] = y & {WORD_SIZE{~zero_input[Y_INDEX]}};
-    
-    // process negate_input --> bitwise negation
-    negated_outputs[X_INDEX] = negate_input[X_INDEX] ? ~zeroed_outputs[X_INDEX] : zeroed_outputs[X_INDEX];
-    negated_outputs[Y_INDEX] = negate_input[Y_INDEX] ? ~zeroed_outputs[Y_INDEX] : zeroed_outputs[Y_INDEX];
-    
-    // process function_switch
-    case (function_switch)
-    
-        BITWISE_AND:        function_output = negated_outputs[X_INDEX] & negated_outputs[Y_INDEX];
-        ADD_2S_COMPLIMENT:  function_output = negated_outputs[X_INDEX] + negated_outputs[Y_INDEX];
-        
-        default:            function_output = negated_outputs[X_INDEX] & negated_outputs[Y_INDEX];
-    endcase
-    
-    // process negate_output
-    temp_output = negate_output ? ~function_output : function_output;
-    
-    zero_flag = (0 == temp_output) ? 1'b1 : 1'b0;
-    negative_flag = (temp_output < 0) ? 1'b1 : 1'b0;
-    computed_output = temp_output;
-    
-end
+assign zeroed_outputs[X_INDEX] = x & {WORD_SIZE{~zero_input[X_INDEX]}};
+assign zeroed_outputs[Y_INDEX] = y & {WORD_SIZE{~zero_input[Y_INDEX]}};
+
+assign negated_outputs[X_INDEX] = negate_input[X_INDEX] ? ~zeroed_outputs[X_INDEX] : zeroed_outputs[X_INDEX];
+assign negated_outputs[Y_INDEX] = negate_input[Y_INDEX] ? ~zeroed_outputs[Y_INDEX] : zeroed_outputs[Y_INDEX];
+
+assign function_output =  function_switch ? negated_outputs[X_INDEX] + negated_outputs[Y_INDEX] : negated_outputs[X_INDEX] & negated_outputs[Y_INDEX];
+assign temp_output = negate_output ? ~function_output : function_output;
+
+assign zero_flag = (0 == temp_output) ? 1'b1 : 1'b0;
+assign negative_flag = (temp_output < 0) ? 1'b1 : 1'b0;
+assign computed_output = temp_output;
 
 endmodule

@@ -19,13 +19,13 @@ module GPIOPeripheral
     parameter GPIO_SIZE = 8
 )
 (
-    input      [GPIO_SIZE-1:0] button_input,
-    output     [GPIO_SIZE-1:0] button_output
+    input      [GPIO_SIZE-1:0] gpio_input,
+    output     [GPIO_SIZE-1:0] gpio_output
 );
 
 wire [GPIO_SIZE-1:0] gpio_buffer;
 
-assign gpio_buffer = button_input;
-assign button_output = gpio_buffer;
+assign gpio_buffer = gpio_input;
+assign gpio_output = gpio_buffer;
 
 endmodule

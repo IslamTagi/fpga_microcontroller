@@ -15,7 +15,7 @@
 
 # Quartus Prime Version 22.1std.2 Build 922 07/20/2023 SC Lite Edition
 # File: C:\Users\islam\Workspace\ELEC5566M-Mini-Project-Group-3\FPGA_Microcontroller.tcl
-# Generated on: Sun May  4 03:03:50 2025
+# Generated on: Thu May  8 09:35:36 2025
 
 package require ::quartus::project
 
@@ -42,14 +42,17 @@ set_location_assignment PIN_AD20 -to lt24_cs_n
 set_location_assignment PIN_AH18 -to lt24_rd_n
 set_location_assignment PIN_AH17 -to lt24_wr_n
 set_location_assignment PIN_AJ21 -to lt24_lcd_on
-set_location_assignment PIN_AE11 -to image_input[0]
-set_location_assignment PIN_AB12 -to dac_percentage[0]
-set_location_assignment PIN_AC12 -to dac_percentage[1]
-set_location_assignment PIN_AF9 -to dac_percentage[2]
-set_location_assignment PIN_AF10 -to dac_percentage[3]
-set_location_assignment PIN_AD11 -to dac_percentage[4]
 set_location_assignment PIN_AA14 -to gpio_write[0]
 set_location_assignment PIN_AA15 -to gpio_write[1]
 set_location_assignment PIN_W15 -to gpio_write[2]
 set_location_assignment PIN_Y16 -to gpio_write[3]
 set_location_assignment PIN_AE12 -to reset
+set_location_assignment PIN_W20 -to d_register[7]
+set_location_assignment PIN_Y19 -to d_register[6]
+set_location_assignment PIN_W19 -to d_register[5]
+set_location_assignment PIN_W17 -to d_register[4]
+set_location_assignment PIN_V18 -to d_register[3]
+set_location_assignment PIN_V17 -to d_register[2]
+set_location_assignment PIN_W16 -to d_register[1]
+set_location_assignment PIN_V16 -to d_register[0]
+set_location_assignment PIN_W21 -to d_register[8]

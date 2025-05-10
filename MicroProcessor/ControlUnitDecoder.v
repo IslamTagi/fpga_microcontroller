@@ -55,16 +55,16 @@ localparam DEST_D_SHIFT         = DEST_RAM_SHIFT+1;
 localparam DEST_A_SHIFT         = DEST_D_SHIFT+1;
 
 //AND gates
-    assign load_ram     = instruction[INSTR_TYPE_SHIFT]     & instruction[DEST_RAM_SHIFT];
-    assign load_d       = instruction[INSTR_TYPE_SHIFT]     & instruction[DEST_D_SHIFT]; 
-    assign load_a       = (~instruction[INSTR_TYPE_SHIFT])  | instruction[DEST_A_SHIFT]; 
+assign load_ram     = instruction[INSTR_TYPE_SHIFT]     & instruction[DEST_RAM_SHIFT];
+assign load_d       = instruction[INSTR_TYPE_SHIFT]     & instruction[DEST_D_SHIFT]; 
+assign load_a       = (~instruction[INSTR_TYPE_SHIFT])  | (instruction[INSTR_TYPE_SHIFT] & instruction[DEST_A_SHIFT]); 
 
-    // "a bit” selects between the value in the A and M to be used in the ALU
-    wire select_a_ram       = instruction[INSTR_TYPE_SHIFT] & instruction[AM_SELECT_SHIFT]; // select between a or ram for y input
+// "a bit” selects between the value in the A and M to be used in the ALU
+wire select_a_ram       = instruction[INSTR_TYPE_SHIFT] & instruction[AM_SELECT_SHIFT]; // select between a or ram for y input
 //OR gate
     
 //MUX
-    assign in_a = instruction[INSTR_TYPE_SHIFT] ? alu_output : instruction;
-    assign alu_y = select_a_ram ? read_data_ram : a_register;
+assign in_a = instruction[INSTR_TYPE_SHIFT] ? alu_output : instruction;
+assign alu_y = select_a_ram ? read_data_ram : a_register;
 
 endmodule

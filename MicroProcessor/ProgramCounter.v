@@ -50,30 +50,31 @@ begin
     if (1'b1 == reset)
     begin
         address <= 0;
+        pc_held <= 1'b0;
     end
-    
-    else if (1'b1 == load_pc)
-    begin
-        address <= load_value;
-    end
-    
-    else if (1'b1 ==increment_enable)
-    begin
-        if({ADDRESS_SIZE{1'b1}} != address)
-        begin
-            address <= address+1;
-        end
-        else
-        begin
-            address <= address;
-        end
-    end
-
     else
     begin
-        address <= address;
-        pc_held <= 1'b1;
+
+        if (1'b1 == load_pc)
+        begin
+            address <= load_value;
+        end
+
+        else if (1'b1 == increment_enable)
+        begin
+            if({ADDRESS_SIZE{1'b1}} != address)
+            begin
+                address <= address + 1'b1;
+            end
+        end
+
+        else
+        begin
+            pc_held <= 1'b1;
+        end
     end
+    
+    
 end
 
 endmodule

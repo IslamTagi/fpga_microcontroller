@@ -36,7 +36,7 @@ module MemoryInterface
     input [ADDRESS_SIZE-1:0]    address,
     input                       write_enable,
     input [WORD_SIZE-1:0]       write_data,
-    output reg [WORD_SIZE-1:0]  read_data
+    output [WORD_SIZE-1:0]      read_data
 );
 
 // define register array 
@@ -51,7 +51,6 @@ begin
         begin
             memory_block[i] = {WORD_SIZE{1'b0}};
         end
-        read_data = {WORD_SIZE{1'b0}};
     end
     else
     begin
@@ -59,8 +58,9 @@ begin
         begin
             memory_block[address] = write_data;
         end
-        read_data = memory_block[address];
     end
 end
+
+assign read_data = memory_block[address];
 
 endmodule
