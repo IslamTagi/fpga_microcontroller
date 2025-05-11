@@ -65,9 +65,8 @@ reg [WORD_SIZE-1:0] memory_block [0:(1<<ADDRESS_SIZE)-1]; // shift to allow for 
 
 /*---------- gpio -----------*/
 localparam GPIO_BASE_ADDRESS     = 0;
-localparam GPIO_WRITE_REG_OFFSET = 0;
-localparam GPIO_READ_REG_OFFSET  = GPIO_WRITE_REG_OFFSET + 1;
-localparam GPIO_REG_NUM          = GPIO_READ_REG_OFFSET; // last register
+localparam GPIO_READ_REG_OFFSET  = 0;
+localparam GPIO_REG_NUM          = GPIO_READ_REG_OFFSET + 1; // last register
 
 wire [WORD_SIZE-1:0]    gpio_read;
 
@@ -82,10 +81,9 @@ gpio_peripheral
 );
 
 /*---------- led -----------*/
-localparam LED_BASE_ADDRESS     = (GPIO_BASE_ADDRESS + GPIO_REG_NUM) +1;
+localparam LED_BASE_ADDRESS     = (GPIO_BASE_ADDRESS + GPIO_REG_NUM);
 localparam LED_WRITE_REG_OFFSET = 0;
-localparam LED_READ_REG_OFFSET  = LED_WRITE_REG_OFFSET + 1;
-localparam LED_REG_NUM          = LED_READ_REG_OFFSET; // last register
+localparam LED_REG_NUM          = LED_WRITE_REG_OFFSET + 1; // last register
 
 wire [LED_SIZE-1:0]    led_write  = memory_block[LED_BASE_ADDRESS+LED_WRITE_REG_OFFSET];
 wire [LED_SIZE-1:0]    led_read;
@@ -101,10 +99,9 @@ led_peripheral
 );
 
 /*---------- dac -----------*/
-localparam DAC_BASE_ADDRESS     = (LED_BASE_ADDRESS + LED_REG_NUM) +1;
+localparam DAC_BASE_ADDRESS     = (LED_BASE_ADDRESS + LED_REG_NUM);
 localparam DAC_WRITE_REG_OFFSET = 0;
-localparam DAC_READ_REG_OFFSET  = DAC_WRITE_REG_OFFSET + 1;
-localparam DAC_REG_NUM          = DAC_READ_REG_OFFSET; // last register
+localparam DAC_REG_NUM          = DAC_WRITE_REG_OFFSET + 1; // last register
 
 wire [DAC_SIZE-1:0]    dac_write  = memory_block[DAC_BASE_ADDRESS+DAC_WRITE_REG_OFFSET];
 wire [DAC_SIZE-1:0]    dac_read;
@@ -120,7 +117,7 @@ dac_peripheral
 );
 
 /*---------- timer -----------*/
-localparam TIMER_BASE_ADDRESS       = (DAC_BASE_ADDRESS + DAC_REG_NUM) +1; // start at next address
+localparam TIMER_BASE_ADDRESS       = (DAC_BASE_ADDRESS + DAC_REG_NUM); // start at next address
 localparam TIMER_CONTROL_REG_OFFSET = 0;
 localparam TIMER_DIVIDER_REG_OFFSET = TIMER_CONTROL_REG_OFFSET + 1;
 localparam TIMER_IMPULSE_REG_OFFSET = TIMER_DIVIDER_REG_OFFSET + 1;
@@ -240,8 +237,6 @@ assign timer_out = timer_clock_out;
 
 assign read_data = reset ? {WORD_SIZE{1'b0}} :
                         ((GPIO_BASE_ADDRESS+GPIO_READ_REG_OFFSET) == address) ? gpio_read :
-                        ((LED_BASE_ADDRESS+LED_READ_REG_OFFSET) == address) ? led_read :
-                        ((DAC_BASE_ADDRESS+DAC_READ_REG_OFFSET) == address) ? dac_read :
                         ((TIMER_BASE_ADDRESS+TIMER_TIMER_REG_OFFSET) == address) ? timer_value :
                         memory_block[address];
 
