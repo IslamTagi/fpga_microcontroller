@@ -1,18 +1,14 @@
-@2
+@5000
 D=A
-@LED_WRITE_REG
+@TIMER_DIVIDER_REG
 M=D
-@0
+@10000
 D=A
-@DAC_WRITE_REG
+@TIMER_IMPULSE_REG
 M=D
-(LOOP)
-@DAC_WRITE_REG
-M=M+1
-D=M
-@64
-D=A-D
-@LOOP
-D;JGT
+@11 // source = divider, mode = impulse out, auto_reload = on, enable = on
+D=A
+@TIMER_CONTROL_REG
+M=D
 @LED_WRITE_REG
-M=M+1
+M=1
