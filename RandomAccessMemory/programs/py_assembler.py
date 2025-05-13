@@ -47,6 +47,8 @@ predefined = {
     'TIMER_CONTROL_REG': peripheral_base+3, 'TIMER_DIVIDER_REG': peripheral_base+4, 
     'TIMER_IMPULSE_REG': peripheral_base+5, 'TIMER_LOAD_REG': peripheral_base+6,
     'TIMER_TIMER_REG': peripheral_base+7,
+
+    'PWM_DUTY_CYCLE_REG': peripheral_base+8,
 }
 for i in range(16):
     predefined[f'R{i}'] = i

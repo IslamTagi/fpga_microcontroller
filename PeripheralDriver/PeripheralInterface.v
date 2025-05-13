@@ -21,6 +21,7 @@
  read_data: data being returned from register
  dac_value: value going to DAC hardware
  timer_out: clock output from timer peripheral
+ pwm_out: pwm duty cycle output from pwm peripheral
 */
 
 module PeripheralInterface
@@ -48,6 +49,7 @@ module PeripheralInterface
     output [LED_SIZE-1:0]       led_value,
     output [DAC_SIZE-1:0]       dac_value,
     output                      timer_out,
+    output                      pwm_out,
 
     // PIN ASSIGNMENTS - SCREEN
     output                          lt24_wr_n,
@@ -123,7 +125,7 @@ localparam TIMER_DIVIDER_REG_OFFSET = TIMER_CONTROL_REG_OFFSET + 1;
 localparam TIMER_IMPULSE_REG_OFFSET = TIMER_DIVIDER_REG_OFFSET + 1;
 localparam TIMER_LOAD_REG_OFFSET    = TIMER_IMPULSE_REG_OFFSET + 1;
 localparam TIMER_TIMER_REG_OFFSET   = TIMER_LOAD_REG_OFFSET + 1;
-localparam TIMER_REG_NUM            = TIMER_TIMER_REG_OFFSET; // last register
+localparam TIMER_REG_NUM            = TIMER_TIMER_REG_OFFSET + 1; // last register
 
 // timer_control register
 localparam TIMER_ENABLE_SIZE    = 1;
@@ -178,12 +180,37 @@ timer_peripheral
     .prescale_error (timer_prescale_error)
 );
 
+/*---------- pwm -----------*/
+localparam PWM_BASE_ADDRESS     = (TIMER_BASE_ADDRESS + TIMER_REG_NUM);
+localparam PWM_DUTY_CYCLE_REG_OFFSET = 0;
+localparam PWM_REG_NUM          = PWM_DUTY_CYCLE_REG_OFFSET + 1; // last register
+
+wire [WORD_SIZE-1:0]    duty_cycle  = memory_block[PWM_BASE_ADDRESS+PWM_DUTY_CYCLE_REG_OFFSET];
+wire                    pwm_pulse_out;
+
+
+PulseWidthModulationGenerator
+#(
+    .WORD_SIZE (WORD_SIZE)
+)
+pwm_peripheral
+(
+    // inputs
+    .clock          (clock),
+    .reset          (reset),
+    .impulse_in     (timer_clock_out),
+    .duty_cycle     (duty_cycle),
+    
+    // output
+    .pwm_out        (pwm_pulse_out)
+);
+
 
 /*---------- screen -----------*/
 localparam DOUBLE_DIGIT_SIZE = 7;
 wire [(2*WORD_SIZE)-1:0] dac_percentage;
 assign dac_percentage = (dac_read * 100) / {DAC_SIZE{1'b1}};
-
+/*
 LT24Top
 #(
     .GPIO_SIZE         (GPIO_SIZE),
@@ -209,7 +236,7 @@ screen_display
     .lt24_data      (lt24_data),
     .lt24_lcd_on    (lt24_lcd_on)
 );
-
+*/
 integer i;
 
 always @ (posedge clock)
@@ -230,11 +257,12 @@ begin
     end
 end
 
-
 assign led_value = led_read;
 assign dac_value = dac_read;
 assign timer_out = timer_clock_out;
+assign pwm_out = pwm_pulse_out;
 
+// read output for peripheral data values meaning read values cannot be overwritten by register writes
 assign read_data = reset ? {WORD_SIZE{1'b0}} :
                         ((GPIO_BASE_ADDRESS+GPIO_READ_REG_OFFSET) == address) ? gpio_read :
                         ((TIMER_BASE_ADDRESS+TIMER_TIMER_REG_OFFSET) == address) ? timer_value :

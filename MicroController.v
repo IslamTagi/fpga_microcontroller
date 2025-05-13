@@ -70,6 +70,7 @@ module MicroController
     output [LED_SIZE-1:0]       led_value,
     output [DAC_SIZE-1:0]       dac_value,
     output                      timer_out,
+    output                      pwm_out,
 
     // PIN ASSIGNMENTS - SCREEN
     output                          lt24_wr_n,
@@ -171,6 +172,7 @@ ram
     .led_value      (led_value),
     .dac_value      (dac_value),
     .timer_out      (timer_out),
+    .pwm_out        (pwm_out),
 
     //screen pins
     .lt24_wr_n      (lt24_wr_n),
