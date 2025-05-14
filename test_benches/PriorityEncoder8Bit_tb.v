@@ -1,4 +1,5 @@
 /*
+ Priority Encoder 8-Bit Test Bench
  ---------------------------------------
  By: Ryan Jamal
  Date: 14.05.2025
@@ -22,7 +23,7 @@ reg [7:0] encoder_input;
 // outputs
 wire [2:0]    encoder_binary_output;
 
-PriorityEncoder8Bit PriorityEncoder8Bit_dut
+PriorityEncoder8Bit priority_encoder_8bit_dut
 (
     .encoder_input(encoder_input),
     .encoder_binary_output(encoder_binary_output)

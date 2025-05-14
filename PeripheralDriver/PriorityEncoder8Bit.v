@@ -18,8 +18,15 @@ module PriorityEncoder8Bit
 );
 
 // Priority Encoder Logic
-assign encoder_binary_output[0] = |{encoder_input[7], encoder_input[5], encoder_input[3], encoder_input[1]};
-assign encoder_binary_output[1] = |{encoder_input[7], encoder_input[6], encoder_input[3], encoder_input[2]};
-assign encoder_binary_output[2] = |{encoder_input[7], encoder_input[6], encoder_input[5], encoder_input[4]};
+assign encoder_binary_output = 
+    (encoder_input[7] == 1'b1) ? 3'b111 :
+    (encoder_input[6] == 1'b1) ? 3'b110 :
+    (encoder_input[5] == 1'b1) ? 3'b101 :
+    (encoder_input[4] == 1'b1) ? 3'b100 :
+    (encoder_input[3] == 1'b1) ? 3'b011 :
+    (encoder_input[2] == 1'b1) ? 3'b010 :
+    (encoder_input[1] == 1'b1) ? 3'b001 :
+    (encoder_input[0] == 1'b1) ? 3'b000 : 
+    3'b000;
 
 endmodule
