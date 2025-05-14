@@ -45,6 +45,7 @@ module PeripheralInterface
     
     // PIN ASSIGNMENTS
     input  [GPIO_SIZE-1:0]      gpio_write,
+    input  [7:0]                adc_input,
     output [LED_SIZE-1:0]       led_value,
     output [DAC_SIZE-1:0]       dac_value,
     output                      timer_out,
@@ -119,8 +120,21 @@ dac_peripheral
     .read_value  (dac_read)
 );
 
+/*---------- adc -----------*/
+localparam ADC_BASE_ADDRESS     = (DAC_BASE_ADDRESS + DAC_REG_NUM) +1;
+localparam ADC_READ_REG_OFFSET  = 0;
+localparam ADC_REG_NUM          = ADC_READ_REG_OFFSET; 
+
+wire [3:0]    adc_read;
+
+ADCPeripheral adc_peripheral
+(
+    .adc_input (adc_input),
+    .adc_binary_output (adc_read)
+);
+
 /*---------- timer -----------*/
-localparam TIMER_BASE_ADDRESS       = (DAC_BASE_ADDRESS + DAC_REG_NUM) +1; // start at next address
+localparam TIMER_BASE_ADDRESS       = (ADC_BASE_ADDRESS + ADC_REG_NUM) +1; // start at next address
 localparam TIMER_CONTROL_REG_OFFSET = 0;
 localparam TIMER_DIVIDER_REG_OFFSET = TIMER_CONTROL_REG_OFFSET + 1;
 localparam TIMER_IMPULSE_REG_OFFSET = TIMER_DIVIDER_REG_OFFSET + 1;
@@ -186,6 +200,7 @@ timer_peripheral
 localparam DOUBLE_DIGIT_SIZE = 7;
 wire [(2*WORD_SIZE)-1:0] dac_percentage;
 assign dac_percentage = (dac_read * 100) / {DAC_SIZE{1'b1}};
+assign adc_percentage = (adc_read * 100) / {4'b1111};
 
 LT24Top
 #(
@@ -202,6 +217,7 @@ screen_display
     .gpio_input     (gpio_read),
     .led_input      (led_read),
     .dac_percentage (dac_percentage),
+    .adc_percentage (adc_percentage),
 
     // screen pins
     .lt24_wr_n      (lt24_wr_n),
@@ -242,6 +258,7 @@ assign read_data = reset ? {WORD_SIZE{1'b0}} :
                         ((GPIO_BASE_ADDRESS+GPIO_READ_REG_OFFSET) == address) ? gpio_read :
                         ((LED_BASE_ADDRESS+LED_READ_REG_OFFSET) == address) ? led_read :
                         ((DAC_BASE_ADDRESS+DAC_READ_REG_OFFSET) == address) ? dac_read :
+                        ((ADC_BASE_ADDRESS+ADC_READ_REG_OFFSET) == address) ? adc_read :
                         ((TIMER_BASE_ADDRESS+TIMER_TIMER_REG_OFFSET) == address) ? timer_value :
                         memory_block[address];
 

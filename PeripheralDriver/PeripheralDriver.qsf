@@ -39,7 +39,7 @@
 
 set_global_assignment -name FAMILY "Cyclone V"
 set_global_assignment -name DEVICE 5CSEMA5F31C6
-set_global_assignment -name TOP_LEVEL_ENTITY ADCPeripheral
+set_global_assignment -name TOP_LEVEL_ENTITY PeripheralInterface
 set_global_assignment -name ORIGINAL_QUARTUS_VERSION 22.1STD.2
 set_global_assignment -name PROJECT_CREATION_TIME_DATE "17:06:37  APRIL 18, 2025"
 set_global_assignment -name LAST_QUARTUS_VERSION "22.1std.2 Lite Edition"
@@ -67,19 +67,6 @@ set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME OneShotClock_tb -section_
 set_global_assignment -name EDA_TEST_BENCH_NAME TimerClock_tb -section_id eda_simulation
 set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id TimerClock_tb
 set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME TimerClock_tb -section_id TimerClock_tb
-set_global_assignment -name VERILOG_FILE ../CounterNBit.v
-set_global_assignment -name VERILOG_FILE ../LT24Top.v
-set_global_assignment -name VERILOG_FILE ../LT24SpriteDisplay.v
-set_global_assignment -name VERILOG_FILE ../LT24Display.v
-set_global_assignment -name VERILOG_FILE DACPeripheral.v
-set_global_assignment -name VERILOG_FILE PeripheralInterface.v
-set_global_assignment -name VERILOG_FILE ../test_benches/OneShotClock_tb.v
-set_global_assignment -name VERILOG_FILE TimerPeripheral.v
-set_global_assignment -name VERILOG_FILE TimerController.v
-set_global_assignment -name VERILOG_FILE TimerClock.v
-set_global_assignment -name VERILOG_FILE OneShotClock.v
-set_global_assignment -name VERILOG_FILE EvenClockDivider.v
-set_global_assignment -name VERILOG_FILE ../test_benches/EvenClockDivider_tb.v
 set_location_assignment PIN_K14 -to clock
 set_location_assignment PIN_AD19 -to lt24_data[15]
 set_location_assignment PIN_AJ17 -to lt24_data[0]
@@ -117,17 +104,9 @@ set_location_assignment PIN_AD12 -to write_data[5]
 set_location_assignment PIN_AE11 -to write_data[6]
 set_location_assignment PIN_AC9 -to write_data[7]
 set_location_assignment PIN_AD10 -to write_enable
-set_global_assignment -name VERILOG_FILE ADCPeripheral.v
-set_global_assignment -name VERILOG_FILE PriorityEncoder8Bit.v
-set_global_assignment -name VERILOG_FILE ../test_benches/PriorityEncoder8Bit_tb.v
 set_global_assignment -name EDA_TEST_BENCH_NAME PriorityEncoder8Bit_tb -section_id eda_simulation
 set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id PriorityEncoder8Bit_tb
 set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME PriorityEncoder8Bit_tb -section_id PriorityEncoder8Bit_tb
-set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
-set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
-set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
-set_global_assignment -name VERILOG_FILE ../test_benches/PeripheralDriver_tb.v
-set_global_assignment -name VERILOG_FILE ../test_benches/ADCPeripheral_tb.v
 set_global_assignment -name EDA_TEST_BENCH_FILE ../test_benches/EvenClockDivider_tb.v -section_id EvenClockDivider_tb
 set_global_assignment -name EDA_TEST_BENCH_FILE ../test_benches/OneShotClock_tb.v -section_id OneShotClock_tb
 set_global_assignment -name EDA_TEST_BENCH_FILE ../test_benches/TimerClock_tb.v -section_id TimerClock_tb
@@ -148,4 +127,26 @@ set_location_assignment PIN_V16 -to adc_binary_output[0]
 set_location_assignment PIN_W16 -to adc_binary_output[1]
 set_location_assignment PIN_V17 -to adc_binary_output[2]
 set_location_assignment PIN_V18 -to adc_binary_output[3]
+set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
+set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
+set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
+set_global_assignment -name VERILOG_FILE ../LCDScreen/LT24Top.v
+set_global_assignment -name VERILOG_FILE ../LCDScreen/LT24SpriteDisplay.v
+set_global_assignment -name VERILOG_FILE ../LCDScreen/LT24Display.v
+set_global_assignment -name VERILOG_FILE ../LCDScreen/CounterNBit.v
+set_global_assignment -name VERILOG_FILE GPIOPeripheral.v
+set_global_assignment -name VERILOG_FILE DACPeripheral.v
+set_global_assignment -name VERILOG_FILE PeripheralInterface.v
+set_global_assignment -name VERILOG_FILE ../test_benches/OneShotClock_tb.v
+set_global_assignment -name VERILOG_FILE TimerPeripheral.v
+set_global_assignment -name VERILOG_FILE TimerController.v
+set_global_assignment -name VERILOG_FILE TimerClock.v
+set_global_assignment -name VERILOG_FILE OneShotClock.v
+set_global_assignment -name VERILOG_FILE EvenClockDivider.v
+set_global_assignment -name VERILOG_FILE ../test_benches/EvenClockDivider_tb.v
+set_global_assignment -name VERILOG_FILE ADCPeripheral.v
+set_global_assignment -name VERILOG_FILE PriorityEncoder8Bit.v
+set_global_assignment -name VERILOG_FILE ../test_benches/PriorityEncoder8Bit_tb.v
+set_global_assignment -name VERILOG_FILE ../test_benches/PeripheralDriver_tb.v
+set_global_assignment -name VERILOG_FILE ../test_benches/ADCPeripheral_tb.v
 set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
