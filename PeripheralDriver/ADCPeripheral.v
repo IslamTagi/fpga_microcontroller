@@ -28,6 +28,7 @@ PriorityEncoder8Bit priority_encoder_8bit
     .encoder_binary_output(encoder_binary_output)
 );
 
+// Scaling the output of the priority encoder to 4 bits
 assign adc_binary_output =  (encoder_binary_output == 3'b000) ? 4'd0 :
                             (encoder_binary_output == 3'b001) ? 4'd2 :
                             (encoder_binary_output == 3'b010) ? 4'd4 :

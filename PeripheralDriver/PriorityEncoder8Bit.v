@@ -17,7 +17,7 @@ module PriorityEncoder8Bit
     output     [2:0] encoder_binary_output
 );
 
-// Priority Encoder Logic
+// Priority encoder logic
 assign encoder_binary_output = 
     (encoder_input[7] == 1'b1) ? 3'b111 :
     (encoder_input[6] == 1'b1) ? 3'b110 :

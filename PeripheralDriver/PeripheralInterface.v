@@ -29,7 +29,7 @@ module PeripheralInterface
    parameter   ADDRESS_SIZE = 4,
    parameter   GPIO_SIZE = 4,
    parameter   LED_SIZE = 4,
-   parameter   DAC_SIZE = 8,
+   parameter   DAC_SIZE = 4,
    parameter   SCREEN_DATA_SIZE = 16
 )
 (  
@@ -199,8 +199,9 @@ timer_peripheral
 /*---------- screen -----------*/
 localparam DOUBLE_DIGIT_SIZE = 7;
 wire [(2*WORD_SIZE)-1:0] dac_percentage;
+wire [(2*WORD_SIZE)-1:0] adc_percentage;
 assign dac_percentage = (dac_read * 100) / {DAC_SIZE{1'b1}};
-assign adc_percentage = (adc_read * 100) / {4'b1111};
+assign adc_percentage = (adc_read * 100) / 4'b1111;
 
 LT24Top
 #(
