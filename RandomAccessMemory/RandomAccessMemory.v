@@ -64,6 +64,7 @@ module RandomAccessMemory
     parameter   GPIO_SIZE                     = 4,
     parameter   LED_SIZE                      = 4,
     parameter   DAC_SIZE                      = 8,
+    parameter   PWM_SIZE                      = 8,
     parameter   SCREEN_DATA_SIZE              = 16
 ) 
 (
@@ -132,6 +133,7 @@ PeripheralInterface
     .GPIO_SIZE          (GPIO_SIZE),
     .LED_SIZE           (LED_SIZE),
     .DAC_SIZE           (DAC_SIZE),
+    .PWM_SIZE           (PWM_SIZE),
     .SCREEN_DATA_SIZE   (SCREEN_DATA_SIZE)
 )
 peripheral_interface

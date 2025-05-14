@@ -31,6 +31,7 @@ module PeripheralInterface
    parameter   GPIO_SIZE = 4,
    parameter   LED_SIZE = 4,
    parameter   DAC_SIZE = 8,
+   parameter   PWM_SIZE = 8,
    parameter   SCREEN_DATA_SIZE = 16
 )
 (  
@@ -185,13 +186,13 @@ localparam PWM_BASE_ADDRESS     = (TIMER_BASE_ADDRESS + TIMER_REG_NUM);
 localparam PWM_DUTY_CYCLE_REG_OFFSET = 0;
 localparam PWM_REG_NUM          = PWM_DUTY_CYCLE_REG_OFFSET + 1; // last register
 
-wire [WORD_SIZE-1:0]    duty_cycle  = memory_block[PWM_BASE_ADDRESS+PWM_DUTY_CYCLE_REG_OFFSET];
+wire [PWM_SIZE-1:0]    duty_cycle  = memory_block[PWM_BASE_ADDRESS+PWM_DUTY_CYCLE_REG_OFFSET];
 wire                    pwm_pulse_out;
 
 
 PulseWidthModulationGenerator
 #(
-    .WORD_SIZE (WORD_SIZE)
+    .PWM_SIZE (PWM_SIZE)
 )
 pwm_peripheral
 (

@@ -1,4 +1,4 @@
-@15
+@31
 D=A
 @TIMER_IMPULSE_REG
 M=D
@@ -6,7 +6,7 @@ M=D
 D=A
 @TIMER_CONTROL_REG
 M=D
-@3276 // duty cycle
+@3277 // duty cycle
 D=A
 @PWM_DUTY_CYCLE_REG
 M=D

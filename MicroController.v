@@ -59,6 +59,7 @@ module MicroController
     parameter GPIO_SIZE = 4,
     parameter LED_SIZE  = 2,
     parameter DAC_SIZE= 8,
+    parameter PWM_SIZE= 15,
     parameter SCREEN_DATA_SIZE = 16
 )
 (
@@ -79,14 +80,14 @@ module MicroController
     output                          lt24_rs,
     output                          lt24_reset_n,
     output [SCREEN_DATA_SIZE-1:0]   lt24_data,
-    output                          lt24_lcd_on,
+    output                          lt24_lcd_on
 
     //debugging
-    output [ROM_ADDRESS_SIZE-1:0]   pc_count,
-    output [WORD_SIZE-1:0]          a_register,
-    output [WORD_SIZE-1:0]          d_register,
-    output [WORD_SIZE-1:0]          m_register,
-    output [WORD_SIZE-1:0]          current_instruction
+    // output [ROM_ADDRESS_SIZE-1:0]   pc_count,
+    // output [WORD_SIZE-1:0]          a_register,
+    // output [WORD_SIZE-1:0]          d_register,
+    // output [WORD_SIZE-1:0]          m_register,
+    // output [WORD_SIZE-1:0]          current_instruction
 );
 
 
@@ -103,8 +104,8 @@ wire    [ROM_ADDRESS_SIZE-1:0]      address_rom;
 wire                                pc_held;
 
 //debugging
-assign pc_count = address_rom;
-assign current_instruction = instruction_word;
+// assign pc_count = address_rom;
+// assign current_instruction = instruction_word;
 
 ReadOnlyMemory
 #(
@@ -137,12 +138,12 @@ cpu
     .load_ram           (load_ram),
     .write_data_ram     (write_data_ram),
     .address_rom        (address_rom),
-    .pc_held            (pc_held),
+    .pc_held            (pc_held)
 
     // debugging
-    .a_register_out     (a_register),
-    .d_register_out     (d_register),
-    .ram_register_out   (m_register)
+    // .a_register_out     (a_register),
+    // .d_register_out     (d_register),
+    // .ram_register_out   (m_register)
 );
 
 RandomAccessMemory
@@ -153,7 +154,8 @@ RandomAccessMemory
 
     .GPIO_SIZE          (GPIO_SIZE),
     .LED_SIZE           (LED_SIZE),
-    .DAC_SIZE           (DAC_SIZE)
+    .DAC_SIZE           (DAC_SIZE),
+    .PWM_SIZE           (PWM_SIZE)
 )
 ram
 (

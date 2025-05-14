@@ -21,20 +21,20 @@
 
 module PulseWidthModulationGenerator
 #(
-    parameter WORD_SIZE = 8
+    parameter PWM_SIZE = 8
 )
 (
     // inputs
     input                   clock,
     input                   reset,
     input                   impulse_in,
-    input [WORD_SIZE-1:0]   duty_cycle,
+    input [PWM_SIZE-1:0]   duty_cycle,
     
     // output
     output reg              pwm_out
 );
 
-reg [WORD_SIZE-1:0] counter = {WORD_SIZE{1'b0}};
+reg [PWM_SIZE-1:0] counter = {PWM_SIZE{1'b0}};
 
 always @(posedge clock) 
 begin
@@ -46,7 +46,7 @@ begin
     else if (1'b1 == impulse_in) 
     begin
         // Update counter
-        counter <= (counter == {WORD_SIZE{1'b1}}) ? 0 : counter + 1;
+        counter <= (counter == {PWM_SIZE{1'b1}}) ? 0 : counter + 1;
 
         // Determine PWM output
         pwm_out <= (counter < duty_cycle);
