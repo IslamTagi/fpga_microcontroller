@@ -6,7 +6,7 @@ JedecChain;
 	P ActionCode(Ign)
 		Device PartName(SOCVHPS) MfrSpec(OpMask(0));
 	P ActionCode(Cfg)
-		Device PartName(5CSEMA5F31) Path("C:/Users/islam/Workspace/ELEC5566M-Mini-Project-Group-3/output_files/") File("FPGA_Microcontroller.sof") MfrSpec(OpMask(1));
+		Device PartName(5CSEMA5F31) Path("C:/Users/ryanh/Workspace/ELEC5566M-Mini-Project-Group-3/output_files/") File("FPGA_Microcontroller.sof") MfrSpec(OpMask(1));
 
 ChainEnd;
 

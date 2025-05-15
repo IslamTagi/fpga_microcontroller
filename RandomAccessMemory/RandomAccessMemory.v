@@ -81,6 +81,7 @@ module RandomAccessMemory
 
     // PIN ASSIGNMENTS
     input  [GPIO_SIZE-1:0]      gpio_write,
+    input  [7:0]                adc_input,
     output [LED_SIZE-1:0]       led_value,
     output [DAC_SIZE-1:0]       dac_value,
     output                      timer_out,
@@ -136,6 +137,7 @@ peripheral_interface
     .gpio_write (gpio_write),
     .led_value  (led_value),
     .dac_value  (dac_value),
+    .adc_input  (adc_input),
     .timer_out  (timer_out),
     .pwm_out    (pwm_out),
 
