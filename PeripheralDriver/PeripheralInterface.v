@@ -123,7 +123,7 @@ dac_peripheral
 /*---------- adc -----------*/
 localparam ADC_BASE_ADDRESS     = (DAC_BASE_ADDRESS + DAC_REG_NUM);
 localparam ADC_READ_REG_OFFSET  = 0;
-localparam ADC_REG_NUM          = ADC_READ_REG_OFFSET; 
+localparam ADC_REG_NUM          = ADC_READ_REG_OFFSET + 1; 
 
 wire [3:0]    adc_read;
 

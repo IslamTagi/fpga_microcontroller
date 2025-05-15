@@ -44,12 +44,13 @@ predefined = {
     'LED_WRITE_REG': peripheral_base+1,
     
     'DAC_WRITE_REG': peripheral_base+2,
+    'ADC_READ_REG': peripheral_base+3,
 
-    'TIMER_CONTROL_REG': peripheral_base+3, 'TIMER_DIVIDER_REG': peripheral_base+4, 
-    'TIMER_IMPULSE_REG': peripheral_base+5, 'TIMER_LOAD_REG': peripheral_base+6,
-    'TIMER_TIMER_REG': peripheral_base+7,
+    'TIMER_CONTROL_REG': peripheral_base+4, 'TIMER_DIVIDER_REG': peripheral_base+5, 
+    'TIMER_IMPULSE_REG': peripheral_base+6, 'TIMER_LOAD_REG': peripheral_base+7,
+    'TIMER_TIMER_REG': peripheral_base+8,
 
-    'PWM_DUTY_CYCLE_REG': peripheral_base+8,
+    'PWM_DUTY_CYCLE_REG': peripheral_base+9,
 }
 
 def parse(lines):
