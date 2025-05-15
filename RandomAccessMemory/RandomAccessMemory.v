@@ -98,32 +98,16 @@ module RandomAccessMemory
 );
 
 //  local parameters: sizes of each memory partition
-localparam PARTITION_1_SIZE         = 2**GENERAL_MEMORY_ADDRESS_SIZE;
-localparam PARTITION_2_SIZE         = 2**PERIPHERALS_ADDRESS_SIZE;
+localparam PARTITION_1_SIZE         = 2**PERIPHERALS_ADDRESS_SIZE;
+localparam PARTITION_2_SIZE         = 2**GENERAL_MEMORY_ADDRESS_SIZE;
 localparam FULL_MEMORY_SIZE         = PARTITION_1_SIZE + PARTITION_2_SIZE;                                             
 
 //  registers and wires for internal routing
 wire  [(`TOTAL_ADDRESS_SIZE)-1:0]   routed_address;
 wire [WORD_SIZE-1:0]            read_outputs [1:0];
-wire write_general   = (address < PARTITION_1_SIZE) && write_enable;
-wire write_peripheral    = (address >= PARTITION_1_SIZE) && 
+wire write_peripheral   = (address < PARTITION_1_SIZE) && write_enable;
+wire write_general    = (address >= PARTITION_1_SIZE) && 
                         (address < (PARTITION_1_SIZE + PARTITION_2_SIZE)) && write_enable;
-
-//  instantiation of general memory
-MemoryInterface
-#(
-    .WORD_SIZE      (WORD_SIZE),
-    .ADDRESS_SIZE   (GENERAL_MEMORY_ADDRESS_SIZE)
-) 
-general_memory
-(
-    .clock          (clock),
-    .reset          (reset),
-    .address        (routed_address[GENERAL_MEMORY_ADDRESS_SIZE-1:0]),
-    .write_enable   (write_general),
-    .write_data     (write_data),
-    .read_data      (read_outputs[0])
-);
 
 //  instantiation of peripheral memory
 PeripheralInterface
@@ -146,7 +130,7 @@ peripheral_interface
     .address        (routed_address[PERIPHERALS_ADDRESS_SIZE-1:0]),
     .write_enable   (write_peripheral),
     .write_data     (write_data),
-    .read_data      (read_outputs[1]),
+    .read_data      (read_outputs[0]),
     
     // PIN ASSIGNMENTS
     .gpio_write (gpio_write),
@@ -165,6 +149,23 @@ peripheral_interface
     .lt24_lcd_on    (lt24_lcd_on)
 
 );
+
+//  instantiation of general memory
+MemoryInterface
+#(
+    .WORD_SIZE      (WORD_SIZE),
+    .ADDRESS_SIZE   (GENERAL_MEMORY_ADDRESS_SIZE)
+) 
+general_memory
+(
+    .clock          (clock),
+    .reset          (reset),
+    .address        (routed_address[GENERAL_MEMORY_ADDRESS_SIZE-1:0]),
+    .write_enable   (write_general),
+    .write_data     (write_data),
+    .read_data      (read_outputs[1])
+);
+
 
 integer i;
 

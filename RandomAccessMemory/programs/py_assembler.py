@@ -2,7 +2,7 @@ import sys
 import re
 
 # Set the ROM size (number of lines to fill with 0000 if needed)
-ROM_SIZE = 32  # Change this to match your ROM capacity
+ROM_SIZE = 64  # Change this to match your ROM capacity
 
 # Lookup tables
 dest_table = {
@@ -35,7 +35,8 @@ jump_table = {
     'JLE': '110', 'JMP': '111'
 }
 
-peripheral_base = 8
+peripheral_base = 0
+general_base = 16
 # Predefined symbols
 predefined = {
     'GPIO_READ_REG': peripheral_base+0,
@@ -50,8 +51,6 @@ predefined = {
 
     'PWM_DUTY_CYCLE_REG': peripheral_base+8,
 }
-for i in range(16):
-    predefined[f'R{i}'] = i
 
 def parse(lines):
     lines = [re.sub(r'//.*', '', line).strip() for line in lines]
@@ -71,7 +70,7 @@ def first_pass(lines):
 
 def assemble(lines, symbols):
     output = []
-    next_var = 16
+    next_var = general_base
     for line in lines:
         if line.startswith('@'):
             symbol = line[1:]

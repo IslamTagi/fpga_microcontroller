@@ -210,8 +210,10 @@ pwm_peripheral
 /*---------- screen -----------*/
 localparam DOUBLE_DIGIT_SIZE = 7;
 wire [(2*WORD_SIZE)-1:0] dac_percentage;
+wire [(2*WORD_SIZE)-1:0] pwm_percentage;
+assign pwm_percentage = (duty_cycle * 100) / {PWM_SIZE{1'b1}};
 assign dac_percentage = (dac_read * 100) / {DAC_SIZE{1'b1}};
-/*
+
 LT24Top
 #(
     .GPIO_SIZE         (GPIO_SIZE),
@@ -226,6 +228,8 @@ screen_display
     // peripheral data
     .gpio_input     (gpio_read),
     .led_input      (led_read),
+    .timer_percentage (timer_value),
+    .pwm_percentage (pwm_percentage),
     .dac_percentage (dac_percentage),
 
     // screen pins
@@ -237,7 +241,7 @@ screen_display
     .lt24_data      (lt24_data),
     .lt24_lcd_on    (lt24_lcd_on)
 );
-*/
+
 integer i;
 
 always @ (posedge clock)

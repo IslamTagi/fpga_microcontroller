@@ -53,7 +53,7 @@ module MicroController
     parameter WORD_SIZE = 16,
     parameter GENERAL_MEMORY_ADDRESS_SIZE = 3,
     parameter PERIPHERALS_ADDRESS_SIZE = 4,
-    parameter ROM_ADDRESS_SIZE = 5,
+    parameter ROM_ADDRESS_SIZE = 6,
 
     // peripheral sizes
     parameter GPIO_SIZE = 4,

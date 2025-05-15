@@ -35,8 +35,8 @@ reg [WORD_SIZE-1:0] memory_block [0:(1<<ADDRESS_SIZE)-1]; // shift to allow for 
 
 initial
 begin
-    // $readmemh("programs/blinky.txt",memory_block);
-    $readmemh("programs/pwm_test.txt",memory_block);
+    $readmemh("programs/blinky.txt",memory_block);
+    // $readmemh("programs/pwm_test.txt",memory_block);
 end
 
 assign read_data = memory_block[address];

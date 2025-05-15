@@ -67,7 +67,6 @@ TimerController
 timer_controller
 (
     .reset              (reset),
-    .clock_in           (clock),
     .timer_enable       (timer_enable),
     .decrement_input    (clock_wire),
     .auto_reload        (auto_reload),

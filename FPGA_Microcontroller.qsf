@@ -110,7 +110,7 @@ set_global_assignment -name EDA_TEST_BENCH_FILE test_benches/CpuRam_tb.v -sectio
 set_global_assignment -name EDA_TEST_BENCH_FILE test_benches/RandomAccessMemory_tb.v -section_id RandomAccessMemory_tb
 set_location_assignment PIN_W21 -to led_value[0]
 set_location_assignment PIN_Y21 -to led_value[1]
-set_location_assignment PIN_V16 -to timer_out
+set_location_assignment PIN_W20 -to timer_out
 set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
 set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
 set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
