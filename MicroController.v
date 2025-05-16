@@ -67,7 +67,7 @@ module MicroController
 
     // PIN ASSIGNMENTS
     input  [GPIO_SIZE-1:0]      gpio_write,
-    input  [7:0]                adc_input,
+    input  [15:0]                adc_input,
     output [LED_SIZE-1:0]       led_value,
     output [DAC_SIZE-1:0]       dac_value,
     output                      timer_out,
