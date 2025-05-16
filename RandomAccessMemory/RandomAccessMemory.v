@@ -64,6 +64,7 @@ module RandomAccessMemory
     parameter   GPIO_SIZE                     = 4,
     parameter   LED_SIZE                      = 4,
     parameter   DAC_SIZE                      = 8,
+    parameter   PWM_SIZE                      = 8,
     parameter   SCREEN_DATA_SIZE              = 16
 ) 
 (
@@ -80,9 +81,11 @@ module RandomAccessMemory
 
     // PIN ASSIGNMENTS
     input  [GPIO_SIZE-1:0]      gpio_write,
+    input  [15:0]                adc_input,
     output [LED_SIZE-1:0]       led_value,
     output [DAC_SIZE-1:0]       dac_value,
     output                      timer_out,
+    output                      pwm_out,
 
     // PIN ASSIGNMENTS - SCREEN
     output                          lt24_wr_n,
@@ -96,16 +99,58 @@ module RandomAccessMemory
 );
 
 //  local parameters: sizes of each memory partition
-localparam PARTITION_1_SIZE         = 2**GENERAL_MEMORY_ADDRESS_SIZE;
-localparam PARTITION_2_SIZE         = 2**PERIPHERALS_ADDRESS_SIZE;
+localparam PARTITION_1_SIZE         = 2**PERIPHERALS_ADDRESS_SIZE;
+localparam PARTITION_2_SIZE         = 2**GENERAL_MEMORY_ADDRESS_SIZE;
 localparam FULL_MEMORY_SIZE         = PARTITION_1_SIZE + PARTITION_2_SIZE;                                             
 
 //  registers and wires for internal routing
 wire  [(`TOTAL_ADDRESS_SIZE)-1:0]   routed_address;
 wire [WORD_SIZE-1:0]            read_outputs [1:0];
-wire write_general   = (address < PARTITION_1_SIZE) && write_enable;
-wire write_peripheral    = (address >= PARTITION_1_SIZE) && 
+wire write_peripheral   = (address < PARTITION_1_SIZE) && write_enable;
+wire write_general    = (address >= PARTITION_1_SIZE) && 
                         (address < (PARTITION_1_SIZE + PARTITION_2_SIZE)) && write_enable;
+
+//  instantiation of peripheral memory
+PeripheralInterface
+#(
+    .WORD_SIZE          (WORD_SIZE),
+    .ADDRESS_SIZE       (PERIPHERALS_ADDRESS_SIZE),
+    .GPIO_SIZE          (GPIO_SIZE),
+    .LED_SIZE           (LED_SIZE),
+    .DAC_SIZE           (DAC_SIZE),
+    .PWM_SIZE           (PWM_SIZE),
+    .SCREEN_DATA_SIZE   (SCREEN_DATA_SIZE)
+)
+peripheral_interface
+(
+    // sequential parameters
+    .clock  (clock),
+    .reset  (reset),
+    
+    // memory mappings
+    .address        (routed_address[PERIPHERALS_ADDRESS_SIZE-1:0]),
+    .write_enable   (write_peripheral),
+    .write_data     (write_data),
+    .read_data      (read_outputs[0]),
+    
+    // PIN ASSIGNMENTS
+    .gpio_write (gpio_write),
+    .led_value  (led_value),
+    .dac_value  (dac_value),
+    .adc_input  (adc_input),
+    .timer_out  (timer_out),
+    .pwm_out    (pwm_out),
+
+    // PIN ASSIGNMENTS - SCREEN
+    .lt24_wr_n      (lt24_wr_n),
+    .lt24_rd_n      (lt24_rd_n),
+    .lt24_cs_n      (lt24_cs_n),
+    .lt24_rs        (lt24_rs),
+    .lt24_reset_n   (lt24_reset_n),
+    .lt24_data      (lt24_data),
+    .lt24_lcd_on    (lt24_lcd_on)
+
+);
 
 //  instantiation of general memory
 MemoryInterface
@@ -120,47 +165,9 @@ general_memory
     .address        (routed_address[GENERAL_MEMORY_ADDRESS_SIZE-1:0]),
     .write_enable   (write_general),
     .write_data     (write_data),
-    .read_data      (read_outputs[0])
+    .read_data      (read_outputs[1])
 );
 
-//  instantiation of peripheral memory
-PeripheralInterface
-#(
-    .WORD_SIZE          (WORD_SIZE),
-    .ADDRESS_SIZE       (PERIPHERALS_ADDRESS_SIZE),
-    .GPIO_SIZE          (GPIO_SIZE),
-    .LED_SIZE           (LED_SIZE),
-    .DAC_SIZE           (DAC_SIZE),
-    .SCREEN_DATA_SIZE   (SCREEN_DATA_SIZE)
-)
-peripheral_interface
-(
-    // sequential parameters
-    .clock  (clock),
-    .reset  (reset),
-    
-    // memory mappings
-    .address        (routed_address[PERIPHERALS_ADDRESS_SIZE-1:0]),
-    .write_enable   (write_peripheral),
-    .write_data     (write_data),
-    .read_data      (read_outputs[1]),
-    
-    // PIN ASSIGNMENTS
-    .gpio_write (gpio_write),
-    .led_value  (led_value),
-    .dac_value  (dac_value),
-    .timer_out  (timer_out),
-
-    // PIN ASSIGNMENTS - SCREEN
-    .lt24_wr_n      (lt24_wr_n),
-    .lt24_rd_n      (lt24_rd_n),
-    .lt24_cs_n      (lt24_cs_n),
-    .lt24_rs        (lt24_rs),
-    .lt24_reset_n   (lt24_reset_n),
-    .lt24_data      (lt24_data),
-    .lt24_lcd_on    (lt24_lcd_on)
-
-);
 
 integer i;
 

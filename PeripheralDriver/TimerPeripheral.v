@@ -7,11 +7,6 @@
  Description
  ------------
  Timer Peripheral Block, including associated registers and control over timer
- 
- Chip Parameters 
- ------------
- WORD_SIZE: width of prescale value
- //TODO (IT): fill params
 */
 
 module TimerPeripheral
@@ -67,7 +62,6 @@ TimerController
 timer_controller
 (
     .reset              (reset),
-    .clock_in           (clock),
     .timer_enable       (timer_enable),
     .decrement_input    (clock_wire),
     .auto_reload        (auto_reload),

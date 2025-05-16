@@ -34,6 +34,10 @@ wire [WORD_SIZE-1:0]        write_data_ram;
 wire [ADDRESS_SIZE-1:0]     address_rom;
 wire                        pc_held;
 
+wire                        led_value;
+wire                        dac_value;
+wire                        timer_out;
+
 wire [WORD_SIZE-1:0]        a_register;
 wire [WORD_SIZE-1:0]        d_register;
 wire [WORD_SIZE-1:0]        m_register;
@@ -50,9 +54,9 @@ CpuRam cpu_ram_dut
 
     // PIN ASSIGNMENTS
     // .gpio_write     ,
-    // output [LED_SIZE-1:0]           led_value,
-    // output [DAC_SIZE-1:0]           dac_value,
-    // output                          timer_out,
+    .led_value  (led_value),
+    .dac_value  (dac_value),
+    .timer_out  (timer_out),
 
     // PIN ASSIGNMENTS - SCREEN
     // output                          lt24_wr_n,
@@ -84,6 +88,9 @@ begin
     reset = 1'b1;
     instruction = 0;
 
+    // TEST 1
+    $display("TEST 1");
+
     #10;
     reset = 1'b0;
     instruction = 16'h0002;
@@ -92,25 +99,22 @@ begin
     instruction = 16'hec10;
     $display("D=A");
     #10;
-    instruction = 16'h000a;
+    instruction = 16'h0009;
     $display("@LED_WRITE_REG");
     #10;
     instruction = 16'he308;
     $display("M=D");
     #10;
-    instruction = 16'h0003;
-    $display("@3");
+    instruction = 16'hea90;
+    $display("D=0");
     #10;
-    instruction = 16'hec10;
-    $display("D=A");
-    #10;
-    instruction = 16'h000c;
+    instruction = 16'h000a;
     $display("@DAC_WRITE_REG");
     #10;
     instruction = 16'he308;
     $display("M=D");
     #10;
-    instruction = 16'h000c;
+    instruction = 16'h000a;
     $display("(LOOP)");
     $display("@DAC_WRITE_REG");
     #10;
@@ -120,23 +124,71 @@ begin
     instruction = 16'hfc10;
     $display("D=M");
     #10;
-    instruction = 16'h000a;
-    $display("@10");
+    instruction = 16'h0040;
+    $display("@64");
     #10;
     instruction = 16'he1d0;
     $display("D=A-D");
     #10;
-    instruction = 16'h0008;
+    instruction = 16'h0007;
     $display("@LOOP");
     #10;
     instruction = 16'he301;
     $display("D;JGT");
     #10;
-    instruction = 16'h000a;
+    instruction = 16'h0009;
     $display("@LED_WRITE_REG");
     #10;
     instruction = 16'hfdc8;
     $display("M=M+1");
+    #10;
+
+
+
+    // TEST 2
+    $display("TEST 2");
+    instruction = 16'h1388;
+    $display("@5000");
+    #10;
+    instruction = 16'hec10;
+    $display("D=A");
+    #10;
+    instruction = 16'h000c;
+    $display("@TIMER_DIVIDER_REG");
+    #10;
+    instruction = 16'he308;
+    $display("M=D");
+    #10;
+    instruction = 16'h2710;
+    $display("@10000");
+    #10;
+    instruction = 16'hec10;
+    $display("D=A");
+    #10;
+    instruction = 16'h000d;
+    $display("@TIMER_IMPULSE_REG");
+    #10;
+    instruction = 16'he308;
+    $display("M=D");
+    #10;
+    instruction = 16'h000b;
+    $display("@11");
+    #10;
+    instruction = 16'hec10;
+    $display("D=A");
+    #10;
+    instruction = 16'h000b;
+    $display("@TIMER_CONTROL_REG");
+    #10;
+    instruction = 16'he308;
+    $display("M=D");
+    #10;
+    instruction = 16'h0009;
+    $display("@LED_WRITE_REG");
+    #10;
+    instruction = 16'hefc8;
+    $display("M=1");
+    #10;
     #10;
 
     $display("%t ns\tCUjump Simulation Finished", $time);

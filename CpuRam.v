@@ -8,10 +8,6 @@ Description
 ------------
 Module combining CPU and RAM for easy debugging regardeless of ROM data
 
-Chip Parameters
-------------
-TODO: Add all parameters here
-
 */
 
 

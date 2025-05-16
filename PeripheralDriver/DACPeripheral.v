@@ -10,7 +10,7 @@
  
  Chip Parameters 
  ------------
- WORD_SIZE: width of prescale value
+ WORD_SIZE: width of DAC bus
 */
 
 

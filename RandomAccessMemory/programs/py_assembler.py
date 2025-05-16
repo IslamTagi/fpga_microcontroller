@@ -2,7 +2,7 @@ import sys
 import re
 
 # Set the ROM size (number of lines to fill with 0000 if needed)
-ROM_SIZE = 32  # Change this to match your ROM capacity
+ROM_SIZE = 64  # Change this to match your ROM capacity
 
 # Lookup tables
 dest_table = {
@@ -35,15 +35,23 @@ jump_table = {
     'JLE': '110', 'JMP': '111'
 }
 
-peripheral_base = 8
+peripheral_base = 0
+general_base = 16
 # Predefined symbols
 predefined = {
-    'GPIO_WRITE_REG': peripheral_base+0, 'GPIO_READ_REG': peripheral_base+1,
-    'LED_WRITE_REG': peripheral_base+2, 'LED_READ_REG': peripheral_base+3,
-    'DAC_WRITE_REG': peripheral_base+4, 'DAC_READ_REG': peripheral_base+5,
+    'GPIO_READ_REG': peripheral_base+0,
+    
+    'LED_WRITE_REG': peripheral_base+1,
+    
+    'DAC_WRITE_REG': peripheral_base+2,
+    'ADC_READ_REG': peripheral_base+3,
+
+    'TIMER_CONTROL_REG': peripheral_base+4, 'TIMER_DIVIDER_REG': peripheral_base+5, 
+    'TIMER_IMPULSE_REG': peripheral_base+6, 'TIMER_LOAD_REG': peripheral_base+7,
+    'TIMER_TIMER_REG': peripheral_base+8,
+
+    'PWM_DUTY_CYCLE_REG': peripheral_base+9,
 }
-for i in range(16):
-    predefined[f'R{i}'] = i
 
 def parse(lines):
     lines = [re.sub(r'//.*', '', line).strip() for line in lines]
@@ -63,7 +71,7 @@ def first_pass(lines):
 
 def assemble(lines, symbols):
     output = []
-    next_var = 16
+    next_var = general_base
     for line in lines:
         if line.startswith('@'):
             symbol = line[1:]

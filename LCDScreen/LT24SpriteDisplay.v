@@ -24,6 +24,7 @@
     - ADC_BACK_SPRITE
     - TIMER_SPRITE
     - LED_ON_OFF_SPRITE
+    - TIMER_BACK
  X_BEGIN: sets beginning position of image in x
  Y_BEGIN: defined by top level and sets beginning position of image in y
  LCD_WIDTH: width of screen
@@ -110,8 +111,9 @@ localparam DIGIT_WIDTH  = 12;
 localparam DIGIT_HEIGHT = 18;
 localparam DIGIT_COUNT  = 11;
 localparam PWM_BACKGROUND_SPRITE_WIDTH = 52;
-localparam DAC_ADC_BACKGROUND_SPRITE_WIDTH = 58; 
-localparam PWM_DAC_ADC_BACKGROUND_SPRITE_HEIGHT = 26; // same value for PWM & DAC & ADC
+localparam DAC_ADC_BACKGROUND_SPRITE_WIDTH = 58;
+localparam TIMER_BACKGROUND_SPRITE_WIDTH = 44; 
+localparam ALL_BACKGROUND_SPRITE_HEIGHT = 26; // same value for PWM & DAC & ADC & TIMER
 
 localparam WHITE        = 16'hFFFF;
 
@@ -125,7 +127,7 @@ localparam DIGIT_SPRITE = 6;
 localparam PWM_BACK_SPRITE = 7;
 localparam DAC_BACK_SPRITE = 8;
 localparam ADC_BACK_SPRITE = 9;
-localparam TIMER_SPRITE = 10;
+localparam TIMER_BACK_SPRITE = 10;
 localparam LED_ON_OFF_SPRITE = 11;
 
 // registors same size as corresponding image resolution
@@ -136,10 +138,10 @@ reg [RGB_WIDTH-1:0] power_3v_sprite[(PIN_SPRITE_WIDTH*PIN_SPRITE_HEIGHT)-1:0];
 reg [RGB_WIDTH-1:0] power_5v_sprite[(PIN_SPRITE_WIDTH*PIN_SPRITE_HEIGHT)-1:0];
 reg [RGB_WIDTH-1:0] gnd_pin_sprite[(PIN_SPRITE_WIDTH*PIN_SPRITE_HEIGHT)-1:0];
 reg [RGB_WIDTH-1:0] digit_spritesheet[(DIGIT_WIDTH*DIGIT_HEIGHT*DIGIT_COUNT)-1:0];
-reg [RGB_WIDTH-1:0] pwm_back_sprite[(PWM_BACKGROUND_SPRITE_WIDTH*PWM_DAC_ADC_BACKGROUND_SPRITE_HEIGHT)-1:0];
-reg [RGB_WIDTH-1:0] dac_back_sprite[(DAC_ADC_BACKGROUND_SPRITE_WIDTH*PWM_DAC_ADC_BACKGROUND_SPRITE_HEIGHT)-1:0];
-reg [RGB_WIDTH-1:0] adc_back_sprite[(DAC_ADC_BACKGROUND_SPRITE_WIDTH*PWM_DAC_ADC_BACKGROUND_SPRITE_HEIGHT)-1:0];
-reg [RGB_WIDTH-1:0] timer_on_sprite[(PIN_SPRITE_WIDTH*PIN_SPRITE_HEIGHT)-1:0];
+reg [RGB_WIDTH-1:0] pwm_back_sprite[(PWM_BACKGROUND_SPRITE_WIDTH*ALL_BACKGROUND_SPRITE_HEIGHT)-1:0];
+reg [RGB_WIDTH-1:0] dac_back_sprite[(DAC_ADC_BACKGROUND_SPRITE_WIDTH*ALL_BACKGROUND_SPRITE_HEIGHT)-1:0];
+reg [RGB_WIDTH-1:0] adc_back_sprite[(DAC_ADC_BACKGROUND_SPRITE_WIDTH*ALL_BACKGROUND_SPRITE_HEIGHT)-1:0];
+reg [RGB_WIDTH-1:0] timer_back_sprite[(TIMER_BACKGROUND_SPRITE_WIDTH*ALL_BACKGROUND_SPRITE_HEIGHT)-1:0];
 reg [RGB_WIDTH-1:0] led_off_sprite[(PIN_SPRITE_WIDTH*PIN_SPRITE_HEIGHT)-1:0];
 reg [RGB_WIDTH-1:0] led_on_sprite[(PIN_SPRITE_WIDTH*PIN_SPRITE_HEIGHT)-1:0];
 
@@ -156,7 +158,7 @@ begin
     $readmemh("lcd_image_files/pwm_back.txt",pwm_back_sprite);
     $readmemh("lcd_image_files/dac_back.txt",dac_back_sprite);
     $readmemh("lcd_image_files/adc_back.txt",adc_back_sprite);
-    $readmemh("lcd_image_files/timer_on.txt",timer_on_sprite);
+    $readmemh("lcd_image_files/timer_back.txt",timer_back_sprite);
     $readmemh("lcd_image_files/led_off.txt",led_off_sprite);
     $readmemh("lcd_image_files/led_on.txt",led_on_sprite);
 end
@@ -242,36 +244,29 @@ begin
             PWM_BACK_SPRITE:
             begin
                 image_width = PWM_BACKGROUND_SPRITE_WIDTH;
-                image_height = PWM_DAC_ADC_BACKGROUND_SPRITE_HEIGHT;
+                image_height = ALL_BACKGROUND_SPRITE_HEIGHT;
                 display_image <= pwm_back_sprite[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
             end
 
             DAC_BACK_SPRITE:
             begin
                 image_width = DAC_ADC_BACKGROUND_SPRITE_WIDTH;
-                image_height = PWM_DAC_ADC_BACKGROUND_SPRITE_HEIGHT;
+                image_height = ALL_BACKGROUND_SPRITE_HEIGHT;
                 display_image <= dac_back_sprite[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
             end
             
             ADC_BACK_SPRITE:
             begin
                 image_width = DAC_ADC_BACKGROUND_SPRITE_WIDTH;
-                image_height = PWM_DAC_ADC_BACKGROUND_SPRITE_HEIGHT;
+                image_height = ALL_BACKGROUND_SPRITE_HEIGHT;
                 display_image <= adc_back_sprite[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
             end
             
-            TIMER_SPRITE:
+            TIMER_BACK_SPRITE:
             begin
-                image_width = PIN_SPRITE_WIDTH;
-                image_height = PIN_SPRITE_HEIGHT;
-                if (image_value == 1'b0)
-                begin
-                    display_image <= pin_off_sprite[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
-                end
-                else
-                begin
-                    display_image <= timer_on_sprite[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
-                end
+                image_width = TIMER_BACKGROUND_SPRITE_WIDTH;
+                image_height = ALL_BACKGROUND_SPRITE_HEIGHT;
+                display_image <= timer_back_sprite[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
             end
             
             LED_ON_OFF_SPRITE: 
@@ -287,7 +282,7 @@ begin
                     display_image <= led_on_sprite[image_width * (y_address-Y_BEGIN) + (x_address-X_BEGIN)];
                 end
             end
-            
+                       
             default: // default is pin_off
             begin
                 image_width = PIN_SPRITE_WIDTH;

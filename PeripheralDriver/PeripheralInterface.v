@@ -21,6 +21,7 @@
  read_data: data being returned from register
  dac_value: value going to DAC hardware
  timer_out: clock output from timer peripheral
+ pwm_out: pwm duty cycle output from pwm peripheral
 */
 
 module PeripheralInterface
@@ -30,6 +31,7 @@ module PeripheralInterface
    parameter   GPIO_SIZE = 4,
    parameter   LED_SIZE = 4,
    parameter   DAC_SIZE = 8,
+   parameter   PWM_SIZE = 8,
    parameter   SCREEN_DATA_SIZE = 16
 )
 (  
@@ -45,9 +47,11 @@ module PeripheralInterface
     
     // PIN ASSIGNMENTS
     input  [GPIO_SIZE-1:0]      gpio_write,
+    input  [15:0]               adc_input,
     output [LED_SIZE-1:0]       led_value,
     output [DAC_SIZE-1:0]       dac_value,
     output                      timer_out,
+    output                      pwm_out,
 
     // PIN ASSIGNMENTS - SCREEN
     output                          lt24_wr_n,
@@ -65,9 +69,8 @@ reg [WORD_SIZE-1:0] memory_block [0:(1<<ADDRESS_SIZE)-1]; // shift to allow for 
 
 /*---------- gpio -----------*/
 localparam GPIO_BASE_ADDRESS     = 0;
-localparam GPIO_WRITE_REG_OFFSET = 0;
-localparam GPIO_READ_REG_OFFSET  = GPIO_WRITE_REG_OFFSET + 1;
-localparam GPIO_REG_NUM          = GPIO_READ_REG_OFFSET; // last register
+localparam GPIO_READ_REG_OFFSET  = 0;
+localparam GPIO_REG_NUM          = GPIO_READ_REG_OFFSET + 1; // last register
 
 wire [WORD_SIZE-1:0]    gpio_read;
 
@@ -82,10 +85,9 @@ gpio_peripheral
 );
 
 /*---------- led -----------*/
-localparam LED_BASE_ADDRESS     = (GPIO_BASE_ADDRESS + GPIO_REG_NUM) +1;
+localparam LED_BASE_ADDRESS     = (GPIO_BASE_ADDRESS + GPIO_REG_NUM);
 localparam LED_WRITE_REG_OFFSET = 0;
-localparam LED_READ_REG_OFFSET  = LED_WRITE_REG_OFFSET + 1;
-localparam LED_REG_NUM          = LED_READ_REG_OFFSET; // last register
+localparam LED_REG_NUM          = LED_WRITE_REG_OFFSET + 1; // last register
 
 wire [LED_SIZE-1:0]    led_write  = memory_block[LED_BASE_ADDRESS+LED_WRITE_REG_OFFSET];
 wire [LED_SIZE-1:0]    led_read;
@@ -101,10 +103,9 @@ led_peripheral
 );
 
 /*---------- dac -----------*/
-localparam DAC_BASE_ADDRESS     = (LED_BASE_ADDRESS + LED_REG_NUM) +1;
+localparam DAC_BASE_ADDRESS     = (LED_BASE_ADDRESS + LED_REG_NUM);
 localparam DAC_WRITE_REG_OFFSET = 0;
-localparam DAC_READ_REG_OFFSET  = DAC_WRITE_REG_OFFSET + 1;
-localparam DAC_REG_NUM          = DAC_READ_REG_OFFSET; // last register
+localparam DAC_REG_NUM          = DAC_WRITE_REG_OFFSET + 1; // last register
 
 wire [DAC_SIZE-1:0]    dac_write  = memory_block[DAC_BASE_ADDRESS+DAC_WRITE_REG_OFFSET];
 wire [DAC_SIZE-1:0]    dac_read;
@@ -119,14 +120,27 @@ dac_peripheral
     .read_value  (dac_read)
 );
 
+/*---------- adc -----------*/
+localparam ADC_BASE_ADDRESS     = (DAC_BASE_ADDRESS + DAC_REG_NUM);
+localparam ADC_READ_REG_OFFSET  = 0;
+localparam ADC_REG_NUM          = ADC_READ_REG_OFFSET + 1; 
+
+wire [3:0]    adc_read;
+
+ADCPeripheral adc_peripheral
+(
+    .adc_input (adc_input),
+    .adc_binary_output (adc_read)
+);
+
 /*---------- timer -----------*/
-localparam TIMER_BASE_ADDRESS       = (DAC_BASE_ADDRESS + DAC_REG_NUM) +1; // start at next address
+localparam TIMER_BASE_ADDRESS       = (ADC_BASE_ADDRESS + ADC_REG_NUM); // start at next address
 localparam TIMER_CONTROL_REG_OFFSET = 0;
 localparam TIMER_DIVIDER_REG_OFFSET = TIMER_CONTROL_REG_OFFSET + 1;
 localparam TIMER_IMPULSE_REG_OFFSET = TIMER_DIVIDER_REG_OFFSET + 1;
 localparam TIMER_LOAD_REG_OFFSET    = TIMER_IMPULSE_REG_OFFSET + 1;
 localparam TIMER_TIMER_REG_OFFSET   = TIMER_LOAD_REG_OFFSET + 1;
-localparam TIMER_REG_NUM            = TIMER_TIMER_REG_OFFSET; // last register
+localparam TIMER_REG_NUM            = TIMER_TIMER_REG_OFFSET + 1; // last register
 
 // timer_control register
 localparam TIMER_ENABLE_SIZE    = 1;
@@ -181,11 +195,40 @@ timer_peripheral
     .prescale_error (timer_prescale_error)
 );
 
+/*---------- pwm -----------*/
+localparam PWM_BASE_ADDRESS     = (TIMER_BASE_ADDRESS + TIMER_REG_NUM);
+localparam PWM_DUTY_CYCLE_REG_OFFSET = 0;
+localparam PWM_REG_NUM          = PWM_DUTY_CYCLE_REG_OFFSET + 1; // last register
+
+wire [PWM_SIZE-1:0]    duty_cycle  = memory_block[PWM_BASE_ADDRESS+PWM_DUTY_CYCLE_REG_OFFSET];
+wire                    pwm_pulse_out;
+
+
+PulseWidthModulationGenerator
+#(
+    .PWM_SIZE (PWM_SIZE)
+)
+pwm_peripheral
+(
+    // inputs
+    .clock          (clock),
+    .reset          (reset),
+    .impulse_in     (timer_clock_out),
+    .duty_cycle     (duty_cycle),
+    
+    // output
+    .pwm_out        (pwm_pulse_out)
+);
+
 
 /*---------- screen -----------*/
 localparam DOUBLE_DIGIT_SIZE = 7;
 wire [(2*WORD_SIZE)-1:0] dac_percentage;
+wire [(2*WORD_SIZE)-1:0] adc_percentage;
+wire [(2*WORD_SIZE)-1:0] pwm_percentage;
+assign pwm_percentage = (duty_cycle * 100) / {PWM_SIZE{1'b1}};
 assign dac_percentage = (dac_read * 100) / {DAC_SIZE{1'b1}};
+assign adc_percentage = (adc_read * 100) / 4'b1111;
 
 LT24Top
 #(
@@ -201,7 +244,10 @@ screen_display
     // peripheral data
     .gpio_input     (gpio_read),
     .led_input      (led_read),
+    .timer_percentage (timer_value),
+    .pwm_percentage (pwm_percentage),
     .dac_percentage (dac_percentage),
+    .adc_percentage (adc_percentage),
 
     // screen pins
     .lt24_wr_n      (lt24_wr_n),
@@ -233,15 +279,15 @@ begin
     end
 end
 
-
 assign led_value = led_read;
 assign dac_value = dac_read;
 assign timer_out = timer_clock_out;
+assign pwm_out = pwm_pulse_out;
 
+// read output for peripheral data values meaning read values cannot be overwritten by register writes
 assign read_data = reset ? {WORD_SIZE{1'b0}} :
                         ((GPIO_BASE_ADDRESS+GPIO_READ_REG_OFFSET) == address) ? gpio_read :
-                        ((LED_BASE_ADDRESS+LED_READ_REG_OFFSET) == address) ? led_read :
-                        ((DAC_BASE_ADDRESS+DAC_READ_REG_OFFSET) == address) ? dac_read :
+                        ((ADC_BASE_ADDRESS+ADC_READ_REG_OFFSET) == address) ? adc_read :
                         ((TIMER_BASE_ADDRESS+TIMER_TIMER_REG_OFFSET) == address) ? timer_value :
                         memory_block[address];
 
