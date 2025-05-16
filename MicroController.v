@@ -9,10 +9,6 @@ Description
 Top level module for the Hack Computer. This module instantiates the CPU and RAM modules, and connects them together.
 It also handles the memory mapping for the peripherals and the ROM.
 
-Chip Parameters
-------------
-TODO: Add all parameters here
-
 */
 
 

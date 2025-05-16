@@ -7,11 +7,6 @@
  Description
  ------------
  Timer Peripheral Block, including associated registers and control over timer
- 
- Chip Parameters 
- ------------
- WORD_SIZE: width of prescale value
- //TODO (IT): fill params
 */
 
 module TimerPeripheral

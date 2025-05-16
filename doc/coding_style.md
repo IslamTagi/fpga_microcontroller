@@ -15,8 +15,6 @@
 5. [File Header Templates](#file-header-templates)  
 6. [Module File Example](#module-file-example)  
 
-<!-- TODO (IT): Add Test bench example -->
-
 ## Verilog Settings
 
 Tabs should be converted to spaces of size 4.

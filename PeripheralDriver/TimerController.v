@@ -20,8 +20,6 @@
  zero_flag: flag for when timer reaches end. stops if auto_reload is not set
 */
 
-//TODO (IT): make test bench
-
 module TimerController
 #(
     parameter WORD_SIZE = 8

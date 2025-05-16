@@ -73,7 +73,6 @@ clock_divider
     .prescale_error     (divider_flag),
     .clock_out          (divider_out)
 );
-//TODO (IT): Make testbench
 
 assign clock_source = source_select ? divider_out : clock_in;
 assign clock_out = mode_select ? divider_out : impulse_out;
