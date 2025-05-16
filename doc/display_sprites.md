@@ -1,10 +1,4 @@
-# ELEC5566M Mini-Project Repository
-
-This is the blank repository in which you must incrementally commit your code.
-
-For image_converter.bash:
-
-Use it to convert PNG images to usable rgb565 files. 
+# Sprite Code Generation
 
 Requirements:
 - Images must already be resized to the desired resolution. This website can be used: https://imageresizer.com/
